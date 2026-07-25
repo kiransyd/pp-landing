@@ -1,0 +1,18 @@
+# PracticePapers.io
+
+> HSC Maths practice platform for NSW Year 11-12 students. Auto-marked practice questions, worked solutions, and AI-powered weak-areas tracking. Free during beta.
+
+## Courses
+
+- [Mathematics Advanced](https://practicepapers.io/hsc-maths-advanced): Calculus-based HSC Maths course — functions, trig, calculus, financial maths, statistics.
+- [Mathematics Extension 1](https://practicepapers.io/hsc-maths-extension-1): Advanced HSC Maths course adding vectors, combinatorics, proofs, and harder calculus.
+- [Mathematics Extension 2](https://practicepapers.io/hsc-maths-extension-2): Highest-level HSC Maths — complex numbers, conics, mechanics, harder proofs.
+- [Mathematics Standard 2](https://practicepapers.io/hsc-maths-standard-2): Practical HSC Maths — financial maths, networks, measurement, statistics (no calculus).
+
+## Product
+
+- [Beta Signup](https://practicepapers.io/beta): Join the PracticePapers.io waitlist for free during beta. Auto-marked HSC-style practice questions with worked solutions and weak-areas tracking.
+
+## Blog
+
+All blog content is hosted at [blog.practicepapers.io](https://blog.practicepapers.io) with its own llms.txt at https://blog.practicepapers.io/llms.txt
