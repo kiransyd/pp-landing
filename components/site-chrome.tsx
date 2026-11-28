@@ -157,6 +157,16 @@ const NAV_LINKS = [
   { href: '/about', label: 'About' },
 ];
 
+const COURSE_LINKS = [
+  { href: '/hsc-maths-standard-2', label: 'Standard 2' },
+  { href: '/hsc-maths-advanced', label: 'Advanced' },
+  { href: '/hsc-maths-extension-1', label: 'Extension 1' },
+  { href: '/hsc-maths-extension-2', label: 'Extension 2' },
+  { href: '/hsc-maths-past-papers', label: 'Past Papers' },
+];
+
+const BLOG_URL = 'https://blog.practicepapers.io';
+
 export function SiteNav() {
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const { scrollYProgress } = useScroll();
@@ -171,6 +181,15 @@ export function SiteNav() {
           {NAV_LINKS.map((l) => (
             <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
           ))}
+          <li className="nav-courses">
+            <span className="nav-courses-label">Courses ▾</span>
+            <ul className="nav-courses-menu">
+              {COURSE_LINKS.map((l) => (
+                <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </li>
+          <li><Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link></li>
           <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Link href="/beta" className="btn-nav">Join the beta</Link>
           </motion.li>
@@ -185,6 +204,10 @@ export function SiteNav() {
         {NAV_LINKS.map((l) => (
           <Link key={l.href} href={l.href} onClick={() => setMobileNavOpen(false)}>{l.label}</Link>
         ))}
+        {COURSE_LINKS.map((l) => (
+          <Link key={l.href} href={l.href} onClick={() => setMobileNavOpen(false)}>{l.label}</Link>
+        ))}
+        <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileNavOpen(false)}>Blog</Link>
         <Link href="/beta" className="btn-nav" onClick={() => setMobileNavOpen(false)}>Join the beta</Link>
       </nav>
     </motion.nav>
@@ -206,7 +229,9 @@ export function SiteFooter() {
           <li><Link href="/about">About</Link></li>
           <li><Link href="/#faq">FAQ</Link></li>
           <li><Link href="/beta">Join beta</Link></li>
+          <li><Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link></li>
           <li><Link href="/privacy">Privacy</Link></li>
+          <li><Link href="/terms">Terms</Link></li>
         </ul>
         <span className="footer-copy">© {CURRENT_YEAR} PracticePapers.io</span>
       </div>
@@ -257,6 +282,13 @@ export const SITE_CSS = `
   .nav-links a.btn-nav, .nav-links a.btn-nav:hover { color: #ffffff; }
   .btn-nav { background: #4F46E5; color: #ffffff; font-size: 13px; font-weight: 600; padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: background 0.15s; white-space: nowrap; }
   .btn-nav:hover { background: #4338CA; }
+  .nav-courses { position: relative; }
+  .nav-courses-label { font-size: 14px; color: #52525B; cursor: pointer; user-select: none; }
+  .nav-courses:hover .nav-courses-label { color: #09090B; }
+  .nav-courses-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px); background: #fff; border: 1px solid #E4E4E7; border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(9,9,11,0.18); list-style: none; padding: 8px; margin: 0; min-width: 160px; opacity: 0; visibility: hidden; transition: opacity 0.15s, transform 0.15s; }
+  .nav-courses:hover .nav-courses-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(4px); }
+  .nav-courses-menu a { display: block; padding: 8px 12px; border-radius: 8px; font-size: 14px; color: #3F3F46; }
+  .nav-courses-menu a:hover { background: #F4F4F5; color: #09090B; }
   .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
   .nav-hamburger span { display: block; width: 22px; height: 2px; background: #09090B; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
   .nav-mobile { display: none; flex-direction: column; gap: 0; background: #F8F7F5; border-top: 1px solid rgba(0,0,0,0.06); padding: 16px 20px 24px; }

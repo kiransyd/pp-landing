@@ -785,19 +785,42 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>PracticePapers.io — HSC Maths Practice That Actually Works</title>
+        <title>PracticePapers.io: HSC Maths Practice That Actually Works</title>
         <meta name="description" content="Real HSC-style questions, worked solutions, and a tool that learns where you're going wrong. Join the beta free." />
-        <meta property="og:title" content="PracticePapers.io — HSC Maths Practice That Actually Works" />
+        <link rel="canonical" href="https://practicepapers.io/" />
+        <meta property="og:title" content="PracticePapers.io: HSC Maths Practice That Actually Works" />
         <meta property="og:description" content="Band 6 maths students don't study more. They practise differently. Join the beta free." />
+        <meta property="og:url" content="https://practicepapers.io/" />
         <meta property="og:image" content="/og-pp.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="PracticePapers.io — HSC Maths Practice That Actually Works" />
+        <meta name="twitter:title" content="PracticePapers.io: HSC Maths Practice That Actually Works" />
         <meta name="twitter:description" content="Band 6 maths students don't study more. They practise differently. Join the beta free." />
         <meta name="twitter:image" content="/og-pp.png" />
-        <link rel="canonical" href={SITE_URL} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "PracticePapers.io",
+          "url": "https://practicepapers.io",
+          "description": "HSC Maths practice platform with worked solutions and AI-powered weak-area tracking.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://practicepapers.io/beta?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "PracticePapers.io",
+          "url": "https://practicepapers.io",
+          "logo": "https://practicepapers.io/og-pp.png",
+          "sameAs": [
+            "https://blog.practicepapers.io"
+          ]
+        }) }} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <script
           type="application/ld+json"
@@ -926,6 +949,46 @@ export default function Home() {
             white-space: nowrap;
           }
           .btn-nav:hover { background: #4338CA; }
+          .nav-courses { position: relative; }
+          .nav-courses-label {
+            font-size: 14px;
+            color: #52525B;
+            cursor: pointer;
+            user-select: none;
+          }
+          .nav-courses:hover .nav-courses-label { color: #09090B; }
+          .nav-courses-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: #fff;
+            border: 1px solid #E4E4E7;
+            border-radius: 12px;
+            box-shadow: 0 16px 40px -12px rgba(9,9,11,0.18);
+            list-style: none;
+            padding: 8px;
+            margin: 0;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s, transform 0.15s;
+          }
+          .nav-courses:hover .nav-courses-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(4px);
+          }
+          .nav-courses-menu li { margin: 0; }
+          .nav-courses-menu a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #3F3F46;
+            text-decoration: none;
+          }
+          .nav-courses-menu a:hover { background: #F4F4F5; color: #09090B; }
           .nav-hamburger {
             display: none;
             flex-direction: column;
