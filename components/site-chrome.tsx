@@ -157,7 +157,7 @@ const NAV_LINKS = [
   { href: '/about', label: 'About' },
 ];
 
-const COURSE_LINKS = [
+export const COURSE_LINKS = [
   { href: '/hsc-maths-standard-2', label: 'Standard 2' },
   { href: '/hsc-maths-advanced', label: 'Advanced' },
   { href: '/hsc-maths-extension-1', label: 'Extension 1' },
@@ -165,7 +165,7 @@ const COURSE_LINKS = [
   { href: '/hsc-maths-past-papers', label: 'Past Papers' },
 ];
 
-const BLOG_URL = 'https://blog.practicepapers.io';
+export const BLOG_URL = 'https://blog.practicepapers.io';
 
 export function SiteNav() {
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
