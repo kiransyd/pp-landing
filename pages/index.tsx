@@ -4,327 +4,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { motion, useScroll, useTransform, Variants, useInView, useMotionValue, animate, AnimatePresence } from 'motion/react';
+import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'motion/react';
 import { Globe, ArrowRight, Instagram, Twitter, ChevronDown, Menu, X } from 'lucide-react';
 import { SiteFooter, SITE_URL, breadcrumbLd, COURSE_LINKS, BLOG_URL } from '@/components/site-chrome';
+import { ProductTour, TOUR_CSS } from '@/components/product-tour';
 
-// Animated counter component
-function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const motionVal = useMotionValue(0);
-  const inView = useInView(ref, { once: true });
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(motionVal, to, {
-      duration: 1.5,
-      ease: 'easeOut',
-      onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = Math.round(v) + suffix;
-      },
-    });
-    return controls.stop;
-  }, [inView, motionVal, to, suffix]);
-  return <span ref={ref}>0{suffix}</span>;
-}
-
-// Isaac animated face — transitions between happy, thinking, and talking moods
-function IsaacFace({ mood }: { mood: 'happy' | 'thinking' | 'talking' }) {
-  const [mouthOpen, setMouthOpen] = useState(false);
-  const [blinking, setBlinking] = useState(false);
-
-  useEffect(() => {
-    if (mood !== 'talking') { setMouthOpen(false); return; }
-    const interval = setInterval(() => setMouthOpen(o => !o), 400);
-    return () => clearInterval(interval);
-  }, [mood]);
-
-  useEffect(() => {
-    if (mood !== 'talking') { setBlinking(false); return; }
-    const timer = setTimeout(() => {
-      setBlinking(true);
-      setTimeout(() => setBlinking(false), 150);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, [mood]);
-
-  const pCx = mood === 'thinking' ? -1 : 0;
-  const pCy = mood === 'thinking' ? -0.8 : mood === 'talking' ? -0.2 : 0;
-  const cheekOp = mood === 'happy' ? 0.35 : mood === 'thinking' ? 0.15 : 0.28;
-
-  return (
-    <motion.div
-      animate={{ y: mood === 'thinking' ? 0 : [0, -1, 0] }}
-      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-    >
-      <motion.svg
-        width="32" height="32" viewBox="0 0 40 40" fill="none"
-        style={{ transformOrigin: 'center', display: 'block' }}
-        animate={{
-          rotate: mood === 'talking' ? [0, 1, -1, 0] : mood === 'thinking' ? -4 : 0,
-        }}
-        transition={mood === 'talking'
-          ? { duration: 1.5, repeat: Infinity, ease: 'easeInOut' }
-          : { duration: 0.4 }
-        }
-      >
-        <rect width="40" height="40" rx="12" fill="#FFDAA6" />
-        {/* Eye whites */}
-        <circle cx="14" cy="17" r="3.5" fill="#FFFFFF" />
-        <circle cx="26" cy="17" r="3.5" fill="#FFFFFF" />
-        {/* Pupils — animate position for mood, ry for blink */}
-        <motion.ellipse
-          fill="#2D2B3D"
-          animate={{ cx: 14 + pCx, cy: 17 + pCy, rx: 2.5, ry: blinking ? 0.25 : 2.5 }}
-          transition={{ duration: 0.15 }}
-        />
-        <motion.ellipse
-          fill="#2D2B3D"
-          animate={{ cx: 26 + pCx, cy: 17 + pCy, rx: 2.5, ry: blinking ? 0.25 : 2.5 }}
-          transition={{ duration: 0.15 }}
-        />
-        {/* Highlights */}
-        <circle cx="13" cy="16" r="1" fill="#fff" opacity="0.8" />
-        <circle cx="25" cy="16" r="1" fill="#fff" opacity="0.8" />
-        {/* Cheeks */}
-        <motion.ellipse cx="12" cy="21" rx="4" ry="2.5" fill="#FFBCBC"
-          animate={{ opacity: cheekOp }} transition={{ duration: 0.3 }}
-        />
-        <motion.ellipse cx="28" cy="21" rx="4" ry="2.5" fill="#FFBCBC"
-          animate={{ opacity: cheekOp }} transition={{ duration: 0.3 }}
-        />
-        {/* Mouth — happy smile */}
-        <motion.path d="M15 24 Q20 28 25 24" stroke="#C75A3A" strokeWidth="2"
-          strokeLinecap="round" fill="none"
-          animate={{ opacity: mood === 'happy' ? 1 : 0 }} transition={{ duration: 0.2 }}
-        />
-        {/* Mouth — thinking pout */}
-        <motion.path d="M17 24.5 Q20 25.5 23 24.5" stroke="#C75A3A" strokeWidth="2"
-          strokeLinecap="round" fill="none"
-          animate={{ opacity: mood === 'thinking' ? 1 : 0 }} transition={{ duration: 0.2 }}
-        />
-        {/* Mouth — talking closed */}
-        <motion.path d="M15 24 Q20 28 25 24" stroke="#C75A3A" strokeWidth="2"
-          strokeLinecap="round" fill="none"
-          animate={{ opacity: mood === 'talking' && !mouthOpen ? 1 : 0 }} transition={{ duration: 0.1 }}
-        />
-        {/* Mouth — talking open */}
-        <motion.path d="M16 23.5 Q20 27 24 23.5" stroke="#C75A3A" strokeWidth="2"
-          strokeLinecap="round" fill="#E8735A"
-          animate={{ opacity: mood === 'talking' && mouthOpen ? 1 : 0 }} transition={{ duration: 0.1 }}
-        />
-      </motion.svg>
-    </motion.div>
-  );
-}
-
-// Isaac response tokens for word-by-word streaming
-const ISAAC_STREAM: Array<{ t: string; f?: 'b' | 'i' | 'tr'; br?: boolean }> = [
-  // Paragraph 1
-  { t: 'Great', f: 'b' }, { t: 'question.', f: 'b' },
-  { t: 'Setting' }, { t: 'y\u00a0=\u00a0x\u00b2', f: 'i' }, { t: 'equal' }, { t: 'to' },
-  { t: 'y\u00a0=\u00a04\u00a0\u2212\u00a0x\u00b2', f: 'i' }, { t: 'finds' }, { t: 'where' },
-  { t: 'the' }, { t: 'curves' }, { t: 'cross' }, { t: '\u2014' }, { t: 'those' },
-  { t: 'are' }, { t: 'your' }, { t: 'integration' }, { t: 'bounds.' },
-  // Paragraph 2
-  { t: 'Think', br: true }, { t: 'of' }, { t: 'it' }, { t: 'this' }, { t: 'way:' },
-  { t: 'you' }, { t: "can\u2019t" }, { t: 'calculate' }, { t: 'the' }, { t: 'area' },
-  { t: 'between', f: 'i' }, { t: 'two' }, { t: 'curves' }, { t: 'until' },
-  { t: 'you' }, { t: 'know' }, { t: 'where', f: 'i' }, { t: 'they', f: 'i' },
-  { t: 'meet.', f: 'i' }, { t: 'The' }, { t: 'intersection' }, { t: 'points' },
-  { t: 'give' }, { t: 'you' }, { t: 'the' }, { t: 'limits' }, { t: 'of' },
-  { t: 'your' }, { t: 'definite' }, { t: 'integral.' },
-  // Trap callout
-  { t: 'Common', br: true, f: 'tr' }, { t: 'HSC', f: 'tr' }, { t: 'trap:', f: 'tr' },
-  { t: 'students', f: 'tr' }, { t: 'forget', f: 'tr' }, { t: 'to', f: 'tr' },
-  { t: 'check', f: 'tr' }, { t: 'which', f: 'tr' }, { t: 'curve', f: 'tr' },
-  { t: 'is', f: 'tr' }, { t: 'on', f: 'tr' }, { t: 'top.', f: 'tr' },
-];
-
-// Isaac animated chat panel — interactive on hover/scroll
-function IsaacAnimatedPanel() {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const streamRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const isInView = useInView(panelRef, { margin: "-100px", once: true });
-  const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [mood, setMood] = useState<'happy' | 'thinking' | 'talking'>('happy');
-  const [showUserMsg, setShowUserMsg] = useState(false);
-  const [showResponse, setShowResponse] = useState(false);
-  const [streamCount, setStreamCount] = useState(0);
-  const [showPills, setShowPills] = useState(false);
-
-  useEffect(() => {
-    if (isInView && !hasPlayedOnce) {
-      setHasPlayedOnce(true);
-      setIsPlaying(true);
-    }
-  }, [isInView, hasPlayedOnce]);
-
-  const handleMouseEnter = () => {
-    if (!isPlaying) {
-      setIsPlaying(true);
-    }
-  };
-
-  useEffect(() => {
-    if (!isPlaying) return;
-
-    // Reset everything for playback
-    setShowUserMsg(false);
-    setShowResponse(false);
-    setStreamCount(0);
-    setShowPills(false);
-    setMood('happy');
-
-    const timers = [
-      // User message slides in
-      setTimeout(() => setShowUserMsg(true), 1000),
-      // Isaac considers the question briefly
-      setTimeout(() => setMood('thinking'), 2500),
-      // Isaac starts talking — stream response word by word
-      setTimeout(() => {
-        setMood('talking');
-        setShowResponse(true);
-        let count = 0;
-        streamRef.current = setInterval(() => {
-          count++;
-          setStreamCount(count);
-          if (count >= ISAAC_STREAM.length) {
-            clearInterval(streamRef.current!);
-            streamRef.current = null;
-          }
-        }, 70);
-      }, 3500),
-      // Streaming done (~8.2s depending on tokens) — back to happy
-      setTimeout(() => setMood('happy'), 8500),
-      // Language pills
-      setTimeout(() => setShowPills(true), 9000),
-      // Finished playing, allow retrigger
-      setTimeout(() => setIsPlaying(false), 9500),
-    ];
-
-    return () => {
-      timers.forEach(clearTimeout);
-      if (streamRef.current) {
-        clearInterval(streamRef.current);
-        streamRef.current = null;
-      }
-    };
-  }, [isPlaying]);
-
-  // Find the index of the first trap token for the divider
-  const firstTrapIdx = ISAAC_STREAM.findIndex(tk => tk.f === 'tr');
-
-  return (
-    <div ref={panelRef} style={{ minHeight: 440, cursor: isPlaying ? 'default' : 'pointer' }} onMouseEnter={handleMouseEnter} title={isPlaying ? "" : "Hover to replay simulation"}>
-      <motion.div
-        className="isaac-panel"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ 
-          opacity: 1, 
-          scale: 1,
-          boxShadow: mood === 'thinking' 
-            ? [
-                '0 0 0px 0px rgba(139,92,246,0), 0 30px 60px -15px rgba(0,0,0,0.6)', 
-                '0 0 0px 4px rgba(139,92,246,0.5), 0 20px 40px -10px rgba(139,92,246,0.3)', 
-                '0 0 0px 0px rgba(139,92,246,0), 0 30px 60px -15px rgba(0,0,0,0.6)'
-              ] 
-            : '0 0 0px 0px rgba(0,0,0,0), 0 30px 60px -15px rgba(0,0,0,0.6)',
-          borderColor: mood === 'thinking' 
-            ? ['rgba(199,210,254,0.10)', 'rgba(129,140,248,0.7)', 'rgba(199,210,254,0.10)'] 
-            : 'rgba(199,210,254,0.10)'
-        }}
-        transition={{ 
-          type: 'spring', stiffness: 420, damping: 32,
-          boxShadow: mood === 'thinking' ? { duration: 1.5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.5 },
-          borderColor: mood === 'thinking' ? { duration: 1.5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.5 }
-        }}
-      >
-            {/* Header with animated face */}
-            <div className="isaac-header">
-              <IsaacFace mood={mood} />
-              <div>
-                <div className="isaac-header-name">Isaac</div>
-                <div className="isaac-header-status">AI Maths Tutor</div>
-              </div>
-            </div>
-
-            {/* Chat body */}
-            <div className="isaac-body">
-              {/* User message */}
-              <AnimatePresence>
-                {showUserMsg && (
-                  <motion.div
-                    key="user-msg"
-                    className="isaac-user-msg"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ type: 'spring', bounce: 0, duration: 0.5 }}
-                  >
-                    Why do we set the two equations equal to each other first?
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Isaac response — word-by-word streaming */}
-              <AnimatePresence>
-                {showResponse && (
-                  <motion.div
-                    key="bot-msg"
-                    className="isaac-bot-msg"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {ISAAC_STREAM.slice(0, streamCount).map((tk, i) => (
-                      <React.Fragment key={i}>
-                        {tk.br && i > 0 && (
-                          i === firstTrapIdx
-                            ? <span style={{ display: 'block', marginTop: 8, paddingTop: 8, borderTop: '1px solid rgba(199,210,254,0.12)' }} />
-                            : <span style={{ display: 'block', marginTop: 8 }} />
-                        )}
-                        {tk.f === 'b' ? <strong>{tk.t} </strong>
-                          : tk.f === 'i' ? <em>{tk.t} </em>
-                          : tk.f === 'tr' ? <span style={{ color: '#FCD34D', fontWeight: 600, fontSize: 12 }}>{tk.t} </span>
-                          : <>{tk.t} </>}
-                      </React.Fragment>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Language pills */}
-            <AnimatePresence>
-              {showPills && (
-                <motion.div
-                  key="pills"
-                  className="language-pills-wrap"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <div className="language-pills-label">Explain in your language</div>
-                  <div className="language-pills">
-                    {['\u0627\u0644\u0639\u0631\u0628\u064A\u0629', '\u4E2D\u6587', '\u0939\u093F\u0928\u094D\u0926\u0940', 'Ti\u1EBFng Vi\u1EC7t', '\uD55C\uAD6D\uC5B4', '\u65E5\u672C\u8A9E'].map((lang, i) => (
-                      <motion.span
-                        key={lang}
-                        className="language-pill"
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.08, duration: 0.3 }}
-                      >
-                        {lang}
-                      </motion.span>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-    </div>
-  );
-}
 
 const containerVariant: Variants = {
   hidden: { opacity: 0 },
@@ -348,151 +32,6 @@ const itemVariant: Variants = {
 };
 
 const YEAR = new Date().getFullYear();
-
-// Animated demonstration of the Reveal Solution interaction
-function AnimatedSolutionDemo() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { margin: "-100px", once: true });
-  const [isRevealed, setIsRevealed] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-  
-  useEffect(() => {
-    if (!isInView) return;
-    let isSubscribed = true;
-    
-    const runAnimation = async () => {
-      await new Promise(r => setTimeout(r, 1000));
-      if (!isSubscribed) return;
-
-      while (isSubscribed) {
-        setIsRevealed(false);
-        setIsClicked(false);
-        setIsHovered(false);
-        
-        await new Promise(r => setTimeout(r, 1500));
-        if (!isSubscribed) break;
-        
-        // Mouse moves to button (Hover state triggers)
-        setIsHovered(true);
-        await new Promise(r => setTimeout(r, 600));
-        if (!isSubscribed) break;
-        
-        // Mouse clicks
-        setIsClicked(true);
-        await new Promise(r => setTimeout(r, 150));
-        if (!isSubscribed) break;
-        
-        // Mouse releases click, button reveals solution
-        setIsClicked(false);
-        setIsHovered(false); // mouse moves away
-        setIsRevealed(true);
-        
-        // Wait some seconds reading the solution
-        await new Promise(r => setTimeout(r, 4500));
-      }
-    };
-    
-    runAnimation();
-    
-    return () => { isSubscribed = false; };
-  }, [isInView]);
-
-  return (
-    <motion.div 
-      ref={containerRef}
-      style={{ width: '100%', maxWidth: '340px', position: 'relative', zIndex: 1 }}
-      variants={containerVariant}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-    >
-      {/* The Question Card */}
-      <motion.div variants={itemVariant} className="demo-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span className="demo-chip">Question 14b</span>
-          <span className="demo-marks">4 marks</span>
-        </div>
-        <div className="demo-question">
-          Find the exact area enclosed between the curves <br />
-          <span className="demo-math">y = x²</span> and <span className="demo-math">y = 4 − x²</span>.
-        </div>
-
-        <motion.div
-          animate={{ 
-            scale: isClicked ? 0.96 : (isHovered ? 1.02 : 1), 
-            backgroundColor: (isHovered || isClicked) ? '#5D55F0' : '#4F46E5' 
-          }}
-          transition={{ duration: 0.15 }}
-          style={{ width: '100%', color: '#fff', fontSize: '11px', fontWeight: 600, padding: '11px 0', borderRadius: '999px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '6px' }}
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z"></path></svg>
-          Reveal Solution
-        </motion.div>
-        
-        {/* Animated Mouse Cursor */}
-        <AnimatePresence>
-          {!isRevealed && (
-            <motion.div
-              initial={{ x: 120, y: 150, opacity: 0 }}
-              animate={{ 
-                x: isHovered ? 0 : 120, 
-                y: isHovered ? 0 : 150, 
-                opacity: isHovered ? 1 : 0, 
-                scale: isClicked ? 0.85 : 1 
-              }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ 
-                x: { type: 'spring', damping: 20, stiffness: 100 },
-                y: { type: 'spring', damping: 20, stiffness: 100 },
-                opacity: { duration: 0.2 },
-                scale: { duration: 0.1 }
-              }}
-              style={{
-                position: 'absolute',
-                bottom: '10px',
-                right: '40%',
-                zIndex: 10,
-                pointerEvents: 'none',
-                transformOrigin: 'top left'
-              }}
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter: 'drop-shadow(0 6px 12px rgba(139, 92, 246, 0.4))' }}>
-                <path d="M5.5 3.5L16.5 14L11.5 15L8 20.5L5.5 3.5Z" fill="#8B5CF6" stroke="#FFFFFF" strokeWidth="1.5" strokeLinejoin="round"/>
-              </svg>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* The Unfolded Solution Card */}
-      <AnimatePresence>
-        {isRevealed && (
-          <motion.div
-            initial={{ opacity: 0, height: 0, scale: 0.95 }}
-            animate={{ opacity: 1, height: 'auto', scale: 1 }}
-            exit={{ opacity: 0, height: 0, scale: 0.95 }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.5 }}
-            style={{ overflow: 'hidden' }}
-          >
-            <div className="demo-solution">
-              <div style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', width: '2px', height: '12px', background: 'rgba(52, 211, 153, 0.35)' }} />
-              <div className="demo-step">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                Step 1: Find points of intersection
-              </div>
-              <div className="demo-working">
-                x² = 4 − x² <br />
-                2x² = 4 <br />
-                x = ±√2
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
 
 // FAQ content — also serialised into FAQPage structured data for SEO
 const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
@@ -809,14 +348,21 @@ function CinematicHero() {
   );
 }
 
+// A paper "sheet" that rises and flattens over the night as it scrolls in.
+function PaperChapter({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.35'] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const radius = useTransform(scrollYProgress, [0, 1], [96, 48]);
+  return (
+    <motion.div ref={ref} className="chapter-paper" style={{ scale, borderRadius: radius }}>
+      {children}
+    </motion.div>
+  );
+}
+
 export default function Home() {
   const { scrollYProgress } = useScroll();
-
-  // Parallax offsets for the 3 feature blocks (adjust range as needed)
-  const y1 = useTransform(scrollYProgress, [0.1, 0.4], [50, -50]);
-  const y2 = useTransform(scrollYProgress, [0.3, 0.6], [50, -50]);
-  const y3 = useTransform(scrollYProgress, [0.5, 0.8], [50, -50]);
-  const y4 = useTransform(scrollYProgress, [0.6, 0.85], [50, -50]);
 
   // Parallax for pain section image
   const painImageY = useTransform(scrollYProgress, [0.05, 0.25], [30, -30]);
@@ -912,7 +458,7 @@ export default function Home() {
         />
         <style dangerouslySetInnerHTML={{
           __html: `
-          @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap');
 
           /* Everything below lives in the base layer so Tailwind utilities
              (a later cascade layer) can override it — otherwise this unlayered
@@ -1956,6 +1502,116 @@ export default function Home() {
             .footer-links { gap: 16px; }
           }
 
+
+          /* ============================================================
+             PAPER CHAPTERS — warm exam-paper sheets that rise over the
+             night. Same type and accent; ink instead of light.
+             ============================================================ */
+          .chapter-paper {
+            --pp-paper: #F3F0E8;
+            --pp-paper-2: #FBF9F4;
+            --pp-ink: #0B0B12;
+            --pp-ink-2: #3E3E4C;
+            --pp-ink-3: #66667A;
+            --pp-rule: rgba(11, 11, 18, 0.10);
+            --pp-rule-strong: rgba(11, 11, 18, 0.16);
+            position: relative;
+            z-index: 2;
+            background: var(--pp-paper);
+            color: var(--pp-ink);
+            border-radius: 48px;
+            overflow: hidden;
+            transform-origin: 50% 0%;
+            box-shadow: 0 -40px 120px -40px rgba(79, 70, 229, 0.35);
+          }
+          /* faint ruled lines + grain: it is, after all, paper */
+          .chapter-paper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+              repeating-linear-gradient(180deg, transparent 0, transparent 39px, rgba(67, 56, 202, 0.045) 39px, rgba(67, 56, 202, 0.045) 40px),
+              url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+          }
+          .chapter-paper > section { position: relative; z-index: 1; border-top: none; }
+          .chapter-paper > section + section { border-top: 1px solid var(--pp-rule); }
+          .chapter-paper ::selection { background: rgba(79, 70, 229, 0.22); color: var(--pp-ink); }
+
+          .chapter-paper .solution-headline, .chapter-paper .how-headline,
+          .chapter-paper .social-headline, .chapter-paper .pricing-headline,
+          .chapter-paper .feature-card-title, .chapter-paper .how-step-title,
+          .chapter-paper .testimonial-text, .chapter-paper .pricing-plan-name,
+          .chapter-paper .pricing-price { color: var(--pp-ink); }
+          .chapter-paper .solution-body, .chapter-paper .feature-card-body,
+          .chapter-paper .how-step-body, .chapter-paper .pricing-descriptor,
+          .chapter-paper .pricing-features li { color: var(--pp-ink-2); }
+          .chapter-paper .testimonial-author, .chapter-paper .pricing-fine-print,
+          .chapter-paper .pricing-price span { color: var(--pp-ink-3); }
+          .chapter-paper .testimonial-author strong { color: var(--pp-ink); }
+
+          .chapter-paper .solution-section::before { display: none; }
+          .chapter-paper .feature-card { border-top-color: var(--pp-ink); }
+          .chapter-paper .feature-card-icon { color: #4338CA; }
+
+          .chapter-paper .how-connector { background: linear-gradient(90deg, #4338CA, rgba(67, 56, 202, 0.15)); }
+          .chapter-paper .how-step-number {
+            color: #fff;
+            background: var(--pp-ink);
+            border-color: var(--pp-ink);
+            box-shadow: 0 0 0 6px var(--pp-paper), 0 12px 24px -10px rgba(11, 11, 18, 0.5);
+          }
+
+          .chapter-paper .social-image-wrapper { border-color: var(--pp-rule); box-shadow: 0 40px 80px -40px rgba(11, 11, 18, 0.45); }
+          .chapter-paper .social-image-wrapper img { filter: none; }
+          .chapter-paper .social-image-wrapper::after { background: linear-gradient(180deg, transparent 55%, rgba(11, 11, 18, 0.35) 100%); }
+          .chapter-paper .testimonial-card {
+            background: var(--pp-paper-2);
+            border-color: var(--pp-rule);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -28px rgba(11, 11, 18, 0.35);
+          }
+
+          .chapter-paper .pricing-section::before { display: none; }
+          .chapter-paper .pricing-card {
+            background: var(--pp-paper-2);
+            border-color: var(--pp-rule-strong);
+            box-shadow: 0 24px 50px -36px rgba(11, 11, 18, 0.4);
+          }
+          .chapter-paper .pricing-divider { border-top-color: var(--pp-rule); }
+          .chapter-paper .pricing-features li svg { color: #4338CA; }
+          .chapter-paper .btn-outline { background: transparent; color: var(--pp-ink); border-color: var(--pp-ink); }
+          .chapter-paper .btn-outline:hover { background: var(--pp-ink); color: #fff; }
+          /* the recommended plan is a piece of the night, set on paper */
+          .chapter-paper .pricing-card.recommended {
+            background: radial-gradient(120% 80% at 50% 0%, rgba(79, 70, 229, 0.45) 0%, rgba(79, 70, 229, 0) 60%), #0B0B14;
+            border-color: rgba(129, 140, 248, 0.45);
+            box-shadow: 0 50px 90px -40px rgba(49, 46, 129, 0.75);
+          }
+          .chapter-paper .pricing-card.recommended .pricing-plan-name,
+          .chapter-paper .pricing-card.recommended .pricing-price { color: #F2F2F7; }
+          .chapter-paper .pricing-card.recommended .pricing-descriptor,
+          .chapter-paper .pricing-card.recommended .pricing-features li { color: #C4C4D4; }
+          .chapter-paper .pricing-card.recommended .pricing-price span { color: #9A9AAE; }
+          .chapter-paper .pricing-card.recommended .pricing-divider { border-top-color: rgba(199, 210, 254, 0.14); }
+          .chapter-paper .pricing-card.recommended .pricing-features li svg { color: #A5B4FC; }
+
+          .chapter-night { position: relative; z-index: 1; }
+          .chapter-night + .chapter-paper, .chapter-paper + .chapter-night { margin-top: -48px; }
+          .chapter-paper + .chapter-night > section:first-child { padding-top: 208px; border-top: none; }
+          .chapter-night + .chapter-paper > section:first-child { padding-top: 160px; }
+
+          @media (max-width: 900px) {
+            .chapter-paper { border-radius: 28px; }
+            .chapter-night + .chapter-paper, .chapter-paper + .chapter-night { margin-top: -28px; }
+            .chapter-paper + .chapter-night > section:first-child { padding-top: 124px; }
+            .chapter-night + .chapter-paper > section:first-child { padding-top: 96px; }
+          }
+
+          ${TOUR_CSS}
+          .tour-section { padding: 120px 40px 80px; }
+          @media (max-width: 900px) { .tour-section { padding: 96px 20px; } }
+
           /* LIQUID GLASS — tinted with the site's indigo accent */
           .liquid-glass {
             background: rgba(129, 140, 248, 0.07);
@@ -1988,6 +1644,7 @@ export default function Home() {
       <CinematicHero />
 
 
+      <div className="chapter-night">
       {/* SECTION 2 — PAIN */}
       <section className="pain-section" id="pain">
         <motion.div
@@ -2038,7 +1695,10 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* SECTION 4 — SOLUTION DARK */}
+      </div>
+
+      <PaperChapter>
+      {/* SECTION 4 — SOLUTION (paper) */}
       <section className="solution-section" id="how-it-works">
         <motion.div
           className="solution-inner"
@@ -2139,294 +1799,46 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* SECTION 5 — FEATURE DEEP DIVE */}
-      <section className="features-section" id="features">
+      </PaperChapter>
 
-        {/* Feature 1: screenshot left, text right */}
-        <motion.div
-          className="feature-block"
-          variants={itemVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.div className="screenshot-wrap" style={{ y: y1 }}>
-            <div className="screenshot-placeholder">
-              <div className="screenshot-inner-chrome">
-                <div className="browser-dots">
-                  <div className="browser-dot dot-red"></div>
-                  <div className="browser-dot dot-yellow"></div>
-                  <div className="browser-dot dot-green"></div>
-                </div>
-                <div className="browser-url">
-                  <svg style={{ marginRight: '6px', opacity: 0.5, verticalAlign: 'middle' }} width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                  practicepapers.io/topics
-                </div>
-              </div>
-              <div className="screenshot-body-content">
-
-                {/* Stunning Bento Box Visualization */}
-                <div className="screen-glow" style={{ top: '-50px', right: '-50px' }} />
-
-                <motion.div
-                  className="bento-grid"
-                  variants={containerVariant}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  <motion.div variants={itemVariant} className="bento-card large" >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                      <div>
-                        <div className="bento-title">Calculus Mastery</div>
-                        <div className="bento-value"><CountUp to={84} suffix="%" /></div>
-                        <div className="bento-sub">Top 10% of state</div>
-                      </div>
-                      <svg width="48" height="48" viewBox="0 0 36 36">
-                        <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="rgba(129, 140, 248, 0.18)" strokeWidth="3"></circle>
-                        <motion.circle
-                          cx="18" cy="18" r="15.91549430918954"
-                          fill="transparent" stroke="#818CF8" strokeWidth="3"
-                          strokeDasharray="84 16" strokeDashoffset="25" strokeLinecap="round"
-                          initial={{ strokeDasharray: "0 100" }}
-                          whileInView={{ strokeDasharray: "84 16" }}
-                          transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
-                        ></motion.circle>
-                      </svg>
-                    </div>
-                  </motion.div>
-
-                  <motion.div variants={itemVariant} className="bento-card" >
-                    <div className="bento-title" style={{ color: '#7DD3FC' }}>Trigonometry</div>
-                    <div className="bento-value" style={{ fontSize: '18px' }}><CountUp to={142} /> / 160</div>
-                    <div className="bento-sub">Questions completed</div>
-                    <div style={{ marginTop: '8px', height: '3px', background: 'rgba(125, 211, 252, 0.12)', borderRadius: '2px', overflow: 'hidden' }}>
-                      <motion.div
-                        style={{ height: '100%', background: '#7DD3FC', borderRadius: '2px' }}
-                        initial={{ width: '0%' }}
-                        whileInView={{ width: '88%' }}
-                        transition={{ duration: 1, delay: 0.6 }}
-                      />
-                    </div>
-                  </motion.div>
-
-                  <motion.div variants={itemVariant} className="bento-card" >
-                    <div className="bento-title" style={{ color: '#FCD34D' }}>Probability</div>
-                    <div className="bento-value" style={{ fontSize: '18px' }}><CountUp to={48} /> / 65</div>
-                    <div className="bento-sub">Questions completed</div>
-                    <div style={{ marginTop: '8px', height: '3px', background: 'rgba(252, 211, 77, 0.12)', borderRadius: '2px', overflow: 'hidden' }}>
-                      <motion.div
-                        style={{ height: '100%', background: '#FCD34D', borderRadius: '2px' }}
-                        initial={{ width: '0%' }}
-                        whileInView={{ width: '73%' }}
-                        transition={{ duration: 1, delay: 0.7 }}
-                      />
-                    </div>
-                  </motion.div>
-
-                </motion.div>
-
-              </div>
-            </div>
-          </motion.div>
-          <div className="feature-copy">
-            <h3 className="feature-copy-headline">Every topic. Every paper. One place.</h3>
-            <p className="feature-copy-body">Browse by course — Standard, Advanced, Extension 1, Extension 2 — then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what's left to practise.</p>
-          </div>
-        </motion.div>
-
-        {/* Feature 2: text left, screenshot right */}
-        <motion.div
-          className="feature-block reverse"
-          variants={itemVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.div className="screenshot-wrap" style={{ y: y2 }}>
-            <div className="screenshot-placeholder">
-              <div className="screenshot-inner-chrome">
-                <div className="browser-dots">
-                  <div className="browser-dot dot-red"></div>
-                  <div className="browser-dot dot-yellow"></div>
-                  <div className="browser-dot dot-green"></div>
-                </div>
-                <div className="browser-url">practicepapers.io/practice</div>
-              </div>
-              <div className="screenshot-body-content" style={{ gap: '16px' }}>
-                <div className="screen-glow" style={{ top: '10px', left: '-20px' }} />
-
-                <AnimatedSolutionDemo />
-
-              </div>
-            </div>
-          </motion.div>
-          <div className="feature-copy">
-            <h3 className="feature-copy-headline">See the question first. Attempt it. Then check your work.</h3>
-            <p className="feature-copy-body">Solutions are hidden until you ask. Because in HSC Maths, it's never just about the answer — it's about method marks, correct notation, and how you structure your working. Every solution shows you exactly how to set it out for full marks, not just what x equals.</p>
-          </div>
-        </motion.div>
-
-        {/* Feature 3: screenshot left, text right */}
-        <motion.div
-          className="feature-block"
-          variants={itemVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.div className="screenshot-wrap" style={{ y: y3 }}>
-            <div className="screenshot-placeholder">
-              <div className="screenshot-inner-chrome">
-                <div className="browser-dots">
-                  <div className="browser-dot dot-red"></div>
-                  <div className="browser-dot dot-yellow"></div>
-                  <div className="browser-dot dot-green"></div>
-                </div>
-                <div className="browser-url">practicepapers.io/weak-areas</div>
-              </div>
-              <div className="screenshot-body-content" style={{ gap: '12px' }}>
-                <div className="screen-glow" style={{ bottom: '-20px', right: '-20px' }} />
-
-                <motion.div
-                  style={{ width: '100%', maxWidth: '340px', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}
-                  variants={containerVariant}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  {[
-                    { topic: 'Integration', rate: 42, level: '2U', color: '#EF4444', gradient: 'linear-gradient(90deg, #FCA5A5, #EF4444)' },
-                    { topic: 'Complex Numbers', rate: 55, level: 'E2', color: '#F59E0B', gradient: 'linear-gradient(90deg, #FCD34D, #F59E0B)' },
-                    { topic: 'Probability', rate: 68, level: 'E1', color: '#3B82F6', gradient: 'linear-gradient(90deg, #93C5FD, #3B82F6)' },
-                    { topic: 'Trigonometry', rate: 84, level: '2U', color: '#10B981', gradient: 'linear-gradient(90deg, #6EE7B7, #10B981)' },
-                  ].map((w) => (
-                    <motion.div
-                      key={w.topic}
-                      variants={itemVariant}
-                      className="weak-row"
-                    >
-                      <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: `${w.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, }}>
-                        <div style={{ width: '12px', height: '12px', borderRadius: '3px', background: w.gradient, boxShadow: `0 2px 4px ${w.color}40` }}></div>
-                      </div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '6px' }}>
-                          <span className="weak-topic">{w.topic}</span>
-                          <span className="weak-level">{w.level}</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div className="weak-track">
-                            <motion.div
-                              style={{ height: '100%', background: w.gradient, borderRadius: '3px' }}
-                              initial={{ width: '0%' }}
-                              whileInView={{ width: `${w.rate}%` }}
-                              transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
-                            />
-                          </div>
-                          <div style={{ fontSize: '10px', fontWeight: 600, color: w.color, width: '28px', textAlign: 'right' }}>{w.rate}%</div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-              </div>
-            </div>
-          </motion.div>
-          <div className="feature-copy">
-            <h3 className="feature-copy-headline">It knows where you keep going wrong.</h3>
-            <p className="feature-copy-body">After you mark your answers, PracticePapers tracks your performance by topic — across every course level. If you're consistently dropping marks on Extension 1 Trigonometric Equations or Advanced Probability, that rises to the top. Your next session targets exactly what's costing you marks. Not a generic maths revision schedule — yours.</p>
-          </div>
-        </motion.div>
-
-        {/* Feature 4: Isaac — text left, chat panel right */}
-        <motion.div
-          className="feature-block reverse"
-          variants={itemVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.div className="screenshot-wrap" style={{ y: y4 }}>
-            <div style={{ position: 'relative' }}>
-              {/* Glow */}
-              <div className="screen-glow" style={{ top: '-40px', right: '-40px' }} />
-              <IsaacAnimatedPanel />
-            </div>
-          </motion.div>
-          <div className="feature-copy">
-            <h3 className="feature-copy-headline">A maths tutor who's awake at 11pm the night before your exam.</h3>
-            <p className="feature-copy-body">
-              Stuck on a question? Tap "Ask Isaac" next to any solution step. He'll break it down — why the method works, what the marker looks for, where students typically slip up.
-              <br /><br />
-              Isaac isn't a chatbot that gives you the answer. He explains the reasoning behind each step, flags common HSC traps, and tells you exactly how to set out your working for full marks.
-              <br /><br />
-              And if English isn't your first language, Isaac explains in yours — Arabic, Chinese, Hindi, Vietnamese, and eight other languages.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Feature 5: Build your own paper — screenshot left, text right */}
-        <motion.div
-          className="feature-block"
-          variants={itemVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.div className="screenshot-wrap">
-            <div className="screenshot-placeholder">
-              <div className="screenshot-inner-chrome">
-                <div className="browser-dots">
-                  <div className="browser-dot dot-red"></div>
-                  <div className="browser-dot dot-yellow"></div>
-                  <div className="browser-dot dot-green"></div>
-                </div>
-                <div className="browser-url">practicepapers.io/build</div>
-              </div>
-              <div className="screenshot-body-content">
-                <div className="screen-glow" style={{ top: '-40px', left: '-40px' }} />
-
-                <motion.div
-                  className="byop-card"
-                  variants={containerVariant}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  <div className="byop-head">Build your paper · pick your topics</div>
-                  {[
-                    { topic: 'Integration', count: 38, checked: true },
-                    { topic: 'Trigonometry', count: 41, checked: true },
-                    { topic: 'Vectors', count: 22, checked: true },
-                    { topic: 'Complex Numbers', count: 19, checked: false },
-                  ].map((t) => (
-                    <motion.div key={t.topic} variants={itemVariant} className={`byop-row${t.checked ? ' checked' : ''}`}>
-                      <span className="byop-check">
-                        {t.checked && (
-                          <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                        )}
-                      </span>
-                      <span className="byop-topic">{t.topic}</span>
-                      <span className="byop-count">{t.count} questions</span>
-                    </motion.div>
-                  ))}
-                  <motion.div variants={itemVariant} className="byop-bar">
-                    <span>Generate paper</span>
-                    <span className="byop-bar-meta">3 topics · ~24 questions</span>
-                  </motion.div>
-                </motion.div>
-              </div>
-            </div>
-          </motion.div>
-          <div className="feature-copy">
-            <h3 className="feature-copy-headline">Your weak spots. One focused paper.</h3>
-            <p className="feature-copy-body">Tick the topics you want to drill — say Integration, Trigonometry, and Vectors — and PracticePapers generates a custom paper pulling questions from across every past paper. Instead of sitting a whole exam to practise three topics, you sit one paper built entirely around what's actually costing you marks. Use it the night before a trial to hammer exactly what you're shaky on.</p>
-          </div>
-        </motion.div>
-
+      <div className="chapter-night">
+      {/* SECTION 5 — PRODUCT TOUR (real app, lit screen in the night) */}
+      <section className="features-section tour-section" id="features">
+        <ProductTour
+          chapters={[
+            {
+              title: 'Every topic. Every paper. One place.',
+              body: <p>Browse by course — Standard, Advanced, Extension 1, Extension 2 — then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
+            },
+            {
+              title: 'See the question first. Attempt it. Then check your work.',
+              body: <p>Solutions are hidden until you ask. Because in HSC Maths, it&apos;s never just about the answer — it&apos;s about method marks, correct notation, and how you structure your working. Every solution shows you exactly how to set it out for full marks, not just what x equals.</p>,
+            },
+            {
+              title: 'It knows where you keep going wrong.',
+              body: <p>After you mark your answers, PracticePapers tracks your performance by topic — across every course level. If you&apos;re consistently dropping marks on Extension 1 Trigonometric Equations or Advanced Probability, that rises to the top. Your next session targets exactly what&apos;s costing you marks. Not a generic maths revision schedule — yours.</p>,
+            },
+            {
+              title: "A maths tutor who's awake at 11pm the night before your exam.",
+              body: (
+                <>
+                  <p>Stuck on a question? Tap &quot;Ask Isaac&quot; next to any solution step. He&apos;ll break it down — why the method works, what the marker looks for, where students typically slip up.</p>
+                  <p style={{ marginTop: 16 }}>Isaac isn&apos;t a chatbot that gives you the answer. He explains the reasoning behind each step, flags common HSC traps, and tells you exactly how to set out your working for full marks.</p>
+                  <p style={{ marginTop: 16 }}>And if English isn&apos;t your first language, Isaac explains in yours — Arabic, Chinese, Hindi, Vietnamese, and eight other languages.</p>
+                </>
+              ),
+            },
+            {
+              title: 'Your weak spots. One focused paper.',
+              body: <p>Tick the topics you want to drill — say Integration, Trigonometry, and Vectors — and PracticePapers generates a custom paper pulling questions from across every past paper. Instead of sitting a whole exam to practise three topics, you sit one paper built entirely around what&apos;s actually costing you marks. Use it the night before a trial to hammer exactly what you&apos;re shaky on.</p>,
+            },
+          ]}
+        />
       </section>
 
+      </div>
+
+      <PaperChapter>
       {/* SECTION 6 — SOCIAL PROOF */}
       <section className="social-section">
         <motion.div
@@ -2538,6 +1950,9 @@ export default function Home() {
         </motion.div>
       </section>
 
+      </PaperChapter>
+
+      <div className="chapter-night">
       {/* SECTION 8 — EMOTIONAL CLOSE */}
       <section className="close-section">
         {/* Exam hall background */}
@@ -2595,6 +2010,7 @@ export default function Home() {
 
       {/* SECTION 9 — FOOTER */}
       <SiteFooter />
+      </div>
 
     </>
   );

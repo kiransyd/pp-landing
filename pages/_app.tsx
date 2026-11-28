@@ -52,7 +52,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       forcedTheme="light"
       disableTransitionOnChange
     >
-      <main className={`${geistSans.variable} ${geistMono.variable} overflow-x-hidden antialiased`}>
+      <main className={`${geistSans.variable} ${geistMono.variable} overflow-x-clip antialiased`}>
         <Component {...pageProps} />
       </main>
     </ThemeProvider>
