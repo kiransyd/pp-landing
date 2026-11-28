@@ -3,7 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { motion, useScroll, useTransform, Variants, useInView, useMotionValue, animate, AnimatePresence } from 'motion/react';
+import { Globe, ArrowRight, Instagram, Twitter } from 'lucide-react';
+import { SiteNav, SiteFooter, SITE_URL, breadcrumbLd } from '@/components/site-chrome';
 
 // Animated counter component
 function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
@@ -491,11 +494,284 @@ function AnimatedSolutionDemo() {
   );
 }
 
+// FAQ content — also serialised into FAQPage structured data for SEO
+const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
+  {
+    q: 'Past papers are free on the NESA website — why pay for this?',
+    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop — not the questions.',
+    aHtml: (
+      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop — not the questions.</>
+    ),
+  },
+  {
+    q: 'Which courses and year levels does it cover?',
+    a: 'PracticePapers covers all four NSW HSC Mathematics courses: Standard, Advanced, Extension 1, and Extension 2. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
+  },
+  {
+    q: 'Is the content aligned to the NSW HSC syllabus?',
+    a: 'Yes. Questions are organised around the current NESA Mathematics syllabus topics — from Functions and Calculus through to Proof, Vectors, and Complex Numbers — so what you practise maps directly to what is examined.',
+  },
+  {
+    q: 'Where do the questions come from?',
+    a: 'The bank is made up of past-paper-style HSC questions across all course levels, formatted exactly like the real exam, each with a complete step-by-step worked solution. You can practise a full paper or drill a single topic across many papers at once.',
+  },
+  {
+    q: 'Does Isaac, the AI tutor, just give my child the answers?',
+    a: 'No. Isaac is built to explain, not to hand over answers. He breaks down why a method works, what the marker is looking for, and where students commonly lose marks — and he will re-explain a step as many times as needed, in plain language. The goal is understanding that holds up under exam conditions, not a shortcut.',
+  },
+  {
+    q: 'Can I use it on my phone?',
+    a: 'Yes. PracticePapers runs in your browser on any device — phone, tablet, or laptop — with nothing to install. Most students practise on their phone between classes and review on a bigger screen at home.',
+  },
+  {
+    q: 'How much does it cost, and is there a free trial?',
+    a: 'During the beta, PracticePapers is completely free with no credit card required. After launch, plans start at $12/month for Essential and $22/month for Smart (which adds the Isaac AI tutor). Beta students lock in founding-member pricing.',
+  },
+  {
+    q: 'How do I cancel?',
+    a: 'There is nothing to cancel during the free beta. Once paid plans launch, you will be able to cancel any time from your account settings — no phone calls, no retention hoops.',
+  },
+];
+
+function FaqAccordion() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <div className="faq-list">
+      {FAQ_ITEMS.map((item, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={i} className={`faq-item${isOpen ? ' open' : ''}`}>
+            <h3 style={{ margin: 0 }}>
+              <button
+                className="faq-q"
+                aria-expanded={isOpen}
+                onClick={() => setOpen(isOpen ? null : i)}
+              >
+                {item.q}
+                <svg className="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </h3>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  className="faq-a"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <div className="faq-a-inner">{item.aHtml ?? item.a}</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  CINEMATIC HERO — full-screen looping video, liquid glass UI        */
+/* ------------------------------------------------------------------ */
+
+const HERO_VIDEO_SRC =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4';
+
+function CinematicHero() {
+  const router = useRouter();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const rafRef = useRef<number | null>(null);
+  const fadingOutRef = useRef(false);
+  const [email, setEmail] = useState('');
+
+  // 500ms rAF-based fade. Each new fade cancels any running frame and
+  // resumes from the video's current opacity rather than snapping.
+  const fadeVideoTo = (target: number, duration = 500) => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    const from = parseFloat(video.style.opacity || '0');
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = Math.min((now - start) / duration, 1);
+      video.style.opacity = String(from + (target - from) * p);
+      rafRef.current = p < 1 ? requestAnimationFrame(step) : null;
+    };
+    rafRef.current = requestAnimationFrame(step);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  // Fade out when 0.55s remain; fadingOutRef stops repeated timeUpdate
+  // events from re-triggering the fade.
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video || !video.duration) return;
+    if (video.duration - video.currentTime <= 0.55 && !fadingOutRef.current) {
+      fadingOutRef.current = true;
+      fadeVideoTo(0);
+    }
+  };
+
+  // Manual seamless loop: snap to 0 opacity, reset, play, fade back in.
+  const handleEnded = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    video.style.opacity = '0';
+    setTimeout(() => {
+      video.currentTime = 0;
+      video.play();
+      fadingOutRef.current = false;
+      fadeVideoTo(1);
+    }, 100);
+  };
+
+  const handleBetaSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push(email ? `/beta?email=${encodeURIComponent(email)}` : '/beta');
+  };
+
+  return (
+    <section className="relative flex min-h-screen flex-col overflow-hidden rounded-b-[48px] bg-black">
+      {/* Static poster frame behind the video — the video element fades in from
+          opacity 0, so this keeps the frame visible while the 20MB video loads */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero-poster.jpg"
+        alt=""
+        aria-hidden
+        className="absolute inset-0 h-full w-full translate-y-[17%] object-cover"
+      />
+
+      {/* Background video — shifted down 17% so the top of the frame is cropped */}
+      <video
+        ref={videoRef}
+        src={HERO_VIDEO_SRC}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        poster="/hero-poster.jpg"
+        style={{ opacity: 0 }}
+        onLoadedData={() => fadeVideoTo(1)}
+        onTimeUpdate={handleTimeUpdate}
+        onEnded={handleEnded}
+        className="absolute inset-0 h-full w-full translate-y-[17%] object-cover"
+      />
+
+      {/* Bottom vignette — settles the video into black before the page begins */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-48 bg-gradient-to-b from-transparent to-black" />
+
+      {/* Nav */}
+      <nav className="relative z-20 py-6 pl-6 pr-6">
+        <div className="liquid-glass mx-auto flex max-w-5xl items-center justify-between rounded-full px-6 py-3">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-white">
+              <Globe size={24} />
+              PracticePapers.io
+            </Link>
+            <div className="hidden items-center gap-8 md:flex">
+              <Link href="/features" className="text-sm font-medium text-white/80 transition-colors hover:text-white">Features</Link>
+              <Link href="/pricing" className="text-sm font-medium text-white/80 transition-colors hover:text-white">Pricing</Link>
+              <Link href="/about" className="text-sm font-medium text-white/80 transition-colors hover:text-white">About</Link>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <Link href="#how-it-works" className="hidden text-sm text-white sm:block">How it works</Link>
+            <Link href="/beta" className="liquid-glass rounded-full px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5">Join the beta</Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero content */}
+      <div className="relative z-10 flex flex-1 -translate-y-[8%] flex-col items-center justify-center px-6 py-12 text-center">
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.25em] text-white/60">
+          HSC Mathematics · NSW · {YEAR}
+        </p>
+        <h1
+          className="mb-8 max-w-4xl text-balance text-4xl leading-[1.1] tracking-tight text-white md:text-5xl lg:text-6xl"
+          style={{ fontFamily: "'Instrument Serif', serif" }}
+        >
+          <em>Band 6</em> maths students don&apos;t study more.
+          <span className="block">They practise differently.</span>
+        </h1>
+        <div className="w-full max-w-xl space-y-4">
+          <form onSubmit={handleBetaSubmit} className="liquid-glass flex items-center gap-3 rounded-full py-2 pl-6 pr-2">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              aria-label="Email address"
+              className="w-full flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/40"
+            />
+            <button type="submit" aria-label="Join the beta" className="rounded-full bg-[#4F46E5] p-3 text-white transition-colors hover:bg-[#4338CA]">
+              <ArrowRight size={20} />
+            </button>
+          </form>
+          <p className="text-balance px-4 text-sm leading-relaxed text-white">
+            Real HSC-style maths questions, full worked solutions, and a tracker that shows exactly
+            where you&apos;re losing marks. Free during the beta — no credit card required.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <span className="text-xs uppercase tracking-wider text-white/50">Covers</span>
+            {['Standard', 'Advanced', 'Extension 1', 'Extension 2'].map((course) => (
+              <span key={course} className="liquid-glass rounded-full px-3 py-1 text-xs font-medium text-white/90">
+                {course}
+              </span>
+            ))}
+          </div>
+          <div className="flex justify-center pt-2">
+            <Link href="/about" className="liquid-glass rounded-full px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5">
+              Why we built this
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Social icons */}
+      <div className="relative z-10 flex justify-center gap-4 pb-12">
+        <a
+          href="https://www.instagram.com/practicepapers.io"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="PracticePapers on Instagram"
+          className="liquid-glass rounded-full p-4 text-white/80 transition-all hover:bg-white/5 hover:text-white"
+        >
+          <Instagram size={20} />
+        </a>
+        <a
+          href="https://x.com/practicepapers"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="PracticePapers on X"
+          className="liquid-glass rounded-full p-4 text-white/80 transition-all hover:bg-white/5 hover:text-white"
+        >
+          <Twitter size={20} />
+        </a>
+        <Link
+          href="/features"
+          aria-label="Explore PracticePapers features"
+          className="liquid-glass rounded-full p-4 text-white/80 transition-all hover:bg-white/5 hover:text-white"
+        >
+          <Globe size={20} />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { scrollYProgress } = useScroll();
-  const navBorderOpacity = useTransform(scrollYProgress, [0, 0.05], [0, 1]);
-  const navBoxShadow = useTransform(scrollYProgress, [0, 0.05], ['0 0 0 rgba(9,9,11,0)', '0 1px 0 rgba(9,9,11,0.04)']);
 
   // Parallax offsets for the 3 feature blocks (adjust range as needed)
   const y1 = useTransform(scrollYProgress, [0.1, 0.4], [50, -50]);
@@ -521,12 +797,66 @@ export default function Home() {
         <meta name="twitter:title" content="PracticePapers.io — HSC Maths Practice That Actually Works" />
         <meta name="twitter:description" content="Band 6 maths students don't study more. They practise differently. Join the beta free." />
         <meta name="twitter:image" content="/og-pp.png" />
+        <link rel="canonical" href={SITE_URL} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: FAQ_ITEMS.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Product',
+              name: 'PracticePapers.io',
+              description:
+                'HSC Mathematics practice platform: real HSC-style questions, worked solutions, custom papers, weak-area tracking, and the Isaac AI maths tutor.',
+              brand: { '@type': 'Brand', name: 'PracticePapers.io' },
+              offers: [
+                {
+                  '@type': 'Offer',
+                  name: 'Essential',
+                  price: '12.00',
+                  priceCurrency: 'AUD',
+                  url: `${SITE_URL}/pricing`,
+                  availability: 'https://schema.org/InStock',
+                },
+                {
+                  '@type': 'Offer',
+                  name: 'Smart',
+                  price: '22.00',
+                  priceCurrency: 'AUD',
+                  url: `${SITE_URL}/pricing`,
+                  availability: 'https://schema.org/InStock',
+                },
+              ],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'Home', path: '/' }])) }}
+        />
         <style dangerouslySetInnerHTML={{
           __html: `
+          @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+          /* Everything below lives in the base layer so Tailwind utilities
+             (a later cascade layer) can override it — otherwise this unlayered
+             reset beats every Tailwind margin/padding class on the page. */
+          @layer base {
+
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
           html { scroll-behavior: smooth; }
@@ -1690,6 +2020,93 @@ export default function Home() {
           }
           */
 
+          /* BUILD YOUR OWN PAPER VISUAL */
+          .byop-card {
+            width: 100%;
+            max-width: 360px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 20px 50px -16px rgba(0,0,0,0.14);
+            z-index: 2;
+          }
+          .byop-head {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #71717A;
+            margin-bottom: 14px;
+          }
+          .byop-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 8px;
+            background: #fff;
+          }
+          .byop-row.checked { border-color: rgba(79,70,229,0.35); background: linear-gradient(135deg, rgba(238,242,255,0.7), rgba(255,255,255,0.9)); }
+          .byop-check {
+            width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0;
+            border: 1.5px solid #D4D4D8; display: flex; align-items: center; justify-content: center;
+            color: #fff;
+          }
+          .byop-row.checked .byop-check { background: #4F46E5; border-color: #4F46E5; }
+          .byop-topic { flex: 1; font-size: 13px; font-weight: 600; color: #18181B; }
+          .byop-count { font-size: 11px; color: #A1A1AA; font-weight: 500; }
+          .byop-bar {
+            margin-top: 14px;
+            background: #18181B;
+            color: #fff;
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+          }
+          .byop-bar-meta { font-size: 11px; color: #A1A1AA; font-weight: 500; }
+
+          /* FAQ */
+          .faq-section { padding: 140px 40px; background: #F8F7F5; border-top: 1px solid rgba(0,0,0,0.06); }
+          .faq-inner { max-width: 820px; margin: 0 auto; }
+          .faq-headline { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; letter-spacing: -0.03em; color: #09090B; margin-bottom: 16px; text-align: center; }
+          .faq-sub { font-size: 16px; color: #71717A; text-align: center; margin-bottom: 56px; }
+          .faq-list { display: flex; flex-direction: column; gap: 0; }
+          .faq-item { border-top: 1px solid rgba(0,0,0,0.08); }
+          .faq-item:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
+          .faq-q { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 26px 8px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 18px; font-weight: 600; color: #09090B; letter-spacing: -0.01em; font-family: inherit; line-height: 1.4; }
+          .faq-q:hover { color: #4F46E5; }
+          .faq-icon { flex-shrink: 0; width: 20px; height: 20px; color: #A1A1AA; transition: transform 0.25s ease; }
+          .faq-item.open .faq-icon { transform: rotate(45deg); color: #4F46E5; }
+          .faq-a { overflow: hidden; }
+          .faq-a-inner { padding: 0 8px 28px; font-size: 16px; color: #52525B; line-height: 1.75; max-width: 700px; }
+          .faq-a-inner a { color: #4F46E5; text-decoration: underline; text-underline-offset: 2px; }
+          .faq-foot { text-align: center; margin-top: 56px; font-size: 15px; color: #71717A; }
+          .faq-foot a { color: #4F46E5; font-weight: 600; text-decoration: none; }
+          .faq-foot a:hover { text-decoration: underline; }
+
+          @media (max-width: 768px) {
+            .faq-section { padding: 80px 20px; }
+            .faq-q { font-size: 16px; padding: 22px 4px; }
+          }
+
+          /* REDUCED MOTION */
+          @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+              animation-duration: 0.001ms !important;
+              animation-iteration-count: 1 !important;
+              transition-duration: 0.001ms !important;
+              scroll-behavior: auto !important;
+            }
+          }
+
           /* MOBILE */
           @media (max-width: 768px) {
             .nav { padding: 0 20px; }
@@ -1754,184 +2171,50 @@ export default function Home() {
             .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
             .footer-links { flex-wrap: wrap; gap: 16px; }
           }
+
+          /* LIQUID GLASS — tinted with the site's indigo accent */
+          .liquid-glass {
+            background: rgba(129, 140, 248, 0.07);
+            background-blend-mode: luminosity;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: none;
+            box-shadow: inset 0 1px 1px rgba(199, 210, 254, 0.15);
+            position: relative;
+            overflow: hidden;
+          }
+          .liquid-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.4px;
+            background: linear-gradient(180deg, rgba(224,231,255,0.5) 0%, rgba(199,210,254,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(199,210,254,0.15) 80%, rgba(224,231,255,0.5) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+          }
+
+          /* Brand serif — carried from the hero into every major section
+             headline so the hero reads as the brand voice, not a one-off. */
+          .section-headline, .solution-headline, .feature-copy-headline,
+          .social-headline, .pricing-headline, .close-headline,
+          .how-headline, .faq-headline {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.005em;
+          }
+
+          } /* end @layer base */
         `}} />
       </Head>
 
-      {/* NAV */}
-      <motion.nav
-        className="nav"
-        id="main-nav"
-        style={{
-          borderBottomColor: useTransform(navBorderOpacity, v => `rgba(9,9,11,${v * 0.08})`),
-          boxShadow: navBoxShadow
-        }}
-      >
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">PracticePapers.io</Link>
-          <ul className="nav-links">
-            <li><Link href="#how-it-works">How it works</Link></li>
-            <li><Link href="#pricing">Pricing</Link></li>
-            <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}><Link href="/beta" className="btn-nav">Join the beta</Link></motion.li>
-          </ul>
-          <button className="nav-hamburger" aria-label="Open menu" onClick={() => setMobileNavOpen(o => !o)}>
-            <span style={{ transform: mobileNavOpen ? 'translateY(7px) rotate(45deg)' : undefined }} />
-            <span style={{ opacity: mobileNavOpen ? 0 : 1 }} />
-            <span style={{ transform: mobileNavOpen ? 'translateY(-7px) rotate(-45deg)' : undefined }} />
-          </button>
-        </div>
-        <nav className={`nav-mobile${mobileNavOpen ? ' open' : ''}`}>
-          <Link href="#how-it-works" onClick={() => setMobileNavOpen(false)}>How it works</Link>
-          <Link href="#pricing" onClick={() => setMobileNavOpen(false)}>Pricing</Link>
-          <Link href="/beta" className="btn-nav" onClick={() => setMobileNavOpen(false)}>Join the beta</Link>
-        </nav>
-      </motion.nav>
+      {/* SECTION 1 — HERO (cinematic video, includes its own glass nav) */}
+      <CinematicHero />
 
-      {/* SECTION 1 — HERO */}
-      <section className="hero">
-        <div className="hero-inner">
-          <motion.div
-            className="hero-copy"
-            variants={containerVariant}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.span variants={itemVariant} className="eyebrow">HSC Mathematics · NSW · {YEAR}</motion.span>
-            <motion.h1 variants={itemVariant} className="hero-headline">
-              Band 6 maths students don't study more.<br />They practise differently.
-            </motion.h1>
-            <motion.p variants={itemVariant} className="hero-sub">
-              Real HSC-style questions, complete worked solutions, and a tracker that shows exactly which topics are costing you marks — so every session counts. Set up in 30 seconds. Personalised to your subjects and year level.
-            </motion.p>
-            <motion.div variants={itemVariant} className="hero-ctas">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link href="/beta" className="btn-primary">Join the beta — free</Link>
-              </motion.div>
-              <motion.div whileHover={{ x: 5 }}>
-                <Link href="#how-it-works" className="btn-link">See how it works ↓</Link>
-              </motion.div>
-            </motion.div>
-            <motion.p variants={itemVariant} className="hero-reassurance">Free during beta · No credit card required</motion.p>
-            <motion.div variants={itemVariant} className="hero-proof">
-              <span className="hero-proof-label">Covers</span>
-              <span className="course-badge">Standard</span>
-              <span className="course-badge">Advanced</span>
-              <span className="course-badge">Extension 1</span>
-              <span className="course-badge">Extension 2</span>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="hero-visual"
-            initial={{ opacity: 0, y: 30, scale: 0.95, filter: 'blur(10px)' }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-            transition={{ type: 'spring', bounce: 0, duration: 1, delay: 0.2 }}
-          >
-            <div className="hero-glow"></div>
-            <motion.div
-              className="notebook-mockup"
-              animate={{ y: [-4, 4, -4], rotate: [-1.5, -0.5, -1.5] }}
-              transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-            >
-              <div className="notebook-page">
-                <div className="notebook-top-margin"></div>
-                <div className="notebook-margin"></div>
-                <div className="notebook-content">
-
-                  <div className="handwritten-line" style={{ color: '#09090B', fontWeight: 700, fontSize: '24px', marginBottom: '8px' }}>
-                    Q: Find the derivative of f(x) = x² sin(x)
-                  </div>
-
-                  <div className="handwritten-line" style={{ position: 'relative' }}>
-                    <span style={{ color: '#2563EB', zIndex: 1 }}>f'(x) = 2x cos(x)</span>
-
-                    {/* The Scratch-out */}
-                    <motion.svg
-                      style={{ position: 'absolute', top: '50%', left: '-10px', width: '220px', height: '40px', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 2 }}
-                      viewBox="0 0 200 40"
-                      preserveAspectRatio="none"
-                    >
-                      <motion.path
-                        d="M 5 20 Q 50 5, 100 25 T 160 15 T 195 25"
-                        fill="transparent"
-                        stroke="#DC2626"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: [0, 1, 1, 0], opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: 9, delay: 1, times: [0, 0.08, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                      />
-                      <motion.path
-                        d="M 190 15 Q 150 35, 90 15 T 30 25 T 10 15"
-                        fill="transparent"
-                        stroke="#DC2626"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: [0, 1, 1, 0], opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: 9, delay: 1.4, times: [0, 0.07, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                      />
-                    </motion.svg>
-
-                    {/* The correction markup */}
-                    <motion.div
-                      style={{ position: 'absolute', right: '40px', top: '8px', color: '#DC2626', fontSize: '16px', fontWeight: 'bold', zIndex: 3 }}
-                      animate={{ opacity: [0, 1, 1, 0], scale: [0.8, 1, 1, 0.8], rotate: -15 }}
-                      transition={{ duration: 9, delay: 1.8, times: [0, 0.05, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                    >
-                      Product Rule!
-                    </motion.div>
-                  </div>
-
-                  <motion.div
-                    className="handwritten-line"
-                    style={{ marginTop: '16px', color: '#059669' }}
-                    animate={{ opacity: [0, 1, 1, 0] }}
-                    transition={{ duration: 9, delay: 2.5, times: [0, 0.07, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                  >
-                    f'(x) = x²(cos x) + 2x(sin x)
-                  </motion.div>
-                  <motion.div
-                    className="handwritten-line"
-                    style={{ color: '#059669' }}
-                    animate={{ opacity: [0, 1, 1, 0] }}
-                    transition={{ duration: 9, delay: 3, times: [0, 0.07, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                  >
-                    f'(x) = x(x cos x + 2 sin x)
-                  </motion.div>
-
-                  {/* Checkmark */}
-                  <motion.div
-                    style={{ position: 'absolute', bottom: '60px', right: '40px', color: '#059669' }}
-                    animate={{ opacity: [0, 0.8, 0.8, 0] }}
-                    transition={{ duration: 9, delay: 3.8, times: [0, 0.06, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                  >
-                    <svg width="60" height="60" viewBox="0 0 100 100" fill="none">
-                      <motion.path
-                        d="M 20 50 L 40 70 L 90 20"
-                        stroke="#059669"
-                        strokeWidth="8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        animate={{ pathLength: [0, 1, 1, 0] }}
-                        transition={{ duration: 9, delay: 3.8, times: [0, 0.06, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                      />
-                      <motion.circle
-                        cx="50" cy="50" r="45"
-                        stroke="#059669"
-                        strokeWidth="4"
-                        strokeDasharray="10 10"
-                        animate={{ opacity: [0, 0.5, 0.5, 0] }}
-                        transition={{ duration: 9, delay: 4.2, times: [0, 0.06, 0.8, 1], repeat: Infinity, repeatDelay: 0 }}
-                      />
-                    </svg>
-                  </motion.div>
-
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      {/* Persistent nav — sticks from here down so navigation survives the scroll */}
+      <SiteNav />
 
       {/* SECTION 2 — PAIN */}
       <section className="pain-section" id="pain">
@@ -2115,7 +2398,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 5 — FEATURE DEEP DIVE */}
-      < section className="features-section" >
+      <section className="features-section" id="features">
 
         {/* Feature 1: screenshot left, text right */}
         <motion.div
@@ -2346,6 +2629,66 @@ export default function Home() {
           </div>
         </motion.div>
 
+        {/* Feature 5: Build your own paper — screenshot left, text right */}
+        <motion.div
+          className="feature-block"
+          variants={itemVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          <motion.div className="screenshot-wrap">
+            <div className="screenshot-placeholder">
+              <div className="screenshot-inner-chrome">
+                <div className="browser-dots">
+                  <div className="browser-dot dot-red"></div>
+                  <div className="browser-dot dot-yellow"></div>
+                  <div className="browser-dot dot-green"></div>
+                </div>
+                <div className="browser-url" style={{ background: 'rgba(255,255,255,0.5)', borderRadius: '4px', padding: '3px 10px', fontSize: '11px', color: '#71717A', flex: 1 }}>practicepapers.io/build</div>
+              </div>
+              <div className="screenshot-body-content">
+                <div style={{ position: 'absolute', top: '-40px', left: '-40px', width: '220px', height: '220px', background: 'radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 70%)', filter: 'blur(28px)', zIndex: 0 }} />
+
+                <motion.div
+                  className="byop-card"
+                  variants={containerVariant}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                >
+                  <div className="byop-head">Build your paper · pick your topics</div>
+                  {[
+                    { topic: 'Integration', count: 38, checked: true },
+                    { topic: 'Trigonometry', count: 41, checked: true },
+                    { topic: 'Vectors', count: 22, checked: true },
+                    { topic: 'Complex Numbers', count: 19, checked: false },
+                  ].map((t) => (
+                    <motion.div key={t.topic} variants={itemVariant} className={`byop-row${t.checked ? ' checked' : ''}`}>
+                      <span className="byop-check">
+                        {t.checked && (
+                          <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        )}
+                      </span>
+                      <span className="byop-topic">{t.topic}</span>
+                      <span className="byop-count">{t.count} questions</span>
+                    </motion.div>
+                  ))}
+                  <motion.div variants={itemVariant} className="byop-bar">
+                    <span>Generate paper</span>
+                    <span className="byop-bar-meta">3 topics · ~24 questions</span>
+                  </motion.div>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+          <div className="feature-copy">
+            <span className="feature-copy-eyebrow">Build your own paper</span>
+            <h3 className="feature-copy-headline">Your weak spots. One focused paper.</h3>
+            <p className="feature-copy-body">Tick the topics you want to drill — say Integration, Trigonometry, and Vectors — and PracticePapers generates a custom paper pulling questions from across every past paper. Instead of sitting a whole exam to practise three topics, you sit one paper built entirely around what's actually costing you marks. Use it the night before a trial to hammer exactly what you're shaky on.</p>
+          </div>
+        </motion.div>
+
       </section>
 
       {/* SECTION 6 — SOCIAL PROOF */}
@@ -2499,19 +2842,24 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* SECTION 8.5 — FAQ */}
+      <section className="faq-section" id="faq">
+        <motion.div
+          className="faq-inner"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="faq-headline">Questions, answered</h2>
+          <p className="faq-sub">Everything students and parents ask before getting started.</p>
+          <FaqAccordion />
+          <p className="faq-foot">Still wondering something? <Link href="/beta">Join the beta</Link> — it&apos;s free, and you can try everything yourself.</p>
+        </motion.div>
+      </section>
+
       {/* SECTION 9 — FOOTER */}
-      < footer className="footer" >
-        <div className="footer-inner">
-          <Link href="/" className="footer-logo">PracticePapers.io</Link>
-          <ul className="footer-links">
-            <li><Link href="#how-it-works">How it works</Link></li>
-            <li><Link href="#pricing">Pricing</Link></li>
-            <li><Link href="/beta">Join beta</Link></li>
-            <li><Link href="/privacy">Privacy policy</Link></li>
-          </ul>
-          <span className="footer-copy">© {YEAR} PracticePapers.io</span>
-        </div>
-      </footer >
+      <SiteFooter />
 
     </>
   );

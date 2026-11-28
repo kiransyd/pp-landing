@@ -70,7 +70,7 @@ Structure the page using this arc:
 
 **Eyebrow text (small caps, tracked out, muted):**
 ```
-HSC Mathematics · NSW · 2025
+HSC Mathematics · NSW · 2026
 ```
 
 **Headline (large, tight tracking, serif or premium sans):**
@@ -81,8 +81,8 @@ you should feel ready.
 
 **Subheadline (medium weight, comfortable line height, zinc-500):**
 ```
-PracticePapers.io gives you real HSC-style questions,
-worked solutions, and a tool that learns where you're going wrong —
+PracticePapers.io gives you real HSC-style questions, worked solutions,
+an AI maths tutor, and a tool that learns where you're going wrong —
 so you can fix it before it costs you marks.
 ```
 
@@ -103,7 +103,7 @@ Used by students preparing for Advanced, Extension 1, and Extension 2
 ```
 
 **App screenshot placeholder:**
-`[SCREENSHOT: The main papers browsing page — showing subject cards and paper listings. Floating in a browser chrome mockup, slight 3D tilt, soft shadow.]`
+`[SCREENSHOT: The personalised dashboard — a serif "Good morning, [name]" greeting, the 2×2 overview band (Average Score with trend, Recent Papers sparkline, Completion progress, Focus Area), and the graph-paper paper cards below. Floating in a browser chrome mockup, slight 3D tilt, soft shadow.]`
 
 ---
 
@@ -185,7 +185,7 @@ Not general study. Not passive review. Deliberate, targeted practice —
 with the feedback loop that makes it stick.
 ```
 
-**3 feature cards (dark cards on dark bg, subtle border, icon top-left):**
+**Feature cards (dark cards on dark bg, subtle border, icon top-left). Use a 2×3 grid (or 3+3 on wide, stacking on mobile):**
 
 1. **Real HSC-style papers**
    - Icon: a clean document icon
@@ -199,25 +199,39 @@ with the feedback loop that makes it stick.
    - Icon: a crosshair / target icon
    - Copy: `Choose a topic — Integration, Probability, Vectors — and drill questions from across all papers. Focused practice, not random noise.`
 
+4. **Build your own paper**
+   - Icon: a stacked-layers / plus icon
+   - Copy: `Tick the topics you want — say Calculus, Trigonometry and Vectors — and generate a custom practice paper drawn from across every past paper. Your weak spots, in one sitting.`
+
+5. **Isaac, your AI maths tutor**
+   - Icon: a friendly chat / spark icon
+   - Copy: `Stuck on a step? Tap "Ask Isaac" next to any solution and get it explained your way — as many times as you need. A patient tutor that never makes you feel slow.`
+
+6. **Weak areas, tracked automatically**
+   - Icon: a trending-line / target icon
+   - Copy: `Mark your answers as you go and PracticePapers learns your weakest topics, then puts them first. Your revision plan builds itself.`
+
 ---
 
 ### SECTION 5 — FEATURE DEEP DIVE (Practice by Topic)
 
 **Layout:** Alternating left-right feature blocks. Large screenshot left, copy right. Then flips.
 
-**Feature 1 — Topic Browser**
+**Feature 1 — Topic Browser & custom paper builder**
 
 *Screenshot placeholder:*
-`[SCREENSHOT: The /topics page showing topic groups — Calculus (indigo), Trigonometry (sky blue), Probability (amber) — with their coloured icon tiles and question counts.]`
+`[SCREENSHOT: The /topics page showing topic groups — Calculus (indigo), Trigonometry (sky blue), Probability (amber) — with their coloured icon tiles and question counts, several topics checked, and the sticky "Generate paper" bar at the bottom showing "3 topics selected · ~24 questions".]`
 
 *Copy:*
 ```
-Every topic. Every paper. One place.
+Every topic. Every paper. Built around you.
 
-Browse by subject, then drill into any topic area — from Differentiation
-to Binomial Probability. Each topic shows you exactly how many questions
-are in the bank, so you know how much you can practise before you've
-exhausted it.
+Browse by subject, then drill into any topic — from Differentiation to
+Binomial Probability. Each shows how many questions are in the bank.
+
+Or tick a handful of topics and hit Generate: PracticePapers builds you
+a custom paper from across every past paper, so you can sit one focused
+exam on exactly the areas you choose.
 ```
 
 **Feature 2 — Worked Solutions (hidden by default)**
@@ -238,7 +252,7 @@ reasoning to the worked solution — is where the actual learning happens.
 **Feature 3 — Weak Areas**
 
 *Screenshot placeholder:*
-`[SCREENSHOT: The "Your weak areas" panel showing 4–5 topic cards, each with a coloured topic icon, a progress bar showing correct rate, and subject pill tags (2U, E1 etc). Visually striking, data-forward but not clinical.]`
+`[SCREENSHOT: The "[Name]'s weak areas" panel showing 4–5 topic cards, each with a coloured topic icon, a progress bar showing correct rate, and subject pill tags (2U, E1 etc). Visually striking, data-forward but not clinical.]`
 
 *Copy:*
 ```
@@ -249,6 +263,36 @@ across every topic. Your weakest areas rise to the top — so your next
 practice session targets exactly where you need it most.
 
 It's not a generic revision schedule. It's your revision schedule.
+```
+
+**Feature 4 — Isaac, your AI maths tutor**
+
+*Screenshot placeholder:*
+`[SCREENSHOT: The Isaac side panel open beside a worked solution — Isaac's friendly animated face at the top, an "Ask Isaac" button next to a solution step, and a short back-and-forth explaining a step in plain language. Warm, approachable, not clinical.]`
+
+*Copy:*
+```
+A tutor that never runs out of patience.
+
+Reading a worked solution and still not getting it? Tap "Ask Isaac" next
+to any step. Isaac explains it a different way — and another, and another,
+for as long as you need — without ever making you feel slow.
+
+It's like having a 99-ATAR friend on call at 11pm the night before a trial.
+```
+
+**Feature 5 — Your dashboard**
+
+*Screenshot placeholder:*
+`[SCREENSHOT: The personalised dashboard — serif "Good morning, [name]" greeting and the 2×2 overview band: Average Score with an upward trend, a Recent Papers sparkline, Completion progress, and a Focus Area callout naming the weakest topic. Above the graph-paper paper cards.]`
+
+*Copy:*
+```
+Open the app and see exactly where you stand.
+
+Your average score and whether it's trending up. How many papers you've
+finished. Your weakest topic, front and centre. No digging — the moment
+you log in, you know what to do next.
 ```
 
 ---
@@ -287,6 +331,12 @@ not just what to write."
 — Ethan R., Mathematics Standard
 ```
 
+```
+"asked isaac to explain related rates like 4 times in a row
+and it never got annoyed lol. actually clicked the 4th time."
+— Daniel K., Mathematics Advanced
+```
+
 *(Note to LLM: style these authentically — lowercase where appropriate, casual phrasing, no superlatives. They should read like real students, not marketing copy.)*
 
 ---
@@ -308,17 +358,17 @@ No surprises.
   - Unlimited access to all practice papers
   - Full worked solutions for every question
   - Practice by topic — all subjects
-  - Weak areas tracking
-  - Self-marking tools
+  - Build your own custom papers
+  - Weak areas tracking & self-marking
 - CTA: `Get started`
 
 **Plan 2 — Smart** *(recommended)*
 - Price: `$22 / month`
 - Descriptor: `For students who want every advantage.`
 - Everything in Essential, plus:
-  - AI-powered question explanations
-  - Personalised mock exam generator
-  - Step-by-step AI tutor on any solution
+  - Isaac — unlimited AI maths tutor on any solution step
+  - Personalised dashboard with score trends & focus areas
+  - Smarter weak-area recommendations
 - CTA: `Get Smart`
 
 **Below cards:**
@@ -363,7 +413,7 @@ Start your free trial
 
 ### SECTION 9 — FOOTER
 
-Minimal. Logo left. Links centre (Papers, Practice by Topic, Pricing, Sign In). Copyright and legal right.
+Minimal. Logo left. Links centre (Papers, Practice by Topic, My Weak Areas, Pricing, Sign In). Copyright and legal right.
 
 ---
 
