@@ -1448,6 +1448,8 @@ export default function Home() {
           .chapter-paper .testimonial-author, .chapter-paper .pricing-fine-print,
           .chapter-paper .pricing-price span { color: var(--pp-ink-3); }
           .chapter-paper .testimonial-author strong { color: var(--pp-ink); }
+          .chapter-paper .trust-card { justify-content: flex-start; gap: 12px; }
+          .chapter-paper .trust-body { font-size: 15px; line-height: 1.7; color: var(--pp-ink-2); }
 
           .chapter-paper .solution-section::before { display: none; }
           .chapter-paper .feature-card { border-top-color: var(--pp-ink); }
@@ -1740,7 +1742,7 @@ export default function Home() {
       </div>
 
       <PaperChapter>
-      {/* SECTION 6 — SOCIAL PROOF */}
+      {/* SECTION 6 — TRUST (facts we can stand behind, no quotes) */}
       <section className="social-section">
         <motion.div
           className="social-inner"
@@ -1749,7 +1751,7 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          <motion.h2 variants={itemVariant} className="social-headline">From students who were exactly where you are</motion.h2>
+          <motion.h2 variants={itemVariant} className="social-headline">Practice that looks like the real exam</motion.h2>
 
           <div className="social-content">
             <motion.div variants={itemVariant} className="social-image-wrapper">
@@ -1758,22 +1760,17 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={containerVariant} className="testimonials-grid">
-              <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
-                <p className="testimonial-text">"genuinely the most useful thing I've found for ext 2. doing questions by topic before trials changed everything."</p>
-                <div className="testimonial-author"><strong>Anika S.</strong> · Mathematics Extension 2</div>
-              </motion.div>
-              <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
-                <p className="testimonial-text">"I used to just re-read my notes for hours and wonder why I kept making the same mistakes. The weak areas feature literally showed me what I was doing. Kind of confronting but also exactly what I needed."</p>
-                <div className="testimonial-author"><strong>James T.</strong> · Mathematics Advanced</div>
-              </motion.div>
-              <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
-                <p className="testimonial-text">"the solutions are actually good. like proper worked solutions not just 'x = 4'. i finally understand why the method works, not just what to write."</p>
-                <div className="testimonial-author"><strong>Priya M.</strong> · Mathematics Extension 1</div>
-              </motion.div>
-              <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
-                <p className="testimonial-text">"i asked isaac to explain integration by parts in vietnamese for my mum so she'd stop asking what i'm even studying. he actually did it. properly."</p>
-                <div className="testimonial-author"><strong>Sarah L.</strong> · Mathematics Advanced</div>
-              </motion.div>
+              {[
+                { title: 'The real HSC format', body: 'Three-hour papers worth 100 marks, with Section I multiple choice and Section II extended response, just like the exam.' },
+                { title: 'Organised by syllabus topic', body: 'Questions are tagged by topic and NESA syllabus outcome, so you can drill exactly the area you need.' },
+                { title: 'Worked solutions to mark against', body: 'Attempt it first, then mark yourself against a step-by-step solution that shows how to set out your working.' },
+                { title: 'Free during early access', body: 'Sign up and start practising today. No credit card, no trial clock.' },
+              ].map((t) => (
+                <motion.div key={t.title} variants={itemVariant} className="testimonial-card trust-card">
+                  <p className="testimonial-text">{t.title}</p>
+                  <p className="trust-body">{t.body}</p>
+                </motion.div>
+              ))}
             </motion.div>
           </div>
         </motion.div>
