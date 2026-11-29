@@ -467,7 +467,7 @@ function MarkingScene({ active }: { active: boolean }) {
 /* --------------------------- scene 4: Isaac ------------------------- */
 
 const ISAAC_REPLY: Array<{ t: string; f?: 'b' | 'm' | 'trap'; br?: boolean }> = [
-  { t: 'Great question!', f: 'b' }, { t: 'You know two sides and the angle' }, { t: 'between', f: 'b' }, { t: 'them — that is exactly what ½ab sin C needs.' },
+  { t: 'Great question!', f: 'b' }, { t: 'You know two sides and the angle' }, { t: 'between', f: 'b' }, { t: 'them. That is exactly what ½ab sin C needs.' },
   { t: '1. a = 4, b = 7, C = 60°', br: true, f: 'm' },
   { t: '2. sin 60° = √3 ⁄ 2', br: true, f: 'm' },
   { t: '3. A = ½ × 4 × 7 × √3 ⁄ 2 = 7√3 cm²', br: true, f: 'm' },
@@ -745,7 +745,7 @@ function Device({ index, single }: { index: number; single?: boolean }) {
   );
 }
 
-function MobileScene({ index }: { index: number }) {
+export function SceneScreen({ index }: { index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const fitRef = useRef<HTMLDivElement>(null);
@@ -771,8 +771,9 @@ export interface TourChapter {
   body: React.ReactNode;
 }
 
-export function ProductTour({ chapters }: { chapters: TourChapter[] }) {
+export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; scenes?: number[] }) {
   const [active, setActive] = useState(0);
+  const sceneFor = (i: number) => (scenes ? scenes[i] : i);
   return (
     <>
       {/* Desktop: sticky lit screen, copy scrolls past it */}
@@ -789,7 +790,7 @@ export function ProductTour({ chapters }: { chapters: TourChapter[] }) {
         </div>
         <div className="tour-stage">
           <div className="tour-sticky">
-            <Device index={active} />
+            <Device index={sceneFor(active)} />
             <div className="tour-progress" aria-hidden>
               {chapters.map((_, i) => <motion.span key={i} animate={{ width: active === i ? 28 : 8, opacity: active === i ? 1 : 0.35 }} transition={{ duration: 0.4, ease: EASE }} />)}
             </div>
@@ -803,7 +804,7 @@ export function ProductTour({ chapters }: { chapters: TourChapter[] }) {
           <div key={i} className="tour-mobile-step">
             <h3 className="feature-copy-headline">{c.title}</h3>
             <div className="feature-copy-body">{c.body}</div>
-            <MobileScene index={i} />
+            <SceneScreen index={sceneFor(i)} />
           </div>
         ))}
       </div>
@@ -811,7 +812,36 @@ export function ProductTour({ chapters }: { chapters: TourChapter[] }) {
   );
 }
 
+/** Ambient lit screen that cycles through every scene on its own. */
+export function ProductShowcase() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const DURATIONS = [6500, 9000, 8500, 12000, 8500];
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const t = setTimeout(() => setIndex((i) => (i + 1) % SCENES.length), DURATIONS[index]);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, inView, reduce]);
+  return (
+    <div ref={ref}>
+      <Device index={index} />
+      <div className="tour-progress">
+        {SCENES.map((_, i) => (
+          <motion.button key={i} type="button" aria-label={`Show scene ${i + 1}`} onClick={() => setIndex(i)}
+            animate={{ width: index === i ? 28 : 8, opacity: index === i ? 1 : 0.35 }} transition={{ duration: 0.4, ease: EASE }}
+            style={{ height: 4, borderRadius: 999, background: '#A5B4FC', border: 0, padding: 0, cursor: 'pointer' }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export const TOUR_CSS = `
+  .feature-copy-headline { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; color: #F2F2F7; font-size: clamp(30px, 3vw, 42px); line-height: 1.08; margin-bottom: 20px; text-wrap: balance; }
+  .feature-copy-body { font-size: 16px; color: #B4B4C3; line-height: 1.8; max-width: 60ch; }
   .tour-desktop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; max-width: 1280px; margin: 0 auto; }
   .tour-copy { padding: 8vh 0 24vh; }
   .tour-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding-left: 28px; }

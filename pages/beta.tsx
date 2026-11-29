@@ -49,7 +49,7 @@ const benefits = [
       </svg>
     ),
     label: 'Your feedback shapes the product',
-    body: 'We read every message. Beta students decide what gets built next — topic requests, question formats, solution styles.',
+    body: 'We read every message. Beta students decide what gets built next: topic requests, question formats, solution styles.',
   },
   {
     icon: (
@@ -58,7 +58,7 @@ const benefits = [
       </svg>
     ),
     label: 'Real HSC questions from day one',
-    body: 'Not dummy content. Full question banks across Standard, Advanced, Extension 1, and Extension 2 — with complete worked solutions.',
+    body: 'Not dummy content. Full question banks across Standard, Advanced, Extension 1 and Extension 2, with complete worked solutions.',
   },
   {
     icon: (
@@ -326,7 +326,7 @@ export default function BetaPage() {
             initial="hidden"
             animate="visible"
           >
-            <motion.span variants={itemVariant} className="beta-eyebrow">Beta — limited spots</motion.span>
+            <motion.span variants={itemVariant} className="beta-eyebrow">Beta · limited spots</motion.span>
             <motion.h1 variants={itemVariant} className="beta-headline">
               Be one of the first students to use it.
             </motion.h1>

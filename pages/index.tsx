@@ -3,9 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'motion/react';
-import { Globe, ArrowRight, Instagram, Twitter, ChevronDown, Menu, X } from 'lucide-react';
+import { Globe, ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { SiteFooter, SITE_URL, breadcrumbLd, COURSE_LINKS, BLOG_URL } from '@/components/site-chrome';
 import { ProductTour, TOUR_CSS } from '@/components/product-tour';
 
@@ -31,15 +30,14 @@ const itemVariant: Variants = {
   },
 };
 
-const YEAR = new Date().getFullYear();
 
 // FAQ content — also serialised into FAQPage structured data for SEO
 const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   {
-    q: 'Past papers are free on the NESA website — why pay for this?',
-    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop — not the questions.',
+    q: 'Past papers are free on the NESA website. Why pay for this?',
+    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.',
     aHtml: (
-      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop — not the questions.</>
+      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.</>
     ),
   },
   {
@@ -48,7 +46,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'Is the content aligned to the NSW HSC syllabus?',
-    a: 'Yes. Questions are organised around the current NESA Mathematics syllabus topics — from Functions and Calculus through to Proof, Vectors, and Complex Numbers — so what you practise maps directly to what is examined.',
+    a: 'Yes. Questions are organised around the current NESA Mathematics syllabus topics, from Functions and Calculus through to Proof, Vectors and Complex Numbers, so what you practise maps directly to what is examined.',
   },
   {
     q: 'Where do the questions come from?',
@@ -56,11 +54,11 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'Does Isaac, the AI tutor, just give my child the answers?',
-    a: 'No. Isaac is built to explain, not to hand over answers. He breaks down why a method works, what the marker is looking for, and where students commonly lose marks — and he will re-explain a step as many times as needed, in plain language. The goal is understanding that holds up under exam conditions, not a shortcut.',
+    a: 'No. Isaac is built to explain, not to hand over answers. He breaks down why a method works, what the marker is looking for, and where students commonly lose marks. He will re-explain a step as many times as needed, in plain language. The goal is understanding that holds up under exam conditions, not a shortcut.',
   },
   {
     q: 'Can I use it on my phone?',
-    a: 'Yes. PracticePapers runs in your browser on any device — phone, tablet, or laptop — with nothing to install. Most students practise on their phone between classes and review on a bigger screen at home.',
+    a: 'Yes. PracticePapers runs in your browser on any device (phone, tablet or laptop) with nothing to install. Most students practise on their phone between classes and review on a bigger screen at home.',
   },
   {
     q: 'How much does it cost, and is there a free trial?',
@@ -68,7 +66,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'How do I cancel?',
-    a: 'There is nothing to cancel during the free beta. Once paid plans launch, you will be able to cancel any time from your account settings — no phone calls, no retention hoops.',
+    a: 'There is nothing to cancel during the free beta. Once paid plans launch, you will be able to cancel any time from your account settings. No phone calls, no retention hoops.',
   },
 ];
 
@@ -121,11 +119,9 @@ const HERO_VIDEO_SRC =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4';
 
 function CinematicHero() {
-  const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
   const rafRef = useRef<number | null>(null);
   const fadingOutRef = useRef(false);
-  const [email, setEmail] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
   // 500ms rAF-based fade. Each new fade cancels any running frame and
@@ -173,11 +169,6 @@ function CinematicHero() {
       fadingOutRef.current = false;
       fadeVideoTo(1);
     }, 100);
-  };
-
-  const handleBetaSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    router.push(email ? `/beta?email=${encodeURIComponent(email)}` : '/beta');
   };
 
   return (
@@ -270,79 +261,46 @@ function CinematicHero() {
         )}
       </nav>
 
-      {/* Hero content */}
-      <div className="relative z-10 flex flex-1 -translate-y-[8%] flex-col items-center justify-center px-6 py-12 text-center">
-        <p className="mb-5 text-xs font-medium uppercase tracking-[0.25em] text-white/60">
-          HSC Mathematics · NSW · {YEAR}
-        </p>
-        <h1
-          className="mb-8 max-w-4xl text-balance text-4xl leading-[1.1] tracking-tight text-white md:text-5xl lg:text-6xl"
+      {/* Soft dark wash behind the words so they stay legible over the video */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'radial-gradient(ellipse 60% 48% at 50% 46%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 55%, rgba(0,0,0,0) 80%)' }} />
+
+      {/* Hero content: headline, one line, one action */}
+      <div className="relative z-10 flex flex-1 -translate-y-[6%] flex-col items-center justify-center px-6 py-12 text-center">
+        <motion.h1
+          className="max-w-6xl text-[44px] leading-[1.04] tracking-tight text-white md:text-6xl lg:text-[76px]"
           style={{ fontFamily: "'Instrument Serif', serif" }}
+          initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
         >
           <em>Band 6</em> maths students don&apos;t study more.
           <span className="block">They practise differently.</span>
-        </h1>
-        <div className="w-full max-w-xl space-y-4">
-          <form onSubmit={handleBetaSubmit} className="liquid-glass flex items-center gap-3 rounded-full py-2 pl-6 pr-2">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              aria-label="Email address"
-              className="w-full flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/40"
-            />
-            <button type="submit" aria-label="Join the beta" className="rounded-full bg-[#4F46E5] p-3 text-white transition-colors hover:bg-[#4338CA]">
-              <ArrowRight size={20} />
-            </button>
-          </form>
-          <p className="text-balance px-4 text-sm leading-relaxed text-white">
-            Real HSC-style maths questions, full worked solutions, and a tracker that shows exactly
-            where you&apos;re losing marks. Free during the beta — no credit card required.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <span className="text-xs uppercase tracking-wider text-white/50">Covers</span>
-            {['Standard', 'Advanced', 'Extension 1', 'Extension 2'].map((course) => (
-              <span key={course} className="liquid-glass rounded-full px-3 py-1 text-xs font-medium text-white/90">
-                {course}
-              </span>
-            ))}
-          </div>
-          <div className="flex justify-center pt-2">
-            <Link href="/about" className="liquid-glass rounded-full px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5">
-              Why we built this
+        </motion.h1>
+        <motion.p
+          className="mt-7 max-w-xl text-balance text-lg leading-relaxed text-white/80"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Real HSC-style questions, full worked solutions, and a tracker that shows where you&apos;re losing marks.
+        </motion.p>
+        <motion.div
+          className="mt-10 flex flex-col items-center gap-4"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link href="/beta" className="group inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-8 py-4 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.9)] transition-colors hover:bg-[#5D55F0]">
+              Join the beta
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link href="#features" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
+              See how it works
             </Link>
           </div>
-        </div>
-      </div>
-
-      {/* Social icons */}
-      <div className="relative z-10 flex justify-center gap-4 pb-12">
-        <a
-          href="https://www.instagram.com/practicepapers.io"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="PracticePapers on Instagram"
-          className="liquid-glass rounded-full p-4 text-white/80 transition-all hover:bg-white/5 hover:text-white"
-        >
-          <Instagram size={20} />
-        </a>
-        <a
-          href="https://x.com/practicepapers"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="PracticePapers on X"
-          className="liquid-glass rounded-full p-4 text-white/80 transition-all hover:bg-white/5 hover:text-white"
-        >
-          <Twitter size={20} />
-        </a>
-        <Link
-          href="/features"
-          aria-label="Explore PracticePapers features"
-          className="liquid-glass rounded-full p-4 text-white/80 transition-all hover:bg-white/5 hover:text-white"
-        >
-          <Globe size={20} />
-        </Link>
+          <p className="text-sm text-white/70">Free during the beta. No credit card.</p>
+        </motion.div>
       </div>
     </section>
   );
@@ -1447,6 +1405,9 @@ export default function Home() {
           .footer-links a { font-size: 13px; color: var(--pp-text-3); text-decoration: none; transition: color 0.15s; }
           .footer-links a:hover { color: var(--pp-text); }
           .footer-copy { font-size: 12px; color: var(--pp-text-3); }
+          .footer-end { display: flex; align-items: center; gap: 12px; }
+          .footer-social { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--pp-line); color: var(--pp-text-3); transition: color 0.15s, border-color 0.15s; }
+          .footer-social:hover { color: #fff; border-color: var(--pp-line-strong); }
 
           /* REDUCED MOTION */
           @media (prefers-reduced-motion: reduce) {
@@ -1658,9 +1619,9 @@ export default function Home() {
             <motion.h2 variants={itemVariant} className="section-headline">You've put in the hours.<br />So why doesn't it feel like enough?</motion.h2>
             <motion.div variants={itemVariant} className="pain-body">
               <p><strong>Re-reading your notes feels productive. It isn't.</strong> The only thing that builds exam skill in maths is sitting with a real question, attempting it cold, checking where your reasoning broke down, and doing it again. That's it.</p>
-              <p>You've been to every class. You've got the notes. You can follow a worked example line by line. But in the exam, when the integration question is set up slightly differently — or the Extension 1 proof goes in a direction you didn't expect — your mind goes blank.</p>
+              <p>You've been to every class. You've got the notes. You can follow a worked example line by line. But in the exam, when the integration question is set up slightly differently, or the Extension 1 proof goes in a direction you didn't expect, your mind goes blank.</p>
               <p><strong>That's not a you problem. That's a practice problem.</strong></p>
-              <p>The students scoring in the top bands aren't smarter. They haven't found some secret shortcut. They've just done more real questions, under real conditions — and they know exactly which topics to target.</p>
+              <p>The students scoring in the top bands aren't smarter. They haven't found some secret shortcut. They've just done more real questions, under real conditions, and they know exactly which topics to target.</p>
             </motion.div>
           </motion.div>
 
@@ -1686,11 +1647,11 @@ export default function Home() {
           </motion.div>
           <motion.div variants={containerVariant}>
             <motion.h3 variants={itemVariant} className="agitate-col-headline">Random questions don't fix weak topics.</motion.h3>
-            <motion.p variants={itemVariant} className="agitate-col-body">If Integration by substitution keeps costing you marks, doing a mix of random questions won't fix it. You need to drill that topic — across Advanced, Extension 1, and Extension 2 papers — until it's solid.</motion.p>
+            <motion.p variants={itemVariant} className="agitate-col-body">If Integration by substitution keeps costing you marks, doing a mix of random questions won't fix it. You need to drill that topic across Advanced, Extension 1 and Extension 2 papers until it's solid.</motion.p>
           </motion.div>
           <motion.div variants={containerVariant}>
             <motion.h3 variants={itemVariant} className="agitate-col-headline">You can't cram maths.</motion.h3>
-            <motion.p variants={itemVariant} className="agitate-col-body">Complex Numbers, Proof by Induction, Volumes of Revolution — these topics take time to click. Students who improve don't do more the week before trials. They started earlier and practised more deliberately.</motion.p>
+            <motion.p variants={itemVariant} className="agitate-col-body">Complex Numbers, Proof by Induction, Volumes of Revolution: these topics take time to click. Students who improve don't do more the week before trials. They started earlier and practised more deliberately.</motion.p>
           </motion.div>
         </motion.div>
       </section>
@@ -1710,7 +1671,7 @@ export default function Home() {
           <motion.div variants={itemVariant}>
             <h2 className="solution-headline">Stop reviewing. Start doing.</h2>
             <p className="solution-body">
-              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions — across Standard, Advanced, Extension 1, and Extension 2 — attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice — with the feedback loop that actually makes it stick before your exam.
+              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions across Standard, Advanced, Extension 1 and Extension 2, attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice, with the feedback loop that actually makes it stick before your exam.
             </p>
           </motion.div>
           <motion.div className="feature-cards" variants={containerVariant}>
@@ -1722,7 +1683,7 @@ export default function Home() {
                 <line x1="11" y1="22" x2="19" y2="22" />
               </svg>
               <div className="feature-card-title">Real HSC-style papers</div>
-              <p className="feature-card-body">Past-paper-quality questions across all levels — Standard, Advanced, Extension 1, Extension 2. Formatted exactly like the real exam.</p>
+              <p className="feature-card-body">Past-paper-quality questions across all levels: Standard, Advanced, Extension 1 and Extension 2. Formatted exactly like the real exam.</p>
             </motion.div>
             <motion.div variants={itemVariant} className="feature-card">
               <svg className="feature-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1735,7 +1696,7 @@ export default function Home() {
                 <line x1="13" y1="26" x2="23" y2="26" />
               </svg>
               <div className="feature-card-title">Worked solutions, step by step</div>
-              <p className="feature-card-body">Every question has a complete worked solution. Not just the answer — the method, the reasoning, and how to structure your response for full marks.</p>
+              <p className="feature-card-body">Every question has a complete worked solution. Not just the answer, but the method, the reasoning and how to structure your response for full marks.</p>
             </motion.div>
             <motion.div variants={itemVariant} className="feature-card">
               <svg className="feature-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1747,7 +1708,7 @@ export default function Home() {
                 <line x1="28" y1="18" x2="32" y2="18" />
               </svg>
               <div className="feature-card-title">Practice by topic</div>
-              <p className="feature-card-body">Choose a topic — Integration, Probability, Vectors — and drill questions from across all papers. Focused practice, not random noise.</p>
+              <p className="feature-card-body">Choose a topic (Integration, Probability, Vectors) and drill questions from across all papers. Focused practice, not random noise.</p>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -1778,7 +1739,7 @@ export default function Home() {
               <motion.div variants={itemVariant} className="how-step-card">
                 <div className="how-step-number">1</div>
                 <h3 className="how-step-title">Pick a topic or paper</h3>
-                <p className="how-step-body">Choose a full practice paper or drill a specific topic — Integration, Vectors, Probability, whatever's costing you marks.</p>
+                <p className="how-step-body">Choose a full practice paper or drill a specific topic: Integration, Vectors, Probability, whatever's costing you marks.</p>
               </motion.div>
 
               {/* Step 2 */}
@@ -1792,7 +1753,7 @@ export default function Home() {
               <motion.div variants={itemVariant} className="how-step-card">
                 <div className="how-step-number">3</div>
                 <h3 className="how-step-title">Pinpoint your knowledge gaps</h3>
-                <p className="how-step-body">Your results feed into a tracker that shows exactly which topics you keep dropping marks on — so your next session targets what matters.</p>
+                <p className="how-step-body">Your results feed into a tracker that shows exactly which topics you keep dropping marks on, so your next session targets what matters.</p>
               </motion.div>
             </motion.div>
           </div>
@@ -1808,29 +1769,29 @@ export default function Home() {
           chapters={[
             {
               title: 'Every topic. Every paper. One place.',
-              body: <p>Browse by course — Standard, Advanced, Extension 1, Extension 2 — then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
+              body: <p>Browse by course (Standard, Advanced, Extension 1, Extension 2), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
             },
             {
               title: 'See the question first. Attempt it. Then check your work.',
-              body: <p>Solutions are hidden until you ask. Because in HSC Maths, it&apos;s never just about the answer — it&apos;s about method marks, correct notation, and how you structure your working. Every solution shows you exactly how to set it out for full marks, not just what x equals.</p>,
+              body: <p>Solutions are hidden until you ask. Because in HSC Maths, it&apos;s never just about the answer. It&apos;s about method marks, correct notation, and how you structure your working. Every solution shows you exactly how to set it out for full marks, not just what x equals.</p>,
             },
             {
               title: 'It knows where you keep going wrong.',
-              body: <p>After you mark your answers, PracticePapers tracks your performance by topic — across every course level. If you&apos;re consistently dropping marks on Extension 1 Trigonometric Equations or Advanced Probability, that rises to the top. Your next session targets exactly what&apos;s costing you marks. Not a generic maths revision schedule — yours.</p>,
+              body: <p>After you mark your answers, PracticePapers tracks your performance by topic, across every course level. If you&apos;re consistently dropping marks on Extension 1 Trigonometric Equations or Advanced Probability, that rises to the top. Your next session targets exactly what&apos;s costing you marks. Not a generic maths revision schedule. Yours.</p>,
             },
             {
               title: "A maths tutor who's awake at 11pm the night before your exam.",
               body: (
                 <>
-                  <p>Stuck on a question? Tap &quot;Ask Isaac&quot; next to any solution step. He&apos;ll break it down — why the method works, what the marker looks for, where students typically slip up.</p>
+                  <p>Stuck on a question? Tap &quot;Ask Isaac&quot; next to any solution step. He&apos;ll break it down: why the method works, what the marker looks for, where students typically slip up.</p>
                   <p style={{ marginTop: 16 }}>Isaac isn&apos;t a chatbot that gives you the answer. He explains the reasoning behind each step, flags common HSC traps, and tells you exactly how to set out your working for full marks.</p>
-                  <p style={{ marginTop: 16 }}>And if English isn&apos;t your first language, Isaac explains in yours — Arabic, Chinese, Hindi, Vietnamese, and eight other languages.</p>
+                  <p style={{ marginTop: 16 }}>And if English isn&apos;t your first language, Isaac explains in yours: Arabic, Chinese, Hindi, Vietnamese and eight other languages.</p>
                 </>
               ),
             },
             {
               title: 'Your weak spots. One focused paper.',
-              body: <p>Tick the topics you want to drill — say Integration, Trigonometry, and Vectors — and PracticePapers generates a custom paper pulling questions from across every past paper. Instead of sitting a whole exam to practise three topics, you sit one paper built entirely around what&apos;s actually costing you marks. Use it the night before a trial to hammer exactly what you&apos;re shaky on.</p>,
+              body: <p>Tick the topics you want to drill, say Integration, Trigonometry and Vectors, and PracticePapers generates a custom paper pulling questions from across every past paper. Instead of sitting a whole exam to practise three topics, you sit one paper built entirely around what&apos;s actually costing you marks. Use it the night before a trial to hammer exactly what you&apos;re shaky on.</p>,
             },
           ]}
         />
@@ -1853,25 +1814,25 @@ export default function Home() {
           <div className="social-content">
             <motion.div variants={itemVariant} className="social-image-wrapper">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/pp-students.jpg" alt="Students studying together in a classroom" />
+              <img src="/social-desk.jpg" alt="A student marking an HSC maths practice paper, ticking answers in green pen" />
             </motion.div>
 
             <motion.div variants={containerVariant} className="testimonials-grid">
               <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
                 <p className="testimonial-text">"genuinely the most useful thing I've found for ext 2. doing questions by topic before trials changed everything."</p>
-                <div className="testimonial-author"><strong>Anika S.</strong> — Mathematics Extension 2</div>
+                <div className="testimonial-author"><strong>Anika S.</strong> · Mathematics Extension 2</div>
               </motion.div>
               <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
                 <p className="testimonial-text">"I used to just re-read my notes for hours and wonder why I kept making the same mistakes. The weak areas feature literally showed me what I was doing. Kind of confronting but also exactly what I needed."</p>
-                <div className="testimonial-author"><strong>James T.</strong> — Mathematics Advanced</div>
+                <div className="testimonial-author"><strong>James T.</strong> · Mathematics Advanced</div>
               </motion.div>
               <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
                 <p className="testimonial-text">"the solutions are actually good. like proper worked solutions not just 'x = 4'. i finally understand why the method works, not just what to write."</p>
-                <div className="testimonial-author"><strong>Priya M.</strong> — Mathematics Extension 1</div>
+                <div className="testimonial-author"><strong>Priya M.</strong> · Mathematics Extension 1</div>
               </motion.div>
               <motion.div variants={itemVariant} whileHover={{ y: -6, boxShadow: '0 12px 32px -8px rgba(0,0,0,0.08)' }} className="testimonial-card">
                 <p className="testimonial-text">"i asked isaac to explain integration by parts in vietnamese for my mum so she'd stop asking what i'm even studying. he actually did it. properly."</p>
-                <div className="testimonial-author"><strong>Sarah L.</strong> — Mathematics Advanced</div>
+                <div className="testimonial-author"><strong>Sarah L.</strong> · Mathematics Advanced</div>
               </motion.div>
             </motion.div>
           </div>
@@ -1900,7 +1861,7 @@ export default function Home() {
                 {[
                   'Unlimited access to all practice papers',
                   'Full worked solutions for every question',
-                  'Practice by topic — all subjects',
+                  'Practice by topic, all subjects',
                   'Weak areas tracking',
                   'Self-marking tools',
                 ].map((f) => (
@@ -1923,7 +1884,7 @@ export default function Home() {
               <div className="pricing-recommended-badge">Recommended</div>
               <div className="pricing-plan-name">Smart</div>
               <div className="pricing-price">$22 <span>/ month</span></div>
-              <p className="pricing-descriptor">For students chasing Band 6 — and who mean it.</p>
+              <p className="pricing-descriptor">For students chasing Band 6, and who mean it.</p>
               <hr className="pricing-divider" />
               <ul className="pricing-features">
                 {[
@@ -1982,10 +1943,10 @@ export default function Home() {
           viewport={{ once: true, margin: "-100px" }}
         >
           <motion.h2 variants={itemVariant} className="close-headline">Be one of the first students to use it.</motion.h2>
-          <motion.p variants={itemVariant} className="close-body">We're opening PracticePapers.io to HSC students before the full launch. You'll get free access to every feature — and your feedback shapes what we build next.</motion.p>
+          <motion.p variants={itemVariant} className="close-body">We're opening PracticePapers.io to HSC students before the full launch. You'll get free access to every feature, and your feedback shapes what we build next.</motion.p>
           <motion.div variants={itemVariant}>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} style={{ display: 'inline-block' }}>
-              <Link href="/beta" className="btn-white">Join the beta — it's free</Link>
+              <Link href="/beta" className="btn-white">Join the beta, it's free</Link>
             </motion.div>
             <p className="close-micro">No credit card. No catch.</p>
           </motion.div>
@@ -2004,7 +1965,7 @@ export default function Home() {
           <h2 className="faq-headline">Questions, answered</h2>
           <p className="faq-sub">Everything students and parents ask before getting started.</p>
           <FaqAccordion />
-          <p className="faq-foot">Still wondering something? <Link href="/beta">Join the beta</Link> — it&apos;s free, and you can try everything yourself.</p>
+          <p className="faq-foot">Still wondering something? <Link href="/beta">Join the beta</Link>. It&apos;s free, and you can try everything yourself.</p>
         </motion.div>
       </section>
 

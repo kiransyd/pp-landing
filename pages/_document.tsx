@@ -8,7 +8,7 @@ export default function Document() {
     url: 'https://practicepapers.io',
     logo: 'https://practicepapers.io/og-pp.png',
     description:
-      'HSC Mathematics practice platform for Year 11 and 12 students in NSW, Australia — real HSC-style questions, worked solutions, weak-area tracking, and an AI maths tutor.',
+      'HSC Mathematics practice platform for Year 11 and 12 students in NSW, Australia: real HSC-style questions, worked solutions, weak-area tracking, and an AI maths tutor.',
     sameAs: ['https://www.instagram.com/practicepapers.io'],
   }
 
