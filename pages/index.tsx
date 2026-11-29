@@ -63,7 +63,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'How much does it cost, and is there a free trial?',
-    a: 'During the beta, PracticePapers is completely free with no credit card required. After launch, plans start at $12/month for Essential and $22/month for Smart (which adds the Isaac AI tutor). Beta students lock in founding-member pricing.',
+    a: 'PracticePapers is free during early access, with no credit card required. Premium plans are coming in early 2027, and we will share what they include and cost before anything changes. Early access students lock in founding-member pricing.',
   },
   {
     q: 'How do I cancel?',
@@ -326,24 +326,15 @@ export default function Home() {
               description:
                 'HSC Mathematics practice platform: real HSC-style questions, worked solutions, custom papers, weak-area tracking, and the Isaac AI maths tutor.',
               brand: { '@type': 'Brand', name: 'PracticePapers.io' },
-              offers: [
-                {
-                  '@type': 'Offer',
-                  name: 'Essential',
-                  price: '12.00',
-                  priceCurrency: 'AUD',
-                  url: `${SITE_URL}/pricing`,
-                  availability: 'https://schema.org/InStock',
-                },
-                {
-                  '@type': 'Offer',
-                  name: 'Smart',
-                  price: '22.00',
-                  priceCurrency: 'AUD',
-                  url: `${SITE_URL}/pricing`,
-                  availability: 'https://schema.org/InStock',
-                },
-              ],
+              offers: {
+                '@type': 'Offer',
+                name: 'Early access',
+                description: 'Free during early access. No credit card required.',
+                price: '0',
+                priceCurrency: 'AUD',
+                url: `${SITE_URL}/pricing`,
+                availability: 'https://schema.org/InStock',
+              },
             }),
           }}
         />
@@ -1473,6 +1464,7 @@ export default function Home() {
           }
 
           .chapter-paper .pricing-section::before { display: none; }
+          .pricing-price.pricing-price-soon { font-size: 40px; line-height: 1.05; }
           .chapter-paper .pricing-card {
             background: var(--pp-paper-2);
             border-color: var(--pp-rule-strong);
@@ -1788,19 +1780,20 @@ export default function Home() {
           <motion.h2 variants={itemVariant} className="pricing-headline">Simple pricing. No surprises.</motion.h2>
           <motion.div variants={containerVariant} className="pricing-cards">
 
-            {/* Essential */}
-            <motion.div variants={itemVariant} whileHover={{ y: -8, boxShadow: "0 20px 40px -10px rgba(0,0,0,0.1)" }} className="pricing-card">
-              <div className="pricing-plan-name">Essential</div>
-              <div className="pricing-price">$12 <span>/ month</span></div>
-              <p className="pricing-descriptor">Everything you need to practise properly.</p>
+            {/* Early access: free now */}
+            <motion.div variants={itemVariant} className="pricing-card recommended">
+              <div className="pricing-recommended-badge">Available now</div>
+              <div className="pricing-plan-name">Early access</div>
+              <div className="pricing-price">Free</div>
+              <p className="pricing-descriptor">Everything that&apos;s available today, free while we&apos;re in early access.</p>
               <hr className="pricing-divider" />
               <ul className="pricing-features">
                 {[
-                  'Unlimited access to all practice papers',
-                  'Full worked solutions for every question',
-                  'Practice by topic, all subjects',
+                  'Advanced, Extension 1 and Extension 2 papers',
+                  'Step-by-step worked solutions',
+                  'Practice by topic and build your own paper',
                   'Weak areas tracking',
-                  'Self-marking tools',
+                  'Isaac, the AI maths tutor',
                 ].map((f) => (
                   <li key={f}>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -1811,40 +1804,20 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <SignupLink location="pricing_card" plan="essential" className="btn-outline">Join the beta</SignupLink>
-              </motion.div>
+              <div><SignupLink location="pricing_card" plan="early_access" className="btn-dark">Start free</SignupLink></div>
             </motion.div>
 
-            {/* Smart */}
-            <motion.div variants={itemVariant} whileHover={{ y: -8, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.15)" }} className="pricing-card recommended">
-              <div className="pricing-recommended-badge">Recommended</div>
-              <div className="pricing-plan-name">Smart</div>
-              <div className="pricing-price">$22 <span>/ month</span></div>
-              <p className="pricing-descriptor">For students chasing Band 6, and who mean it.</p>
+            {/* Premium: later */}
+            <motion.div variants={itemVariant} className="pricing-card">
+              <div className="pricing-plan-name">Premium</div>
+              <div className="pricing-price pricing-price-soon">Coming early 2027</div>
+              <p className="pricing-descriptor">Paid plans for after early access. We&apos;ll share what Premium includes and what it costs before anything changes.</p>
               <hr className="pricing-divider" />
-              <ul className="pricing-features">
-                {[
-                  'Everything in Essential',
-                  'AI-powered question explanations',
-                  'Step-by-step AI tutor on any solution',
-                ].map((f) => (
-                  <li key={f}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7.5" stroke="currentColor" strokeWidth="1" />
-                      <path d="M5 8l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <SignupLink location="pricing_card" plan="smart" className="btn-dark">Join the beta</SignupLink>
-              </motion.div>
+              <p className="pricing-descriptor">Start free now and you&apos;ll hear about Premium first.</p>
             </motion.div>
 
           </motion.div>
-          <motion.p variants={itemVariant} className="pricing-fine-print">Pricing applies after the beta period. Beta access is free with no credit card required.</motion.p>
+          <motion.p variants={itemVariant} className="pricing-fine-print">Free during early access. No credit card required.</motion.p>
         </motion.div>
       </section>
 

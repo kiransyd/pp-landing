@@ -15,42 +15,35 @@ const CheckIcon = () => (
 const PRICING_FAQ = [
   {
     q: 'Is it really free right now?',
-    a: 'Yes. During the beta, every feature is free with no credit card required. The prices below are what plans will cost after the beta period ends.',
+    a: 'Yes. During early access, every feature is free with no credit card required. Premium plans are coming in early 2027.',
   },
   {
-    q: "What's the difference between Essential and Smart?",
-    a: 'Essential gives you the full question bank, worked solutions, practice by topic, custom papers, and weak-area tracking. Smart adds Isaac, the AI maths tutor that explains any solution step-by-step, in plain language, in your language.',
+    q: 'What will Premium include, and what will it cost?',
+    a: "We're shaping Premium with feedback from early access students. We'll share what it includes and what it costs before early access ends, and nothing changes for you without notice.",
   },
   {
-    q: 'Do beta students get a discount when you launch?',
-    a: 'Yes. Students who join during the beta lock in founding-member pricing and will never pay full price.',
+    q: 'Do early access students get a discount when Premium launches?',
+    a: 'Yes. Students who join during early access lock in founding-member pricing and will never pay full price.',
   },
   {
     q: 'Can I cancel any time?',
-    a: 'There is nothing to cancel during the free beta. Once paid plans launch, you can cancel any time from your account settings. No phone calls, no retention hoops.',
+    a: 'There is nothing to cancel during free early access. Once paid plans launch, you can cancel any time from your account settings. No phone calls, no retention hoops.',
   },
 ];
 
-const ESSENTIAL_FEATURES = [
-  'Unlimited access to all practice papers',
-  'Full worked solutions for every question',
-  'Practice by topic, all subjects',
-  'Build your own custom papers',
+const EARLY_ACCESS_FEATURES = [
+  'Advanced, Extension 1 and Extension 2 papers',
+  'Step-by-step worked solutions',
+  'Practice by topic and build your own paper',
   'Weak areas tracking',
-  'Self-marking tools',
-];
-
-const SMART_FEATURES = [
-  'Everything in Essential',
-  'Isaac, unlimited AI maths tutor',
-  'Step-by-step explanations on any solution',
-  'Explanations in 12+ languages',
+  'Isaac, the AI maths tutor',
 ];
 
 const PAGE_CSS = `
   .pricing-page-wrap { max-width: 920px; margin: 0 auto; }
   .pricing-fine-print { font-size: 13px; color: var(--pp-ink-3); max-width: 520px; margin: 32px auto 0; line-height: 1.6; text-align: center; }
   .pricing-faq-wrap { max-width: 760px; margin: 0 auto; }
+  .pricing-price.pricing-price-soon { font-size: 40px; line-height: 1.05; }
 `;
 
 function PricingFaq() {
@@ -90,10 +83,15 @@ export default function PricingPage() {
     name: 'PracticePapers.io',
     description: 'HSC Mathematics practice plans for NSW Year 11 and 12 students.',
     brand: { '@type': 'Brand', name: 'PracticePapers.io' },
-    offers: [
-      { '@type': 'Offer', name: 'Essential', price: '12.00', priceCurrency: 'AUD', url: `${SITE_URL}/pricing`, availability: 'https://schema.org/InStock' },
-      { '@type': 'Offer', name: 'Smart', price: '22.00', priceCurrency: 'AUD', url: `${SITE_URL}/pricing`, availability: 'https://schema.org/InStock' },
-    ],
+    offers: {
+      '@type': 'Offer',
+      name: 'Early access',
+      description: 'Free during early access. No credit card required.',
+      price: '0',
+      priceCurrency: 'AUD',
+      url: `${SITE_URL}/pricing`,
+      availability: 'https://schema.org/InStock',
+    },
   };
   const faqLd = {
     '@context': 'https://schema.org',
@@ -104,8 +102,8 @@ export default function PricingPage() {
   return (
     <>
       <Seo
-        title="Pricing | PracticePapers.io: HSC Maths Practice Plans"
-        description="Simple, honest pricing for HSC Maths practice. Free during the beta. Essential from $12/month, Smart with the Isaac AI tutor from $22/month. No credit card to start."
+        title="Pricing | PracticePapers.io: Free During Early Access"
+        description="PracticePapers.io is free during early access, with no credit card required. Premium plans are coming in early 2027."
         path="/pricing"
         keywords="HSC maths subscription, HSC maths practice price, NSW maths tutor cost, practice papers pricing"
         jsonLd={[productLd, faqLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }])]}
@@ -119,9 +117,9 @@ export default function PricingPage() {
         <header className="page-hero">
           <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-            <span className="hero-badge liquid-glass">Free for everyone during the beta</span>
+            <span className="hero-badge liquid-glass">Free during early access</span>
             <h1 className="page-hero-title">Simple pricing. No surprises.</h1>
-            <p className="page-hero-sub">One subscription, everything included. No per-paper fees, no upsells, no dark patterns. Start free during the beta. These are the plans for when we launch.</p>
+            <p className="page-hero-sub">PracticePapers is free while we&apos;re in early access. No per-paper fees, no upsells, no dark patterns. Premium plans arrive in early 2027, and you&apos;ll hear about them first.</p>
           </motion.div>
         </header>
       </div>
@@ -131,36 +129,31 @@ export default function PricingPage() {
         <section className="section">
           <div className="pricing-page-wrap">
             <div className="pricing-cards">
-              {/* Essential */}
-              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="pricing-card">
-                <div className="pricing-plan-name">Essential</div>
-                <div className="pricing-price">$12 <span>/ month</span></div>
-                <p className="pricing-descriptor">Everything you need to practise properly.</p>
+              {/* Early access: free now */}
+              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="pricing-card recommended">
+                <div className="pricing-recommended-badge">Available now</div>
+                <div className="pricing-plan-name">Early access</div>
+                <div className="pricing-price">Free</div>
+                <p className="pricing-descriptor">Everything that&apos;s available today, free while we&apos;re in early access.</p>
                 <hr className="pricing-divider" />
                 <ul className="pricing-features">
-                  {ESSENTIAL_FEATURES.map((f) => (
+                  {EARLY_ACCESS_FEATURES.map((f) => (
                     <li key={f}><CheckIcon />{f}</li>
                   ))}
                 </ul>
-                <div><SignupLink location="pricing_card" plan="essential" className="btn-outline">Join the beta</SignupLink></div>
+                <div><SignupLink location="pricing_card" plan="early_access" className="btn-dark">Start free</SignupLink></div>
               </motion.div>
 
-              {/* Smart */}
-              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.08 }} className="pricing-card recommended">
-                <div className="pricing-recommended-badge">Recommended</div>
-                <div className="pricing-plan-name">Smart</div>
-                <div className="pricing-price">$22 <span>/ month</span></div>
-                <p className="pricing-descriptor">For students chasing Band 6, and who mean it.</p>
+              {/* Premium: later */}
+              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.08 }} className="pricing-card">
+                <div className="pricing-plan-name">Premium</div>
+                <div className="pricing-price pricing-price-soon">Coming early 2027</div>
+                <p className="pricing-descriptor">Paid plans for after early access. We&apos;ll share what Premium includes and what it costs before anything changes.</p>
                 <hr className="pricing-divider" />
-                <ul className="pricing-features">
-                  {SMART_FEATURES.map((f) => (
-                    <li key={f}><CheckIcon />{f}</li>
-                  ))}
-                </ul>
-                <div><SignupLink location="pricing_card" plan="smart" className="btn-dark">Join the beta</SignupLink></div>
+                <p className="pricing-descriptor">Start free now and you&apos;ll hear about Premium first.</p>
               </motion.div>
             </div>
-            <p className="pricing-fine-print">Pricing applies after the beta period. Beta access is free with no credit card required. Prices in AUD.</p>
+            <p className="pricing-fine-print">Free during early access. No credit card required.</p>
           </div>
         </section>
       </PaperSheet>
