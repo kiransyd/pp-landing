@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'motion/react';
-import { Globe, ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { SiteFooter, SITE_URL, breadcrumbLd, COURSE_LINKS, BLOG_URL } from '@/components/site-chrome';
+import { ArrowRight } from 'lucide-react';
+import { SiteFooter, SiteNav, NAV_CSS, SITE_URL, breadcrumbLd } from '@/components/site-chrome';
 import { ProductTour, TOUR_CSS } from '@/components/product-tour';
 
 
@@ -122,7 +122,6 @@ function CinematicHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const rafRef = useRef<number | null>(null);
   const fadingOutRef = useRef(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   // 500ms rAF-based fade. Each new fade cancels any running frame and
   // resumes from the video's current opacity rather than snapping.
@@ -202,64 +201,6 @@ function CinematicHero() {
       {/* Bottom vignette — settles the video into black before the page begins */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-48 bg-gradient-to-b from-transparent to-black" />
 
-      {/* Nav */}
-      <nav className="relative z-20 py-6 pl-6 pr-6">
-        <div className="liquid-glass mx-auto flex max-w-5xl items-center justify-between rounded-full px-6 py-3" style={{ overflow: 'visible' }}>
-          <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-white">
-              <Globe size={24} />
-              PracticePapers.io
-            </Link>
-            <div className="hidden items-center gap-8 md:flex">
-              <Link href="/features" className="text-sm font-medium text-white/80 transition-colors hover:text-white">Features</Link>
-              <Link href="/pricing" className="text-sm font-medium text-white/80 transition-colors hover:text-white">Pricing</Link>
-              <div className="group relative">
-                <button type="button" aria-haspopup="true" className="flex items-center gap-1 text-sm font-medium text-white/80 transition-colors hover:text-white group-focus-within:text-white group-hover:text-white">
-                  Courses <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
-                </button>
-                {/* pt-3 bridges the gap so the menu stays open while the pointer moves down */}
-                <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <ul className="min-w-[180px] rounded-2xl border border-white/10 bg-[#0c0c12] p-2 shadow-2xl">
-                    {COURSE_LINKS.map((c) => (
-                      <li key={c.href}>
-                        <Link href={c.href} className="block rounded-xl px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white">{c.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <Link href="/about" className="text-sm font-medium text-white/80 transition-colors hover:text-white">About</Link>
-              <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-white/80 transition-colors hover:text-white">Blog</Link>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link href="#how-it-works" className="hidden text-sm text-white lg:block">How it works</Link>
-            <Link href="/beta" className="liquid-glass hidden rounded-full px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5 sm:block">Join the beta</Link>
-            <button
-              type="button"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((o) => !o)}
-              className="text-white md:hidden"
-            >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="mx-auto mt-3 max-w-5xl rounded-3xl border border-white/10 bg-black/80 p-4 backdrop-blur-xl md:hidden">
-            {[{ href: '/features', label: 'Features' }, { href: '/pricing', label: 'Pricing' }, { href: '/about', label: 'About' }].map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-base text-white/90 hover:bg-white/10">{l.label}</Link>
-            ))}
-            <p className="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-[0.2em] text-white/40">Courses</p>
-            {COURSE_LINKS.map((c) => (
-              <Link key={c.href} href={c.href} onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-base text-white/90 hover:bg-white/10">{c.label}</Link>
-            ))}
-            <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="mt-2 block rounded-xl px-3 py-3 text-base text-white/90 hover:bg-white/10">Blog</Link>
-            <Link href="/beta" onClick={() => setMenuOpen(false)} className="mt-3 block rounded-full bg-[#4F46E5] px-6 py-3 text-center text-base font-medium text-white">Join the beta</Link>
-          </div>
-        )}
-      </nav>
 
       {/* Soft dark wash behind the words so they stay legible over the video */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'radial-gradient(ellipse 60% 48% at 50% 46%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 55%, rgba(0,0,0,0) 80%)' }} />
@@ -1590,7 +1531,7 @@ export default function Home() {
             inset: 0;
             border-radius: inherit;
             padding: 1.4px;
-            background: linear-gradient(180deg, rgba(224,231,255,0.5) 0%, rgba(199,210,254,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(199,210,254,0.15) 80%, rgba(224,231,255,0.5) 100%);
+            background: linear-gradient(180deg, rgba(224,231,255,0.5) 0%, rgba(199,210,254,0.2) 30%, rgba(199,210,254,0.14) 50%, rgba(199,210,254,0.18) 70%, rgba(224,231,255,0.32) 100%);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
@@ -1598,10 +1539,13 @@ export default function Home() {
           }
 
           } /* end @layer base */
+
+          ${NAV_CSS}
         `}} />
       </Head>
 
       {/* SECTION 1 — HERO (cinematic video, includes its own glass nav) */}
+      <SiteNav />
       <CinematicHero />
 
 
