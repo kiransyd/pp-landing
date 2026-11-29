@@ -46,8 +46,8 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
     a: 'PracticePapers covers NSW HSC Mathematics Advanced, Extension 1 and Extension 2, with Standard 2 papers coming soon. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
   },
   {
-    q: 'Is the content aligned to the NSW HSC syllabus?',
-    a: 'Yes. Questions are organised around the current NESA Mathematics syllabus topics, from Functions and Calculus through to Proof, Vectors and Complex Numbers, so what you practise maps directly to what is examined.',
+    q: 'Is the content based on the NSW HSC syllabus?',
+    a: 'Yes. Questions are organised by NESA Mathematics syllabus topic, from Functions and Calculus through to Proof, Vectors and Complex Numbers, so you can practise the areas that are examined.',
   },
   {
     q: 'Where do the questions come from?',

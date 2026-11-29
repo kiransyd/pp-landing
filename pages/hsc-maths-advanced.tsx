@@ -19,7 +19,7 @@ const courseFaqs = [
   },
   {
     question: "How can PracticePapers.io help with HSC Maths Advanced?",
-    answer: "PracticePapers.io offers HSC-style practice questions for every Advanced syllabus topic, worked solutions to mark yourself against, weak-areas tracking to identify where you lose marks, and the Isaac AI tutor for personalised explanations in multiple languages. Free during beta."
+    answer: "PracticePapers.io offers HSC-style practice questions across the Advanced syllabus topics, worked solutions to mark yourself against, weak-areas tracking to identify where you lose marks, and the Isaac AI tutor for personalised explanations in multiple languages. Free during beta."
   }
 ]
 
@@ -27,7 +27,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "HSC Mathematics Advanced",
-  "description": "Interactive HSC Maths Advanced practice: mark yourself against worked solutions, with weak-areas tracking and an AI tutor. Covers all NESA syllabus topics.",
+  "description": "Interactive HSC Maths Advanced practice: mark yourself against worked solutions, with weak-areas tracking and an AI tutor.",
   "provider": { "@type": "Organization", "name": "PracticePapers.io", "url": "https://practicepapers.io" }
 }
 
@@ -57,7 +57,7 @@ const props: CoursePageProps = {
   ],
   helpsHeading: "How PracticePapers.io Helps You Master HSC Maths Advanced",
   helps: [
-    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics, from differentiation rules to normal distribution. Every question aligned to NESA outcomes." },
+    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics, from differentiation rules to normal distribution. Questions are organised by NESA syllabus topic." },
     { icon: 'solutions', title: "Instant Worked Solutions", body: "Every question comes with a step-by-step worked solution. No more flipping to the back of a textbook: get feedback instantly." },
     { icon: 'tracking', title: "Weak-Areas Tracking", body: "The platform learns where you lose marks and shows you exactly which topics to focus on. Stop wasting time on things you already know." },
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck on a question? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi. Like having a tutor on call 24/7." },

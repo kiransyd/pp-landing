@@ -19,7 +19,7 @@ const courseFaqs = [
   },
   {
     question: "How can PracticePapers.io help with Extension 1?",
-    answer: "We offer Extension 1-style questions across every syllabus topic, with instant worked solutions, weak-areas tracking, and the Isaac AI tutor for step-by-step explanations. Free during beta."
+    answer: "We offer Extension 1-style questions across the syllabus topics, with instant worked solutions, weak-areas tracking, and the Isaac AI tutor for step-by-step explanations. Free during beta."
   }
 ]
 
@@ -57,7 +57,7 @@ const props: CoursePageProps = {
   ],
   helpsHeading: "How PracticePapers.io Helps You Master Extension 1",
   helps: [
-    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics, from induction proofs to projectile motion. Every question aligned to NESA outcomes." },
+    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics, from induction proofs to projectile motion. Questions are organised by NESA syllabus topic." },
     { icon: 'solutions', title: "Instant Worked Solutions", body: "Every question comes with a step-by-step worked solution. No more flipping to the back of a textbook: get feedback instantly." },
     { icon: 'tracking', title: "Weak-Areas Tracking", body: "The platform learns where you lose marks and shows you exactly which topics to focus on." },
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck on a question? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi." },

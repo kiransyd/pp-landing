@@ -3,7 +3,7 @@ import { CoursePage, type CoursePageProps } from '@/components/course-page'
 const courseFaqs = [
   { question: "Where can I find HSC maths past papers?", answer: "The official source is NESA's HSC exam papers archive. PracticePapers.io also organises past-paper-style questions by topic with instant worked solutions, which is useful for targeted drill practice." },
   { question: "How should I use past papers to study?", answer: "Start topic-by-topic: pull every question on one area across several years. Closer to the exam, sit full papers under timed conditions, then mark brutally and redo every mistake within 48 hours." },
-  { question: "Are the questions on PracticePapers.io real past paper questions?", answer: "Our questions are written to match the style, difficulty, and format of real NESA HSC papers, aligned to the current syllabus outcomes for each course." },
+  { question: "Are the questions on PracticePapers.io real past paper questions?", answer: "Our questions are written to match the style, difficulty, and format of real NESA HSC papers, organised by syllabus topic for each course." },
   { question: "Do you have Extension 1 and 2 past papers?", answer: "Yes. We cover Advanced, Extension 1 and Extension 2 now, with Standard 2 coming soon. Questions are organised by both topic and year." },
   { question: "Is PracticePapers.io free?", answer: "Yes, full access is free during the beta period. No credit card required." }
 ]
@@ -46,7 +46,7 @@ const props: CoursePageProps = {
   ],
   helpsHeading: "How PracticePapers.io Helps You Master Past Papers",
   helps: [
-    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics. Every question aligned to NESA outcomes." },
+    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics. Questions are organised by NESA syllabus topic." },
     { icon: 'solutions', title: "Instant Worked Solutions", body: "Every question comes with a step-by-step worked solution. Get feedback instantly." },
     { icon: 'tracking', title: "Weak-Areas Tracking", body: "The platform learns where you lose marks and shows you exactly which topics to focus on." },
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi." },

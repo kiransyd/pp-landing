@@ -5,7 +5,7 @@ const courseFaqs = [
   { question: "Do universities care about Extension 2?", answer: "Yes. Strong performance in Extension 2 is highly regarded for admission to competitive degrees like engineering, advanced science, and mathematics at Go8 universities. It also contributes significantly to the ATAR." },
   { question: "What topics are in the Extension 2 syllabus?", answer: "Key topics include complex numbers (De Moivre's theorem, Argand diagrams), mechanics (projectile and circular motion), advanced proof and inequalities, further calculus, and polynomials." },
   { question: "How is Extension 2 different from Extension 1?", answer: "Extension 2 goes deeper and introduces entirely new areas (complex numbers, mechanics) not covered in Extension 1. It is the hardest course and assumes fluency in both Advanced and Extension 1." },
-  { question: "How can PracticePapers.io help with Extension 2?", answer: "We offer Extension 2-style questions across every syllabus topic, instant worked solutions, weak-areas tracking, and the Isaac AI tutor for step-by-step explanations. Free during beta." }
+  { question: "How can PracticePapers.io help with Extension 2?", answer: "We offer Extension 2-style questions across the syllabus topics, instant worked solutions, weak-areas tracking, and the Isaac AI tutor for step-by-step explanations. Free during beta." }
 ]
 
 const jsonLd = {
@@ -46,7 +46,7 @@ const props: CoursePageProps = {
   ],
   helpsHeading: "How PracticePapers.io Helps You Master Extension 2",
   helps: [
-    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics. Every question aligned to NESA outcomes." },
+    { icon: 'target', title: "Topic-by-Topic Practice", body: "Drill specific syllabus topics. Questions are organised by NESA syllabus topic." },
     { icon: 'solutions', title: "Instant Worked Solutions", body: "Every question comes with a step-by-step worked solution. Get feedback instantly." },
     { icon: 'tracking', title: "Weak-Areas Tracking", body: "The platform learns where you lose marks and shows you exactly which topics to focus on." },
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi." },
