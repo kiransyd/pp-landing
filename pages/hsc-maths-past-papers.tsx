@@ -12,7 +12,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "HSC Mathematics Past Papers",
-  "description": "Practise real HSC-style maths questions by topic or full past paper, with instant auto-marking and worked solutions. Free during beta.",
+  "description": "Practise real HSC-style maths questions by topic or full past paper, and mark yourself against worked solutions. Free during beta.",
   "provider": {
     "@type": "Organization",
     "name": "PracticePapers.io",
@@ -28,18 +28,18 @@ const faqLd = {
 
 const props: CoursePageProps = {
   metaTitle: "HSC Maths Past Papers: Practice by Topic & Full Exam | PracticePapers.io",
-  metaDescription: "Practise real HSC-style maths questions by topic or full past paper, with instant auto-marking and worked solutions. Free during beta.",
+  metaDescription: "Practise real HSC-style maths questions by topic or full past paper, and mark yourself against worked solutions. Free during beta.",
   path: '/hsc-maths-past-papers',
   jsonLd: [jsonLd, faqLd],
   h1: "HSC Maths Past Papers: Practice by Topic & Full Exam",
-  sub: "Practise real HSC-style maths questions by topic or full past paper, with instant auto-marking and worked solutions. Free during beta.",
+  sub: "Practise real HSC-style maths questions by topic or full past paper, and mark yourself against worked solutions. Free during beta.",
   introHeading: "What is HSC Mathematics Past Papers?",
   intro: "Past HSC papers are the best preparation for the exam, but only if you use them well. PracticePapers.io organises past-paper-style questions by topic and by year, so you can drill one area or sit a full timed paper, then get instant feedback on every question.",
   topicsHeading: "Past Papers Syllabus Topics",
   topics: [
     { glyph: "∑", title: "By Topic", body: "Pull every question on one topic (probability, calculus, trig) across multiple years to see the patterns NESA reuses." },
     { glyph: "100", title: "Full Papers", body: "Sit complete past-paper-style exams under timed conditions to build stamina and exam strategy." },
-    { glyph: "✓", title: "Auto-Marking", body: "Get marked instantly against the real marking criteria, with worked solutions for every question." },
+    { glyph: "✓", title: "Mark Yourself", body: "Mark yourself against step-by-step worked solutions for every question, then see where the marks went." },
     { glyph: "%", title: "Track Progress", body: "See exactly which topics cost you marks so your next session targets the right areas." },
     { glyph: "4", title: "Every Course", body: "Standard 2, Advanced, Extension 1, and Extension 2 papers, all in one place." },
     { glyph: "?", title: "AI Explanations", body: "Isaac walks you through any question step by step, in your language." },
@@ -52,7 +52,7 @@ const props: CoursePageProps = {
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi." },
   ],
   comparison: [
-    ["Instant auto-marking", "yes", "no", "partial: Manual"],
+    ["Mark yourself against worked solutions", "yes", "no", "partial: Manual"],
     ["Worked solutions", "yes: Every question", "partial: Some", "yes"],
     ["Weak-areas tracking", "yes: Automatic", "no", "partial: Subjective"],
     ["AI tutor (multi-language)", "yes", "no", "no"],

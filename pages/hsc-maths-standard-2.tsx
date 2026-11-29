@@ -52,7 +52,7 @@ const props: CoursePageProps = {
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi." },
   ],
   comparison: [
-    ["Instant auto-marking", "yes", "no", "partial: Manual"],
+    ["Mark yourself against worked solutions", "yes", "no", "partial: Manual"],
     ["Worked solutions", "yes: Every question", "partial: Some", "yes"],
     ["Weak-areas tracking", "yes: Automatic", "no", "partial: Subjective"],
     ["AI tutor (multi-language)", "yes", "no", "no"],

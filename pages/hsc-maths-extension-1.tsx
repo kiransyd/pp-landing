@@ -27,7 +27,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "HSC Mathematics Extension 1",
-  "description": "Interactive HSC Maths Extension 1 practice with auto-marking, worked solutions, weak-areas tracking, and AI tutor.",
+  "description": "Interactive HSC Maths Extension 1 practice: mark yourself against worked solutions, with weak-areas tracking and an AI tutor.",
   "provider": { "@type": "Organization", "name": "PracticePapers.io", "url": "https://practicepapers.io" }
 }
 
@@ -63,7 +63,7 @@ const props: CoursePageProps = {
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck on a question? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi." },
   ],
   comparison: [
-    ["Instant auto-marking", "yes", "no", "partial: Manual"],
+    ["Mark yourself against worked solutions", "yes", "no", "partial: Manual"],
     ["Worked solutions", "yes: Every question", "partial: Some", "yes"],
     ["Weak-areas tracking", "yes: Automatic", "no", "partial: Subjective"],
     ["AI tutor (multi-language)", "yes", "no", "no"],

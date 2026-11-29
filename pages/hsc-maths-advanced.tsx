@@ -19,7 +19,7 @@ const courseFaqs = [
   },
   {
     question: "How can PracticePapers.io help with HSC Maths Advanced?",
-    answer: "PracticePapers.io offers HSC-style practice questions for every Advanced syllabus topic, instant auto-marking with worked solutions, weak-areas tracking to identify where you lose marks, and the Isaac AI tutor for personalised explanations in multiple languages. Free during beta."
+    answer: "PracticePapers.io offers HSC-style practice questions for every Advanced syllabus topic, worked solutions to mark yourself against, weak-areas tracking to identify where you lose marks, and the Isaac AI tutor for personalised explanations in multiple languages. Free during beta."
   }
 ]
 
@@ -27,7 +27,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "HSC Mathematics Advanced",
-  "description": "Interactive HSC Maths Advanced practice with auto-marking, worked solutions, weak-areas tracking, and AI tutor. Covers all NESA syllabus topics.",
+  "description": "Interactive HSC Maths Advanced practice: mark yourself against worked solutions, with weak-areas tracking and an AI tutor. Covers all NESA syllabus topics.",
   "provider": { "@type": "Organization", "name": "PracticePapers.io", "url": "https://practicepapers.io" }
 }
 
@@ -63,7 +63,7 @@ const props: CoursePageProps = {
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck on a question? Isaac explains it step by step, in English, Arabic, Chinese, Vietnamese, or Hindi. Like having a tutor on call 24/7." },
   ],
   comparison: [
-    ["Instant auto-marking", "yes", "no", "partial: Manual"],
+    ["Mark yourself against worked solutions", "yes", "no", "partial: Manual"],
     ["Worked solutions", "yes: Every question", "partial: Some", "yes"],
     ["Weak-areas tracking", "yes: Automatic", "no", "partial: Subjective"],
     ["AI tutor (multi-language)", "yes", "no", "no"],
