@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'moti
 import { ArrowRight } from 'lucide-react';
 import { SiteFooter, SiteNav, NAV_CSS, SITE_URL, breadcrumbLd } from '@/components/site-chrome';
 import { ProductTour, TOUR_CSS } from '@/components/product-tour';
+import { SignupLink } from '@/components/signup-link';
 
 
 const containerVariant: Variants = {
@@ -232,10 +233,10 @@ function CinematicHero() {
           transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link href="/beta" className="group inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-8 py-4 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.9)] transition-colors hover:bg-[#5D55F0]">
+            <SignupLink location="hero" className="group inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-8 py-4 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.9)] transition-colors hover:bg-[#5D55F0]">
               Join the beta
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            </SignupLink>
             <Link href="#features" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
               See how it works
             </Link>
@@ -288,12 +289,7 @@ export default function Home() {
           "@type": "WebSite",
           "name": "PracticePapers.io",
           "url": "https://practicepapers.io",
-          "description": "HSC Maths practice platform with worked solutions and AI-powered weak-area tracking.",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://practicepapers.io/beta?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
+          "description": "HSC Maths practice platform with worked solutions and AI-powered weak-area tracking."
         }) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -1819,7 +1815,7 @@ export default function Home() {
                 ))}
               </ul>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Link href="/beta" className="btn-outline">Join the beta</Link>
+                <SignupLink location="pricing_card" plan="essential" className="btn-outline">Join the beta</SignupLink>
               </motion.div>
             </motion.div>
 
@@ -1846,7 +1842,7 @@ export default function Home() {
                 ))}
               </ul>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Link href="/beta" className="btn-dark">Join the beta</Link>
+                <SignupLink location="pricing_card" plan="smart" className="btn-dark">Join the beta</SignupLink>
               </motion.div>
             </motion.div>
 
@@ -1890,7 +1886,7 @@ export default function Home() {
           <motion.p variants={itemVariant} className="close-body">We're opening PracticePapers.io to HSC students before the full launch. You'll get free access to every feature, and your feedback shapes what we build next.</motion.p>
           <motion.div variants={itemVariant}>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} style={{ display: 'inline-block' }}>
-              <Link href="/beta" className="btn-white">Join the beta, it's free</Link>
+              <SignupLink location="close_cta" className="btn-white">Join the beta, it's free</SignupLink>
             </motion.div>
             <p className="close-micro">No credit card. No catch.</p>
           </motion.div>
@@ -1909,7 +1905,7 @@ export default function Home() {
           <h2 className="faq-headline">Questions, answered</h2>
           <p className="faq-sub">Everything students and parents ask before getting started.</p>
           <FaqAccordion />
-          <p className="faq-foot">Still wondering something? <Link href="/beta">Join the beta</Link>. It&apos;s free, and you can try everything yourself.</p>
+          <p className="faq-foot">Still wondering something? <SignupLink location="faq">Join the beta</SignupLink>. It&apos;s free, and you can try everything yourself.</p>
         </motion.div>
       </section>
 

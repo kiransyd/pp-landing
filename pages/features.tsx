@@ -1,13 +1,13 @@
 "use client";
 
 import React from 'react';
-import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
   SiteNav, SiteFooter, Seo, SITE_CSS, SITE_URL, breadcrumbLd,
   containerVariant, itemVariant, CountUp, PaperSheet,
 } from '@/components/site-chrome';
 import { ProductShowcase, ProductTour, TOUR_CSS } from '@/components/product-tour';
+import { SignupLink } from '@/components/signup-link';
 
 const Icon = {
   paper: (
@@ -82,7 +82,7 @@ export default function FeaturesPage() {
             <motion.h1 variants={itemVariant} className="page-hero-title">Everything you need to practise HSC Maths properly.</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">One platform that turns past-paper grind into a focused, measurable system: real questions, real solutions, and feedback that tells you exactly where to spend your time.</motion.p>
             <motion.div variants={itemVariant}>
-              <Link href="/beta" className="btn-primary">Start practising free</Link>
+              <SignupLink location="features_hero" className="btn-primary">Start practising free</SignupLink>
             </motion.div>
           </motion.div>
           <motion.div className="feat-showcase" initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}>
@@ -140,7 +140,7 @@ export default function FeaturesPage() {
           <div className="cta-band-inner">
             <h2 className="cta-band-title">See it for yourself.</h2>
             <p className="cta-band-sub">Every feature is free during the beta. No credit card, no trial clock. Just start practising.</p>
-            <Link href="/beta" className="btn-white">Join the beta, it&apos;s free</Link>
+            <SignupLink location="features_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
             <p className="cta-band-micro">No credit card. No catch.</p>
           </div>
         </section>

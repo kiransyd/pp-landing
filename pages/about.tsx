@@ -1,13 +1,13 @@
 "use client";
 
 import React from 'react';
-import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
   SiteNav, SiteFooter, Seo, SITE_URL, SITE_CSS, breadcrumbLd,
   containerVariant, itemVariant, PaperSheet,
 } from '@/components/site-chrome';
 import { SceneScreen, TOUR_CSS } from '@/components/product-tour';
+import { SignupLink } from '@/components/signup-link';
 
 const VALUES = [
   {
@@ -154,7 +154,7 @@ export default function AboutPage() {
           <div className="cta-band-inner">
             <h2 className="cta-band-title">Be part of how it gets built.</h2>
             <p className="cta-band-sub">PracticePapers.io is in beta and free for HSC students right now. Join in, and your feedback shapes what we build next.</p>
-            <Link href="/beta" className="btn-white">Join the beta, it&apos;s free</Link>
+            <SignupLink location="about_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
             <p className="cta-band-micro">No credit card. No catch.</p>
           </div>
         </section>

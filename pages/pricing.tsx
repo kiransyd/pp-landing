@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { SiteNav, SiteFooter, Seo, SITE_CSS, SITE_URL, breadcrumbLd, PaperSheet } from '@/components/site-chrome';
+import { SignupLink } from '@/components/signup-link';
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -142,7 +142,7 @@ export default function PricingPage() {
                     <li key={f}><CheckIcon />{f}</li>
                   ))}
                 </ul>
-                <div><Link href="/beta" className="btn-outline">Join the beta</Link></div>
+                <div><SignupLink location="pricing_card" plan="essential" className="btn-outline">Join the beta</SignupLink></div>
               </motion.div>
 
               {/* Smart */}
@@ -157,7 +157,7 @@ export default function PricingPage() {
                     <li key={f}><CheckIcon />{f}</li>
                   ))}
                 </ul>
-                <div><Link href="/beta" className="btn-dark">Join the beta</Link></div>
+                <div><SignupLink location="pricing_card" plan="smart" className="btn-dark">Join the beta</SignupLink></div>
               </motion.div>
             </div>
             <p className="pricing-fine-print">Pricing applies after the beta period. Beta access is free with no credit card required. Prices in AUD.</p>
@@ -180,7 +180,7 @@ export default function PricingPage() {
           <div className="cta-band-inner">
             <h2 className="cta-band-title">Try everything free while we&apos;re in beta.</h2>
             <p className="cta-band-sub">Full access to every feature, no credit card, founding-member pricing locked in for when we launch.</p>
-            <Link href="/beta" className="btn-white">Join the beta, it&apos;s free</Link>
+            <SignupLink location="pricing_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
             <p className="cta-band-micro">No credit card. No catch.</p>
           </div>
         </section>

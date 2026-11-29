@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Globe, ChevronDown, Menu, X, Instagram, Twitter } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView, useMotionValue, animate, type Variants } from 'motion/react';
+import { SignupLink } from '@/components/signup-link';
 
 export const SITE_URL = 'https://practicepapers.io';
 export const SITE_NAME = 'PracticePapers.io';
@@ -203,7 +204,7 @@ export function SiteNav() {
           </div>
         </div>
         <div className="site-nav-right">
-          <Link href="/beta" className="site-nav-cta liquid-glass">Join the beta</Link>
+          <SignupLink location="nav" className="site-nav-cta liquid-glass">Join the beta</SignupLink>
           <button type="button" className="site-nav-burger" aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((o) => !o)}>
             {mobileNavOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -215,7 +216,7 @@ export function SiteNav() {
           <p className="site-nav-mobile-label">Courses</p>
           {COURSE_LINKS.map((c) => <Link key={c.href} href={c.href} onClick={() => setMobileNavOpen(false)}>{c.label}</Link>)}
           <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileNavOpen(false)}>Blog</Link>
-          <Link href="/beta" className="site-nav-mobile-cta" onClick={() => setMobileNavOpen(false)}>Join the beta</Link>
+          <SignupLink location="nav_mobile" className="site-nav-mobile-cta" onClick={() => setMobileNavOpen(false)}>Join the beta</SignupLink>
         </div>
       )}
     </nav>
@@ -252,7 +253,7 @@ export function SiteFooter() {
           <li><Link href="/pricing">Pricing</Link></li>
           <li><Link href="/about">About</Link></li>
           <li><Link href="/#faq">FAQ</Link></li>
-          <li><Link href="/beta">Join beta</Link></li>
+          <li><SignupLink location="footer">Join beta</SignupLink></li>
           <li><Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link></li>
           <li><Link href="/privacy">Privacy</Link></li>
           <li><Link href="/terms">Terms</Link></li>
