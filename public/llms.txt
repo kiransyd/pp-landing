@@ -1,17 +1,19 @@
 # PracticePapers.io
 
-> HSC Maths practice platform for NSW Year 11-12 students. Auto-marked practice questions, worked solutions, and AI-powered weak-areas tracking. Free during beta.
+> HSC Maths practice platform for NSW Year 11-12 students. HSC-style practice questions, self-marked with full worked solutions, plus weak-areas tracking and the Isaac AI tutor. Free during early access.
 
 ## Courses
 
-- [Mathematics Advanced](https://practicepapers.io/hsc-maths-advanced): Calculus-based HSC Maths course — functions, trig, calculus, financial maths, statistics.
-- [Mathematics Extension 1](https://practicepapers.io/hsc-maths-extension-1): Advanced HSC Maths course adding vectors, combinatorics, proofs, and harder calculus.
-- [Mathematics Extension 2](https://practicepapers.io/hsc-maths-extension-2): Highest-level HSC Maths — complex numbers, conics, mechanics, harder proofs.
-- [Mathematics Standard 2](https://practicepapers.io/hsc-maths-standard-2): Practical HSC Maths — financial maths, networks, measurement, statistics (no calculus).
+- [Mathematics Advanced](https://practicepapers.io/hsc-maths-advanced): Calculus-based HSC Maths course covering functions, trigonometry, calculus, financial maths and statistics.
+- [Mathematics Extension 1](https://practicepapers.io/hsc-maths-extension-1): Builds on Advanced with vectors, combinatorics, proof and harder calculus.
+- [Mathematics Extension 2](https://practicepapers.io/hsc-maths-extension-2): The highest-level HSC Maths course, covering complex numbers, mechanics and harder proof.
+- [Mathematics Standard 2](https://practicepapers.io/hsc-maths-standard-2): Practical HSC Maths (financial maths, networks, measurement, statistics; no calculus). Standard 2 papers are coming soon; students can sign up now and choose Standard 2 to be notified.
 
 ## Product
 
-- [Beta Signup](https://practicepapers.io/beta): Join the PracticePapers.io waitlist for free during beta. Auto-marked HSC-style practice questions with worked solutions and weak-areas tracking.
+- [Sign up free](https://beta.practicepapers.io/auth/signup): Create a free account and start practising. HSC-style questions, self-marked with full worked solutions, with weak-areas tracking.
+- [Features](https://practicepapers.io/features): Practice by topic, build your own paper, worked solutions, weak-areas tracking and the Isaac AI tutor.
+- [Pricing](https://practicepapers.io/pricing): Free during early access.
 
 ## Blog
 

@@ -4,7 +4,7 @@ const courseFaqs = [
   { question: "Where can I find HSC maths past papers?", answer: "The official source is NESA's HSC exam papers archive. PracticePapers.io also organises past-paper-style questions by topic with instant worked solutions, which is useful for targeted drill practice." },
   { question: "How should I use past papers to study?", answer: "Start topic-by-topic: pull every question on one area across several years. Closer to the exam, sit full papers under timed conditions, then mark brutally and redo every mistake within 48 hours." },
   { question: "Are the questions on PracticePapers.io real past paper questions?", answer: "Our questions are written to match the style, difficulty, and format of real NESA HSC papers, aligned to the current syllabus outcomes for each course." },
-  { question: "Do you have Extension 1 and 2 past papers?", answer: "Yes. We cover Standard 2, Advanced, Extension 1, and Extension 2, with questions organised by both topic and year." },
+  { question: "Do you have Extension 1 and 2 past papers?", answer: "Yes. We cover Advanced, Extension 1 and Extension 2 now, with Standard 2 coming soon. Questions are organised by both topic and year." },
   { question: "Is PracticePapers.io free?", answer: "Yes, full access is free during the beta period. No credit card required." }
 ]
 
@@ -41,7 +41,7 @@ const props: CoursePageProps = {
     { glyph: "100", title: "Full Papers", body: "Sit complete past-paper-style exams under timed conditions to build stamina and exam strategy." },
     { glyph: "✓", title: "Mark Yourself", body: "Mark yourself against step-by-step worked solutions for every question, then see where the marks went." },
     { glyph: "%", title: "Track Progress", body: "See exactly which topics cost you marks so your next session targets the right areas." },
-    { glyph: "4", title: "Every Course", body: "Standard 2, Advanced, Extension 1, and Extension 2 papers, all in one place." },
+    { glyph: "4", title: "Every Course", body: "Advanced, Extension 1 and Extension 2 papers in one place, with Standard 2 coming soon." },
     { glyph: "?", title: "AI Explanations", body: "Isaac walks you through any question step by step, in your language." },
   ],
   helpsHeading: "How PracticePapers.io Helps You Master Past Papers",

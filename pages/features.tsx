@@ -37,7 +37,7 @@ const Icon = {
 };
 
 const FEATURES = [
-  { icon: Icon.paper, title: 'Real HSC-style papers', body: 'Past-paper-quality questions across Standard, Advanced, Extension 1 and Extension 2, formatted exactly like the real exam, so practice feels like the real thing.' },
+  { icon: Icon.paper, title: 'Real HSC-style papers', body: 'Past-paper-quality questions across Advanced, Extension 1 and Extension 2 (Standard 2 coming soon), formatted exactly like the real exam, so practice feels like the real thing.' },
   { icon: Icon.solution, title: 'Worked solutions, step by step', body: 'Every question has a complete worked solution: the method, the reasoning, correct notation, and how to set out your working for full marks. Not just the final answer.' },
   { icon: Icon.target, title: 'Practice by topic', body: 'Drill a single topic (Integration, Probability, Vectors, Proof by Induction) across every past paper at once. Focused repetition, not random noise.' },
   { icon: Icon.build, title: 'Build your own paper', body: 'Tick the topics you want and generate a custom paper drawn from across every past paper. Sit one focused exam on exactly the areas costing you marks.' },
@@ -57,7 +57,7 @@ export default function FeaturesPage() {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: 'HSC Mathematics Practice | PracticePapers.io',
-    description: 'Practice for NSW HSC Mathematics Standard, Advanced, Extension 1, and Extension 2 with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
+    description: 'Practice for NSW HSC Mathematics Advanced, Extension 1 and Extension 2 (Standard 2 coming soon) with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
     provider: { '@type': 'Organization', name: 'PracticePapers.io', sameAs: SITE_URL },
   };
 
@@ -127,7 +127,7 @@ export default function FeaturesPage() {
           <div className="section-inner">
             <h2 className="section-headline feat-stats-headline">Built for every HSC Maths student in NSW.</h2>
             <div className="stat-row">
-              <div><div className="stat-num"><CountUp to={4} /></div><div className="stat-label">Course levels, from Standard to Extension 2</div></div>
+              <div><div className="stat-num"><CountUp to={4} /></div><div className="stat-label">Course levels, with Standard 2 coming soon</div></div>
               <div><div className="stat-num"><CountUp to={50} suffix="+" /></div><div className="stat-label">Topics, organised to the NESA syllabus</div></div>
               <div><div className="stat-num"><CountUp to={12} suffix="+" /></div><div className="stat-label">Languages Isaac explains in</div></div>
               <div><div className="stat-num"><span>$0</span></div><div className="stat-label">To start, free during the beta</div></div>

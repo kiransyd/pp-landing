@@ -32,6 +32,10 @@ export interface CoursePageProps {
   faqs: CourseFaq[];
   ctaHeading: string;
   ctaSub: string;
+  /** Small pill above the h1, e.g. "Coming soon" */
+  badge?: string;
+  heroCtaLabel?: string;
+  ctaButtonLabel?: string;
 }
 
 const COURSES = [
@@ -70,10 +74,11 @@ export function CoursePage(p: CoursePageProps) {
         <header className="page-hero course-hero">
           <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" variants={containerVariant} initial="hidden" animate="visible">
+            {p.badge && <motion.span variants={itemVariant} className="hero-badge liquid-glass">{p.badge}</motion.span>}
             <motion.h1 variants={itemVariant} className="page-hero-title">{p.h1}</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">{p.sub}</motion.p>
             <motion.div variants={itemVariant} className="course-hero-ctas">
-              <SignupLink location="course_hero" className="btn-primary">Start practising free</SignupLink>
+              <SignupLink location="course_hero" className="btn-primary">{p.heroCtaLabel ?? 'Start practising free'}</SignupLink>
               <Link href="https://blog.practicepapers.io/hsc-maths-formula-sheet/" className="course-btn-glass liquid-glass">View formula sheet</Link>
             </motion.div>
             <motion.nav variants={itemVariant} className="course-tabs" aria-label="HSC Maths courses">
@@ -173,7 +178,7 @@ export function CoursePage(p: CoursePageProps) {
           <div className="cta-band-inner">
             <h2 className="cta-band-title">{p.ctaHeading}</h2>
             <p className="cta-band-sub">{p.ctaSub}</p>
-            <SignupLink location="course_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
+            <SignupLink location="course_cta" className="btn-white">{p.ctaButtonLabel ?? "Join the beta, it's free"}</SignupLink>
           </div>
         </section>
         <SiteFooter />

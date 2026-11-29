@@ -43,7 +43,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'Which courses and year levels does it cover?',
-    a: 'PracticePapers covers all four NSW HSC Mathematics courses: Standard, Advanced, Extension 1, and Extension 2. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
+    a: 'PracticePapers covers NSW HSC Mathematics Advanced, Extension 1 and Extension 2, with Standard 2 papers coming soon. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
   },
   {
     q: 'Is the content aligned to the NSW HSC syllabus?',
@@ -1611,7 +1611,7 @@ export default function Home() {
           <motion.div variants={itemVariant}>
             <h2 className="solution-headline">Stop reviewing. Start doing.</h2>
             <p className="solution-body">
-              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions across Standard, Advanced, Extension 1 and Extension 2, attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice, with the feedback loop that actually makes it stick before your exam.
+              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions across Advanced, Extension 1 and Extension 2 (Standard 2 coming soon), attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice, with the feedback loop that actually makes it stick before your exam.
             </p>
           </motion.div>
           <motion.div className="feature-cards" variants={containerVariant}>
@@ -1623,7 +1623,7 @@ export default function Home() {
                 <line x1="11" y1="22" x2="19" y2="22" />
               </svg>
               <div className="feature-card-title">Real HSC-style papers</div>
-              <p className="feature-card-body">Past-paper-quality questions across all levels: Standard, Advanced, Extension 1 and Extension 2. Formatted exactly like the real exam.</p>
+              <p className="feature-card-body">Past-paper-quality questions across Advanced, Extension 1 and Extension 2, with Standard 2 coming soon. Formatted exactly like the real exam.</p>
             </motion.div>
             <motion.div variants={itemVariant} className="feature-card">
               <svg className="feature-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1709,7 +1709,7 @@ export default function Home() {
           chapters={[
             {
               title: 'Every topic. Every paper. One place.',
-              body: <p>Browse by course (Standard, Advanced, Extension 1, Extension 2), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
+              body: <p>Browse by course (Advanced, Extension 1 and Extension 2, with Standard 2 coming soon), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
             },
             {
               title: 'See the question first. Attempt it. Then check your work.',
