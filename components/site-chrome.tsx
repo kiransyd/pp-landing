@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import React, { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -32,20 +33,25 @@ export const itemVariant: Variants = {
 
 export function CountUp({ to, suffix = '', prefix = '' }: { to: number; suffix?: string; prefix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
   const motionVal = useMotionValue(0);
   const inView = useInView(ref, { once: true });
   useEffect(() => {
+    if (reduce) {
+      if (ref.current) ref.current.textContent = prefix + to + suffix;
+      return;
+    }
     if (!inView) return;
     const controls = animate(motionVal, to, {
       duration: 1.5,
-      ease: 'easeOut',
+      ease: [0.23, 1, 0.32, 1],
       onUpdate: (v) => {
         if (ref.current) ref.current.textContent = prefix + Math.round(v) + suffix;
       },
     });
     return controls.stop;
-  }, [inView, motionVal, to, suffix, prefix]);
-  return <span ref={ref}>{prefix}0{suffix}</span>;
+  }, [reduce, inView, motionVal, to, suffix, prefix]);
+  return <span ref={ref}>{prefix}{reduce ? to : 0}{suffix}</span>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -229,11 +235,12 @@ export function SiteNav() {
 
 export function PaperSheet({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.35'] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const radius = useTransform(scrollYProgress, [0, 1], [96, 48]);
   return (
-    <motion.div ref={ref} className="paper-sheet" style={{ scale, borderRadius: radius }}>
+    <motion.div ref={ref} className="paper-sheet" style={{ scale: reduce ? 1 : scale, borderRadius: reduce ? 48 : radius }}>
       {children}
     </motion.div>
   );
@@ -317,7 +324,9 @@ export const NAV_CSS = `
   .site-nav-links a:hover, .site-nav-links a.is-active, .site-nav-courses:hover > button, .site-nav-courses:focus-within > button { color: #fff; }
   .site-nav-courses { position: relative; }
   .site-nav-courses svg { transition: transform 0.2s; }
-  .site-nav-courses:hover svg { transform: rotate(180deg); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .site-nav-courses:hover svg { transform: rotate(180deg); }
+  }
   .site-nav-menu { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding-top: 14px; opacity: 0; visibility: hidden; transition: opacity 0.15s; }
   .site-nav-courses:hover .site-nav-menu, .site-nav-courses:focus-within .site-nav-menu { opacity: 1; visibility: visible; }
   .site-nav-menu ul { list-style: none; min-width: 190px; padding: 8px; border-radius: 18px; background: #0C0C12; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 48px -16px rgba(0,0,0,0.8); }

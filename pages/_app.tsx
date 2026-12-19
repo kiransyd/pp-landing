@@ -1,5 +1,6 @@
 import type { AppProps } from 'next/app'
 import '@/app/globals.css'
+import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 import posthog from 'posthog-js'
@@ -53,7 +54,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       disableTransitionOnChange
     >
       <main className={`${geistSans.variable} ${geistMono.variable} overflow-x-clip antialiased`}>
-        <Component {...pageProps} />
+        <MotionConfig reducedMotion="user">
+          <Component {...pageProps} />
+        </MotionConfig>
       </main>
     </ThemeProvider>
   )

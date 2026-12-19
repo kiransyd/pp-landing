@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { motion, AnimatePresence } from 'motion/react';
 import { SiteNav, SiteFooter, Seo, SITE_CSS, SITE_URL, breadcrumbLd, PaperSheet } from '@/components/site-chrome';
 import { SignupLink } from '@/components/signup-link';
@@ -47,6 +48,7 @@ const PAGE_CSS = `
 `;
 
 function PricingFaq() {
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="faq-list">
@@ -62,9 +64,9 @@ function PricingFaq() {
                 </svg>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
+            <AnimatePresence key={reduce ? "static" : "motion"} initial={false}>
               {isOpen && (
-                <motion.div className="faq-a" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}>
+                <motion.div className="faq-a" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}>
                   <div className="faq-a-inner">{item.a}</div>
                 </motion.div>
               )}

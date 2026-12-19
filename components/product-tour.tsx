@@ -7,8 +7,9 @@
 /*  only for exam actions, subject colours as small accents.           */
 /* ------------------------------------------------------------------ */
 
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion, animate, useMotionValue, useInView } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig, animate, useMotionValue, useInView } from 'motion/react';
 import { Bookmark, Flame, TrendingUp, ChevronRight, Play, ArrowUp, Lightbulb, ChevronDown, Check, Search } from 'lucide-react';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -31,24 +32,29 @@ function useCues(active: boolean, cues: number[], loopAt: number) {
   const [step, setStep] = useState(0);
   const [cycle, setCycle] = useState(0);
   useEffect(() => {
-    if (!active) { setStep(0); return; }
-    if (reduce) { setStep(cues.length); return; }
+    if (!active || reduce) { setStep(0); return; }
     setStep(0);
     const timers = cues.map((t, i) => setTimeout(() => setStep(i + 1), t));
     timers.push(setTimeout(() => setCycle((c) => c + 1), loopAt));
     return () => timers.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, cycle, reduce]);
-  return { step, cycle };
+  return { step: reduce ? cues.length : step, cycle, reduce };
 }
 
 function Ticker({ value, className, style }: { value: number; className?: string; style?: React.CSSProperties }) {
+  const reduce = useReducedMotion();
   const mv = useMotionValue(value);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
+    if (reduce) {
+      mv.set(value);
+      if (ref.current) ref.current.textContent = String(value);
+      return;
+    }
     const c = animate(mv, value, { duration: 0.9, ease: EASE, onUpdate: (v) => { if (ref.current) ref.current.textContent = String(Math.round(v)); } });
     return c.stop;
-  }, [value, mv]);
+  }, [value, mv, reduce]);
   return <span ref={ref} className={className} style={style}>{value}</span>;
 }
 
@@ -57,6 +63,7 @@ function M({ children }: { children: React.ReactNode }) {
 }
 
 function Cursor({ x, y, visible, pressed }: { x: number; y: number; visible: boolean; pressed: boolean }) {
+  if (useReducedMotion()) return null;
   return (
     <motion.div
       className="pointer-events-none absolute left-0 top-0 z-50"
@@ -102,12 +109,13 @@ function AppHeader({ active = 'Papers' }: { active?: string }) {
 }
 
 function IsaacFace({ mood, size = 32 }: { mood: 'happy' | 'thinking' | 'talking'; size?: number }) {
+  const reduce = useReducedMotion();
   const [mouthOpen, setMouthOpen] = useState(false);
   useEffect(() => {
-    if (mood !== 'talking') { setMouthOpen(false); return; }
+    if (reduce || mood !== 'talking') { setMouthOpen(false); return; }
     const i = setInterval(() => setMouthOpen((o) => !o), 180);
     return () => clearInterval(i);
-  }, [mood]);
+  }, [mood, reduce]);
   const px = mood === 'thinking' ? -1 : 0;
   const py = mood === 'thinking' ? -0.8 : 0;
   return (
@@ -213,8 +221,8 @@ function DashboardScene({ active }: { active: boolean }) {
             <p className="text-[9px] font-medium text-zinc-500">Recent papers</p>
             <div className="mt-1.5 flex h-[34px] items-end gap-1">
               {bars.map((b, i) => (
-                <motion.span key={i} className="w-3 rounded-sm" style={{ background: i === bars.length - 1 ? '#18181B' : '#D4D4D8' }}
-                  initial={false} animate={{ height: go ? `${b}%` : '0%' }} transition={{ duration: 0.6, delay: i * 0.05, ease: EASE }} />
+                <motion.span key={i} className="h-full w-3 origin-bottom rounded-sm" style={{ background: i === bars.length - 1 ? '#18181B' : '#D4D4D8' }}
+                  initial={false} animate={{ scaleY: go ? b / 100 : 0 }} transition={{ duration: 0.6, delay: i * 0.05, ease: EASE }} />
               ))}
             </div>
             <p className="mt-1.5 text-[8px] text-zinc-500">Trending up over last 6 attempts</p>
@@ -227,7 +235,7 @@ function DashboardScene({ active }: { active: boolean }) {
               <Flame size={9} />5-day streak
             </motion.span>
             <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-zinc-100">
-              <motion.div className="h-full rounded-full bg-zinc-900" initial={false} animate={{ width: go ? '35%' : '0%' }} transition={{ duration: 0.8, ease: EASE }} />
+              <motion.div className="h-full origin-left rounded-full bg-zinc-900" initial={false} animate={{ scaleX: go ? 0.35 : 0 }} transition={{ duration: 0.8, ease: EASE }} />
             </div>
           </div>
           <div className="p-3">
@@ -261,12 +269,13 @@ function DashboardScene({ active }: { active: boolean }) {
 /* -------------------- scene 2: question → solution ----------------- */
 
 function ExamTimer({ running }: { running: boolean }) {
+  const reduce = useReducedMotion();
   const [secs, setSecs] = useState(4328);
   useEffect(() => {
-    if (!running) return;
+    if (!running || reduce) return;
     const i = setInterval(() => setSecs((s) => s - 1), 1000);
     return () => clearInterval(i);
-  }, [running]);
+  }, [running, reduce]);
   const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
   return <span className="font-mono text-[20px] font-semibold tabular-nums text-emerald-600">{h}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}</span>;
 }
@@ -279,7 +288,7 @@ const SOLUTION_STEPS: { head: string; body: React.ReactNode }[] = [
 ];
 
 function SolutionScene({ active }: { active: boolean }) {
-  const { step } = useCues(active, [1700, 2200, 2700, 3500, 4300, 5100, 5900], 10000);
+  const { step, reduce } = useCues(active, [1700, 2200, 2700, 3500, 4300, 5100, 5900], 10000);
   const onSolutions = step >= 2;
   const shown = Math.max(0, step - 2);
   return (
@@ -338,7 +347,7 @@ function SolutionScene({ active }: { active: boolean }) {
                 <div className="h-6" />
               </motion.div>
             ) : (
-              <motion.div key="sol" className="mt-3 rounded-xl bg-[#FAFAF9] p-3 pl-4" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.35, ease: EASE }}>
+              <motion.div key="sol" className="mt-3 rounded-xl bg-[#FAFAF9] p-3 pl-4" initial={reduce ? false : { opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.35, ease: EASE }}>
                 {SOLUTION_STEPS.map((st, i) => (
                   <motion.div key={i} initial={false} animate={{ opacity: shown > i ? 1 : 0, y: shown > i ? 0 : 6, filter: shown > i ? 'blur(0px)' : 'blur(3px)' }} transition={{ duration: 0.45, ease: EASE }} className="mb-1">
                     <p className="text-[10px] font-semibold text-zinc-900">{st.head}</p>
@@ -369,7 +378,7 @@ const MARK_PILLS = [
 ];
 
 function MarkingScene({ active }: { active: boolean }) {
-  const { step } = useCues(active, [1300, 1800, 4300], 9500);
+  const { step, reduce } = useCues(active, [1300, 1800, 4300], 9500);
   const marked = step >= 2;
   const score = marked ? 74 : 66;
   const showWeak = step >= 3;
@@ -396,15 +405,15 @@ function MarkingScene({ active }: { active: boolean }) {
                 <div className="text-right">
                   <p className="font-mono text-[20px] font-semibold tabular-nums" style={{ color: tone }}><Ticker value={score} />%</p>
                   <AnimatePresence mode="wait">
-                    <motion.p key={score} className="text-[10px] font-medium text-zinc-700" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}>
+                    <motion.p key={score} className="text-[10px] font-medium text-zinc-700" initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}>
                       {score >= 70 ? 'Great effort, nearly there.' : 'Solid start. Keep practising.'}
                     </motion.p>
                   </AnimatePresence>
                 </div>
               </div>
               <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-zinc-100">
-                <motion.div className="absolute inset-y-0 left-0 rounded-full bg-zinc-200" initial={false} animate={{ width: marked ? '88%' : '85%' }} transition={{ duration: 0.5 }} />
-                <motion.div className="absolute inset-y-0 left-0 rounded-full" initial={false} animate={{ width: `${score}%`, backgroundColor: tone }} transition={{ duration: 0.5 }} />
+                <motion.div className="absolute inset-0 origin-left rounded-full bg-zinc-200" initial={false} animate={{ scaleX: marked ? 0.88 : 0.85 }} transition={{ duration: 0.5 }} />
+                <motion.div className="absolute inset-0 origin-left rounded-full" initial={false} animate={{ scaleX: score / 100, backgroundColor: tone }} transition={{ duration: 0.5 }} />
               </div>
               <div className="mt-2 flex gap-3 text-[9px] text-zinc-600">
                 <span><span className="text-emerald-500">●</span> <Ticker value={marked ? 9 : 8} /> Nailed it</span>
@@ -438,7 +447,7 @@ function MarkingScene({ active }: { active: boolean }) {
             </div>
           </motion.div>
         ) : (
-          <motion.div key="weak" className="mx-auto max-w-[520px] px-6 pt-5" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
+          <motion.div key="weak" className="mx-auto max-w-[520px] px-6 pt-5" initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
             <p className="text-[10px] font-medium text-zinc-500">From your marking</p>
             <p className="mt-1 text-[22px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Anika&apos;s weak areas</p>
             <p className="mt-2 text-[11px] text-zinc-500">Topics you&apos;ve marked wrong most often, weakest first. Pick one to practise it.</p>
@@ -450,7 +459,7 @@ function MarkingScene({ active }: { active: boolean }) {
                     <span className="font-mono text-[12px] font-semibold tabular-nums" style={{ color: w.c }}><Ticker value={w.p} />%</span>
                   </div>
                   <div className="mt-1.5 h-px bg-zinc-100">
-                    <motion.div className="h-px" style={{ background: w.c }} initial={{ width: 0 }} animate={{ width: `${w.p}%` }} transition={{ duration: 0.7, delay: 0.15 + i * 0.08, ease: EASE }} />
+                    <motion.div className="h-px origin-left" style={{ background: w.c }} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: w.p / 100 }} transition={{ duration: 0.7, delay: 0.15 + i * 0.08, ease: EASE }} />
                   </div>
                   <p className="mt-1.5 text-[9px] text-zinc-500">{w.meta}</p>
                 </div>
@@ -479,13 +488,13 @@ function IsaacScene({ active }: { active: boolean }) {
   const [count, setCount] = useState(0);
   const open = step >= 2;
   const streaming = step >= 5;
+  const reduce = useReducedMotion();
   useEffect(() => {
     setCount(0);
-    if (!streaming) return;
+    if (!streaming || reduce) return;
     const i = setInterval(() => setCount((c) => (c >= ISAAC_REPLY.length ? c : c + 1)), 420);
     return () => clearInterval(i);
-  }, [streaming, cycle]);
-  const reduce = useReducedMotion();
+  }, [streaming, cycle, reduce]);
   const visible = reduce ? ISAAC_REPLY.length : count;
   const mood: 'happy' | 'thinking' | 'talking' = step === 4 ? 'thinking' : streaming && visible < ISAAC_REPLY.length ? 'talking' : 'happy';
   return (
@@ -524,7 +533,7 @@ function IsaacScene({ active }: { active: boolean }) {
           <motion.div
             className="absolute bottom-4 right-4 z-40 flex h-[380px] w-[300px] flex-col overflow-hidden rounded-2xl bg-[#FAFAF9] ring-1 ring-zinc-900/[0.08]"
             style={{ boxShadow: '0 30px 60px -20px rgba(24,24,27,0.45)' }}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={reduce ? false : { opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
@@ -541,7 +550,7 @@ function IsaacScene({ active }: { active: boolean }) {
             <div className="flex flex-1 flex-col gap-2 overflow-hidden p-3">
               <AnimatePresence>
                 {step >= 3 && (
-                  <motion.div className="self-end text-right" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ type: 'spring', bounce: 0, duration: 0.45 }}>
+                  <motion.div className="self-end text-right" initial={reduce ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ type: 'spring', bounce: 0, duration: 0.45 }}>
                     <p className="mb-0.5 text-[7px] font-semibold uppercase tracking-wider text-zinc-400">Q11 Part (b)(ii)</p>
                     <p className="inline-block max-w-[220px] rounded-2xl rounded-br-md bg-zinc-900 px-3 py-2 text-left text-[10.5px] leading-snug text-white">Why do we use ½ab sin C here?</p>
                   </motion.div>
@@ -560,7 +569,7 @@ function IsaacScene({ active }: { active: boolean }) {
                   <div className="shrink-0"><IsaacFace mood={mood} size={18} /></div>
                   <motion.div layout className="max-w-[232px] rounded-2xl rounded-bl-md bg-zinc-100 px-3 py-2 text-[10.5px] leading-[1.55] text-zinc-800">
                     {ISAAC_REPLY.slice(0, visible).map((tk, i) => (
-                      <motion.span key={i} initial={{ opacity: 0, filter: 'blur(3px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.3 }}
+                      <motion.span key={i} initial={reduce ? false : { opacity: 0, filter: 'blur(3px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.3 }}
                         className={tk.br ? 'mt-1 block' : ''}>
                         {tk.f === 'b' ? <b>{tk.t} </b>
                           : tk.f === 'm' ? <span style={{ fontFamily: MATH_FONT }}>{tk.t}</span>
@@ -598,7 +607,7 @@ function Checkbox({ on }: { on: boolean }) {
 }
 
 function BuilderScene({ active }: { active: boolean }) {
-  const { step } = useCues(active, [900, 1500, 2100, 2800, 3500, 3900], 9500);
+  const { step, reduce } = useCues(active, [900, 1500, 2100, 2800, 3500, 3900], 9500);
   const ticks = [step >= 2, step >= 3, step >= 4];
   const nSel = ticks.filter(Boolean).length;
   const generated = step >= 6;
@@ -647,7 +656,7 @@ function BuilderScene({ active }: { active: boolean }) {
             </div>
           </motion.div>
         ) : (
-          <motion.div key="paper" className="mx-auto max-w-[520px] px-6 pt-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+          <motion.div key="paper" className="mx-auto max-w-[520px] px-6 pt-4" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <p className="flex items-center gap-1.5 text-[10px] font-medium text-zinc-500"><span className="h-1.5 w-1.5 rounded-full" style={{ background: SUBJECT.adv.color }} />Advanced</p>
             <p className="mt-1 text-[20px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Your practice paper</p>
             <div className="mt-2 flex items-center gap-1.5">
@@ -662,7 +671,7 @@ function BuilderScene({ active }: { active: boolean }) {
                 ['4', 'Find the equation of the tangent to y = x³ − 2x + 1 at x = 2.', '3 marks'],
               ].map(([n, q, m], i) => (
                 <motion.div key={n} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-zinc-900/[0.06]" style={{ boxShadow: CARD_SHADOW }}
-                  initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: EASE }}>
+                  initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: EASE }}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white">{n}</span>
                   <p className="flex-1 truncate text-[11px] text-zinc-800" style={{ fontFamily: i % 2 ? undefined : undefined }}>{q}</p>
                   <span className="rounded-full px-1.5 py-0.5 text-[8px] text-zinc-600 ring-1 ring-zinc-200">{m}</span>
@@ -713,7 +722,19 @@ function useFit(ref: React.RefObject<HTMLDivElement | null>) {
   return scale;
 }
 
-function Device({ index, single }: { index: number; single?: boolean }) {
+// Mount only the selected final frame. Keeping this a separate tree also
+// cancels in-flight springs and layout animations on a preference change.
+function StillScene({ index }: { index: number }) {
+  const { Comp } = SCENES[index];
+  return (
+    <MotionConfig isStatic>
+      <Comp active />
+    </MotionConfig>
+  );
+}
+
+function Device({ index }: { index: number }) {
+  const reduce = useReducedMotion();
   const fitRef = useRef<HTMLDivElement>(null);
   const scale = useFit(fitRef);
   const { url } = SCENES[index];
@@ -723,14 +744,16 @@ function Device({ index, single }: { index: number; single?: boolean }) {
       <div className="tour-frame">
         <div className="tour-chrome">
           <span className="tour-dots"><i /><i /><i /></span>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={url} className="tour-url" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>{url}</motion.span>
-          </AnimatePresence>
+          {reduce ? <span className="tour-url">{url}</span> : (
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span key={url} className="tour-url" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>{url}</motion.span>
+            </AnimatePresence>
+          )}
         </div>
         <div ref={fitRef} className="relative w-full overflow-hidden bg-[#F8F7F4]" style={{ height: H * scale, fontFamily: "'Outfit', 'Inter', sans-serif", letterSpacing: '0.01em' }}>
           <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            {single
-              ? React.createElement(SCENES[index].Comp, { active: true })
+            {reduce
+              ? <StillScene key={index} index={index} />
               : SCENES.map(({ Comp }, i) => (
                 <motion.div key={i} className="absolute inset-0" initial={false}
                   animate={{ opacity: i === index ? 1 : 0, scale: i === index ? 1 : 0.985, filter: i === index ? 'blur(0px)' : 'blur(6px)' }}
@@ -746,6 +769,7 @@ function Device({ index, single }: { index: number; single?: boolean }) {
 }
 
 export function SceneScreen({ index }: { index: number }) {
+  const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const fitRef = useRef<HTMLDivElement>(null);
@@ -758,7 +782,7 @@ export function SceneScreen({ index }: { index: number }) {
         <div className="tour-chrome"><span className="tour-dots"><i /><i /><i /></span><span className="tour-url">{url}</span></div>
         <div ref={fitRef} className="relative w-full overflow-hidden bg-[#F8F7F4]" style={{ height: H * scale, fontFamily: "'Outfit', 'Inter', sans-serif", letterSpacing: '0.01em' }}>
           <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            <Comp active={inView} />
+            {reduce ? <StillScene key={index} index={index} /> : <Comp active={inView} />}
           </div>
         </div>
       </div>
@@ -772,6 +796,7 @@ export interface TourChapter {
 }
 
 export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; scenes?: number[] }) {
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const sceneFor = (i: number) => (scenes ? scenes[i] : i);
   return (
@@ -781,8 +806,8 @@ export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; sce
         <div className="tour-copy">
           {chapters.map((c, i) => (
             <motion.div key={i} className="tour-step" onViewportEnter={() => setActive(i)} viewport={{ amount: 0.6 }}
-              animate={{ opacity: active === i ? 1 : 0.28 }} transition={{ duration: 0.4 }}>
-              <div className="tour-rail" aria-hidden><motion.span animate={{ scaleY: active === i ? 1 : 0 }} transition={{ duration: 0.5, ease: EASE }} /></div>
+              animate={{ opacity: reduce || active === i ? 1 : 0.28 }} transition={{ duration: reduce ? 0.15 : 0.4 }}>
+              <div className="tour-rail" aria-hidden><span data-on={active === i} /></div>
               <h3 className="feature-copy-headline">{c.title}</h3>
               <div className="feature-copy-body">{c.body}</div>
             </motion.div>
@@ -792,7 +817,7 @@ export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; sce
           <div className="tour-sticky">
             <Device index={sceneFor(active)} />
             <div className="tour-progress" aria-hidden>
-              {chapters.map((_, i) => <motion.span key={i} animate={{ width: active === i ? 28 : 8, opacity: active === i ? 1 : 0.35 }} transition={{ duration: 0.4, ease: EASE }} />)}
+              {chapters.map((_, i) => <span key={i} data-on={active === i} />)}
             </div>
           </div>
         </div>
@@ -830,9 +855,9 @@ export function ProductShowcase() {
       <Device index={index} />
       <div className="tour-progress">
         {SCENES.map((_, i) => (
-          <motion.button key={i} type="button" aria-label={`Show scene ${i + 1}`} onClick={() => setIndex(i)}
-            animate={{ width: index === i ? 28 : 8, opacity: index === i ? 1 : 0.35 }} transition={{ duration: 0.4, ease: EASE }}
-            style={{ height: 4, borderRadius: 999, background: '#A5B4FC', border: 0, padding: 0, cursor: 'pointer' }} />
+          <button key={i} type="button" aria-label={`Show scene ${i + 1}`} aria-pressed={index === i} onClick={() => setIndex(i)}>
+            <span data-on={index === i} />
+          </button>
         ))}
       </div>
     </div>
@@ -866,7 +891,14 @@ export const TOUR_CSS = `
   .tour-dots i { width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); display: block; }
   .tour-url { flex: 1; text-align: center; font-size: 11px; color: #8C8C9E; background: rgba(255, 255, 255, 0.05); border-radius: 999px; padding: 4px 12px; margin-right: 48px; }
   .tour-progress { display: flex; gap: 6px; justify-content: center; margin-top: 28px; }
-  .tour-progress span { height: 4px; border-radius: 999px; background: #A5B4FC; display: block; }
+  .tour-progress button { display: grid; place-items: center; padding: 0; width: 32px; height: 32px; cursor: pointer; }
+  .tour-progress span { width: 28px; height: 4px; background: #A5B4FC; display: block; clip-path: inset(0 10px round 4px); opacity: .35; }
+  .tour-progress span[data-on="true"] { clip-path: inset(0 round 4px); opacity: 1; }
+  .tour-rail span[data-on="false"] { transform: scaleY(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tour-progress span { transition: clip-path 200ms cubic-bezier(.23,1,.32,1), opacity 160ms ease; }
+    .tour-rail span { transition: transform 240ms cubic-bezier(.23,1,.32,1); }
+  }
   .tour-mobile { display: none; }
   @media (max-width: 1023px) {
     .tour-desktop { display: none; }

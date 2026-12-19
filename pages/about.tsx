@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
   SiteNav, SiteFooter, Seo, SITE_URL, SITE_CSS, breadcrumbLd,
@@ -40,6 +41,7 @@ const PAGE_CSS = `
 `;
 
 function AboutNightBand() {
+  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
@@ -50,7 +52,7 @@ function AboutNightBand() {
       <motion.img
         src="/about-night-desk.jpg"
         alt="A student's desk at night, lit by a single lamp, with stacks of maths past papers beside a laptop"
-        style={{ scale, y }}
+        style={{ scale: reduce ? 1 : scale, y: reduce ? 0 : y }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 0.3 }}
