@@ -324,7 +324,9 @@ export const NAV_CSS = `
   .site-nav-links a:hover, .site-nav-links a.is-active, .site-nav-courses:hover > button, .site-nav-courses:focus-within > button { color: #fff; }
   .site-nav-courses { position: relative; }
   .site-nav-courses svg { transition: transform 0.2s; }
-  .site-nav-courses:hover svg { transform: rotate(180deg); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .site-nav-courses:hover svg { transform: rotate(180deg); }
+  }
   .site-nav-menu { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding-top: 14px; opacity: 0; visibility: hidden; transition: opacity 0.15s; }
   .site-nav-courses:hover .site-nav-menu, .site-nav-courses:focus-within .site-nav-menu { opacity: 1; visibility: visible; }
   .site-nav-menu ul { list-style: none; min-width: 190px; padding: 8px; border-radius: 18px; background: #0C0C12; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 48px -16px rgba(0,0,0,0.8); }

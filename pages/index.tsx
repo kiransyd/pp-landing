@@ -73,6 +73,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
 ];
 
 function FaqAccordion() {
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="faq-list">
@@ -93,14 +94,14 @@ function FaqAccordion() {
                 </svg>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
+            <AnimatePresence key={reduce ? "static" : "motion"} initial={false}>
               {isOpen && (
                 <motion.div
                   className="faq-a"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: reduce ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="faq-a-inner">{item.aHtml ?? item.a}</div>
                 </motion.div>
@@ -243,7 +244,7 @@ function CinematicHero() {
           <div className="flex flex-wrap items-center justify-center gap-6">
             <SignupLink location="hero" className="group inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-8 py-4 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.9)] transition-colors hover:bg-[#5D55F0]">
               Join the beta
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight size={18} className="hero-link-arrow" />
             </SignupLink>
             <Link href="#features" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
               See how it works
@@ -587,6 +588,12 @@ export default function Home() {
             display: inline-block;
           }
           .btn-primary:hover { opacity: 0.85; }
+          @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            .hero-link-arrow, .close-action { transition: transform 160ms cubic-bezier(.23,1,.32,1); }
+            .group:hover .hero-link-arrow { transform: translateX(2px); }
+            .close-action:hover { transform: scale(1.02); }
+            .close-action:active { transform: scale(.97); }
+          }
           .btn-link {
             font-size: 15px;
             color: #52525B;
@@ -1865,9 +1872,9 @@ export default function Home() {
           <motion.h2 variants={itemVariant} className="close-headline">Be one of the first students to use it.</motion.h2>
           <motion.p variants={itemVariant} className="close-body">We're opening PracticePapers.io to HSC students before the full launch. You'll get free access to every feature, and your feedback shapes what we build next.</motion.p>
           <motion.div variants={itemVariant}>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} style={{ display: 'inline-block' }}>
+            <div className="close-action" style={{ display: 'inline-block' }}>
               <SignupLink location="close_cta" className="btn-white">Join the beta, it's free</SignupLink>
-            </motion.div>
+            </div>
             <p className="close-micro">No credit card. No catch.</p>
           </motion.div>
         </motion.div>
