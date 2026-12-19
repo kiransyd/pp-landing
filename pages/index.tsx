@@ -3,11 +3,11 @@
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { SiteFooter, SiteNav, NAV_CSS, SITE_URL, breadcrumbLd } from '@/components/site-chrome';
-import { ProductTour, TOUR_CSS } from '@/components/product-tour';
+import PracticeDemo from '@/components/sample/PracticeDemo';
+import { ProgressTour, TOUR_CSS } from '@/components/product-tour';
 import { SignupLink } from '@/components/signup-link';
 
 
@@ -37,9 +37,9 @@ const itemVariant: Variants = {
 const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   {
     q: 'Past papers are free on the NESA website. Why pay for this?',
-    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.',
+    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions that show each step, lets you build custom papers from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.',
     aHtml: (
-      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.</>
+      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions that show each step, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.</>
     ),
   },
   {
@@ -52,7 +52,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'Where do the questions come from?',
-    a: 'The bank is made up of past-paper-style HSC questions across all course levels, formatted exactly like the real exam, each with a complete step-by-step worked solution. You can practise a full paper or drill a single topic across many papers at once.',
+    a: 'The bank is made up of past-paper-style HSC questions across all course levels, with practice sets and full-length exam papers, each with a complete step-by-step worked solution. You can practise a full paper or drill a single topic across many papers at once.',
   },
   {
     q: 'Does Isaac, the AI tutor, just give my child the answers?',
@@ -233,7 +233,7 @@ function CinematicHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
-          Real HSC-style questions, full worked solutions, and a tracker that shows where you&apos;re losing marks.
+          Try a question, get a hint from Isaac and see what to practise next.
         </motion.p>
         <motion.div
           className="mt-10 flex flex-col items-center gap-4"
@@ -242,13 +242,13 @@ function CinematicHero() {
           transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <SignupLink location="hero" className="group inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-8 py-4 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.9)] transition-colors hover:bg-[#5D55F0]">
-              Join the beta
+            <a href="#features" className="group inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-8 py-4 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.9)] transition-colors hover:bg-[#5D55F0]">
+              Try a question
               <ArrowRight size={18} className="hero-link-arrow" />
+            </a>
+            <SignupLink location="hero" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
+              Start practising free
             </SignupLink>
-            <Link href="#features" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
-              See how it works
-            </Link>
           </div>
           <p className="text-sm text-white/70">Free during the beta. No credit card.</p>
         </motion.div>
@@ -1554,6 +1554,7 @@ export default function Home() {
       {/* SECTION 1 — HERO (cinematic video, includes its own glass nav) */}
       <SiteNav />
       <CinematicHero />
+      <PracticeDemo />
 
 
       <div className="chapter-night">
@@ -1715,37 +1716,8 @@ export default function Home() {
 
       <div className="chapter-night">
       {/* SECTION 5 — PRODUCT TOUR (real app, lit screen in the night) */}
-      <section className="features-section tour-section" id="features">
-        <ProductTour
-          chapters={[
-            {
-              title: 'Every topic. Every paper. One place.',
-              body: <p>Browse by course (Advanced, Extension 1 and Extension 2, with Standard 2 coming soon), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
-            },
-            {
-              title: 'See the question first. Attempt it. Then check your work.',
-              body: <p>Solutions are hidden until you ask. Because in HSC Maths, it&apos;s never just about the answer. It&apos;s about method marks, correct notation, and how you structure your working. Every solution shows you exactly how to set it out for full marks, not just what x equals.</p>,
-            },
-            {
-              title: 'It knows where you keep going wrong.',
-              body: <p>After you mark your answers, PracticePapers tracks your performance by topic, across every course level. If you&apos;re consistently dropping marks on Extension 1 Trigonometric Equations or Advanced Probability, that rises to the top. Your next session targets exactly what&apos;s costing you marks. Not a generic maths revision schedule. Yours.</p>,
-            },
-            {
-              title: "A maths tutor who's awake at 11pm the night before your exam.",
-              body: (
-                <>
-                  <p>Stuck on a question? Tap &quot;Ask Isaac&quot; next to any solution step. He&apos;ll break it down: why the method works, what the marker looks for, where students typically slip up.</p>
-                  <p style={{ marginTop: 16 }}>Isaac isn&apos;t a chatbot that gives you the answer. He explains the reasoning behind each step, flags common HSC traps, and tells you exactly how to set out your working for full marks.</p>
-                  <p style={{ marginTop: 16 }}>And if English isn&apos;t your first language, Isaac explains in yours: Arabic, Chinese, Hindi, Vietnamese and eight other languages.</p>
-                </>
-              ),
-            },
-            {
-              title: 'Your weak spots. One focused paper.',
-              body: <p>Tick the topics you want to drill, say Integration, Trigonometry and Vectors, and PracticePapers generates a custom paper pulling questions from across every past paper. Instead of sitting a whole exam to practise three topics, you sit one paper built entirely around what&apos;s actually costing you marks. Use it the night before a trial to hammer exactly what you&apos;re shaky on.</p>,
-            },
-          ]}
-        />
+      <section className="features-section tour-section">
+        <ProgressTour />
       </section>
 
       </div>
@@ -1770,7 +1742,7 @@ export default function Home() {
 
             <motion.div variants={containerVariant} className="testimonials-grid">
               {[
-                { title: 'The real HSC format', body: 'Three-hour papers worth 100 marks, with Section I multiple choice and Section II extended response, just like the exam.' },
+                { title: 'Exam timing by course', body: 'Full-length Advanced and Extension 2 papers give you three hours for 100 marks. Extension 1 gives you two hours for 70 marks. Reading time is separate.' },
                 { title: 'Organised by syllabus topic', body: 'Questions are tagged by topic and NESA syllabus outcome, so you can drill exactly the area you need.' },
                 { title: 'Worked solutions to mark against', body: 'Attempt it first, then mark yourself against a step-by-step solution that shows how to set out your working.' },
                 { title: 'Free during early access', body: 'Sign up and start practising today. No credit card, no trial clock.' },
@@ -1808,9 +1780,9 @@ export default function Home() {
                 {[
                   'Advanced, Extension 1 and Extension 2 papers',
                   'Step-by-step worked solutions',
-                  'Practice by topic and build your own paper',
-                  'Weak areas tracking',
-                  'Isaac, the AI maths tutor',
+                  'Timed mock exams and printable worksheets',
+                  'Weak areas and syllabus progress',
+                  'Isaac hints and follow-up explanations',
                 ].map((f) => (
                   <li key={f}>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

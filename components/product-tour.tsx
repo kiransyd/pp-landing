@@ -161,7 +161,7 @@ function PaperCard({ s, status, score, time, cta, lift }: { s: typeof SUBJECT.ad
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} />{status}
         </span>
         <div className="absolute bottom-2 left-3">
-          <p className="text-[8px] font-medium text-zinc-500">Paper · 2026</p>
+          <p className="text-[8px] font-medium text-zinc-500">Paper · 2027</p>
           <p className="text-[16px] font-medium leading-tight text-zinc-900">{s.name}</p>
         </div>
       </div>
@@ -232,7 +232,7 @@ function DashboardScene({ active }: { active: boolean }) {
             <p className="mt-1 font-mono text-[15px] font-semibold tabular-nums text-zinc-900"><Ticker value={go ? 7 : 0} /> <span className="text-zinc-400">/ 20</span></p>
             <motion.span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[8px] font-semibold text-emerald-700"
               initial={false} animate={{ scale: go ? [0.6, 1.12, 1] : 0.6, opacity: go ? 1 : 0 }} transition={{ duration: 0.5, delay: 0.6 }}>
-              <Flame size={9} />5-day streak
+              <Flame size={9} />5-day completion streak
             </motion.span>
             <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-zinc-100">
               <motion.div className="h-full origin-left rounded-full bg-zinc-900" initial={false} animate={{ scaleX: go ? 0.35 : 0 }} transition={{ duration: 0.8, ease: EASE }} />
@@ -241,14 +241,14 @@ function DashboardScene({ active }: { active: boolean }) {
           <div className="p-3">
             <p className="text-[9px] font-medium text-zinc-500">Focus area</p>
             <p className="mt-1 text-[12px] font-semibold leading-tight text-zinc-900">Trigonometric Functions</p>
-            <p className="mt-1 text-[8px] text-zinc-500"><b className="text-zinc-900">42% accuracy</b> · your weakest topic</p>
+            <p className="mt-1 text-[8px] text-zinc-500"><b className="text-zinc-900">38% accuracy</b> · your weakest topic</p>
             <p className="mt-1 flex items-center text-[9px] font-medium text-zinc-900">Practise it <ChevronRight size={10} /></p>
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between">
           <div className="flex h-7 w-[220px] items-center gap-1.5 rounded-full bg-white px-3 text-[9px] text-zinc-400 ring-1 ring-zinc-200"><Search size={10} />Search by title or year…</div>
-          <p className="text-[9px] text-zinc-500">12 papers · 7 completed · 1 in progress</p>
+          <p className="text-[9px] text-zinc-500">20 papers · 7 completed · 1 in progress</p>
         </div>
 
         <div className="mt-3 grid grid-cols-3 gap-3">
@@ -295,7 +295,7 @@ function SolutionScene({ active }: { active: boolean }) {
     <div className="relative h-full">
       <AppHeader />
       <div className="px-6 pt-3">
-        <p className="text-[13px] font-semibold tracking-[-0.01em] text-zinc-900">HSC Mathematics Advanced — Original Practice Paper 01 (2026 syllabus)</p>
+        <p className="text-[13px] font-semibold tracking-[-0.01em] text-zinc-900">HSC Mathematics Advanced — Original Practice Paper 01 (2027 HSC)</p>
         <div className="mt-2 flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2">
           <div className="flex items-center gap-4">
             <div>
@@ -384,10 +384,10 @@ function MarkingScene({ active }: { active: boolean }) {
   const showWeak = step >= 3;
   const tone = score >= 70 ? '#F59E0B' : '#F97316';
   const weak = [
-    { t: 'Trigonometric Functions', p: 42, c: '#C0533F', meta: '3 correct · 1 partial · 4 wrong · Advanced' },
-    { t: 'Geometric Series', p: 55, c: '#C08229', meta: '5 correct · 2 partial · 3 wrong · Advanced' },
-    { t: 'Inverse Trigonometric Functions', p: 61, c: '#C08229', meta: '4 correct · 3 partial · 2 wrong · Ext 1' },
-    { t: 'Differentiation', p: 86, c: '#2F8F5B', meta: '11 correct · 1 partial · 1 wrong · Advanced' },
+    { t: 'Trigonometric Functions', p: 38, c: '#C0533F', meta: '3 correct · 1 partial · 4 wrong · Advanced' },
+    { t: 'Geometric Series', p: 50, c: '#C08229', meta: '5 correct · 2 partial · 3 wrong · Advanced' },
+    { t: 'Inverse Trigonometric Functions', p: 44, c: '#C08229', meta: '4 correct · 3 partial · 2 wrong · Ext 1' },
+    { t: 'Differentiation', p: 85, c: '#2F8F5B', meta: '11 correct · 1 partial · 1 wrong · Advanced' },
   ];
   return (
     <div className="relative h-full">
@@ -450,7 +450,7 @@ function MarkingScene({ active }: { active: boolean }) {
           <motion.div key="weak" className="mx-auto max-w-[520px] px-6 pt-5" initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
             <p className="text-[10px] font-medium text-zinc-500">From your marking</p>
             <p className="mt-1 text-[22px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Anika&apos;s weak areas</p>
-            <p className="mt-2 text-[11px] text-zinc-500">Topics you&apos;ve marked wrong most often, weakest first. Pick one to practise it.</p>
+            <p className="mt-2 text-[11px] text-zinc-500">Your weaker topics come first. Pick one to practise it.</p>
             <div className="mt-4 divide-y divide-zinc-100 rounded-2xl bg-white px-4 ring-1 ring-zinc-900/[0.06]" style={{ boxShadow: CARD_SHADOW }}>
               {weak.map((w, i) => (
                 <div key={w.t} className="py-3">
@@ -658,7 +658,7 @@ function BuilderScene({ active }: { active: boolean }) {
         ) : (
           <motion.div key="paper" className="mx-auto max-w-[520px] px-6 pt-4" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <p className="flex items-center gap-1.5 text-[10px] font-medium text-zinc-500"><span className="h-1.5 w-1.5 rounded-full" style={{ background: SUBJECT.adv.color }} />Advanced</p>
-            <p className="mt-1 text-[20px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Your practice paper</p>
+            <p className="mt-1 text-[20px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Practice by dot point</p>
             <div className="mt-2 flex items-center gap-1.5">
               {['Differentiation', 'Applications of Differentiation', 'Trigonometric Functions'].map((c) => <span key={c} className="rounded-full bg-zinc-100 px-2 py-0.5 text-[9px] text-zinc-700">{c}</span>)}
             </div>
@@ -690,7 +690,7 @@ function BuilderScene({ active }: { active: boolean }) {
             <div className="flex items-center gap-4 rounded-full bg-zinc-900 py-1.5 pl-4 pr-1.5 text-white shadow-2xl">
               <span className="text-[10px]"><b><Ticker value={nSel} /> topic{nSel > 1 ? 's' : ''}</b> · about <Ticker value={nSel * 6} /> questions</span>
               <span className="text-[10px] text-zinc-400">Clear</span>
-              <motion.span animate={{ scale: step === 5 ? 0.94 : 1 }} className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-zinc-900">Generate paper</motion.span>
+              <motion.span animate={{ scale: step === 5 ? 0.94 : 1 }} className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-zinc-900">Practice</motion.span>
             </div>
           </motion.div>
         )}
@@ -793,6 +793,24 @@ export function SceneScreen({ index }: { index: number }) {
 export interface TourChapter {
   title: React.ReactNode;
   body: React.ReactNode;
+}
+
+export function ProgressTour() {
+  return (
+    <ProductTour
+      scenes={[0, 2]}
+      chapters={[
+        {
+          title: 'Pick up where you left off.',
+          body: <p>Your dashboard keeps your papers, scores and next topic together. Return to a timed paper, or open a saved paper for a quick practice session.</p>,
+        },
+        {
+          title: 'Turn a missed mark into your next question.',
+          body: <p>Mark your working against the solution. Your weak areas show where you lost marks, so you can practise the exact skills that need another go.</p>,
+        },
+      ]}
+    />
+  );
 }
 
 export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; scenes?: number[] }) {

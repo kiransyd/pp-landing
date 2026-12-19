@@ -35,9 +35,9 @@ const PRICING_FAQ = [
 const EARLY_ACCESS_FEATURES = [
   'Advanced, Extension 1 and Extension 2 papers',
   'Step-by-step worked solutions',
-  'Practice by topic and build your own paper',
-  'Weak areas tracking',
-  'Isaac, the AI maths tutor',
+  'Timed mock exams and printable worksheets',
+  'Weak areas and syllabus progress',
+  'Isaac hints and follow-up explanations',
 ];
 
 const PAGE_CSS = `
