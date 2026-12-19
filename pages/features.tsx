@@ -56,10 +56,10 @@ const PAGE_CSS = `
 export default function FeaturesPage() {
   const courseLd = {
     '@context': 'https://schema.org',
-    '@type': 'Course',
+    '@type': 'WebPage',
     name: 'HSC Mathematics Practice | PracticePapers.io',
     description: 'Practice for NSW HSC Mathematics Advanced, Extension 1 and Extension 2 (Standard 2 coming soon) with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
-    provider: { '@type': 'Organization', name: 'PracticePapers.io', sameAs: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'PracticePapers.io', sameAs: SITE_URL },
   };
 
   return (
@@ -79,11 +79,12 @@ export default function FeaturesPage() {
         {/* Try the product before creating an account. */}
         <header className="page-hero" style={{paddingBottom:0}}>
           <div className="page-hero-glow" />
-          <motion.div className="page-hero-inner" variants={containerVariant} initial="hidden" animate="visible">
+          <motion.div className="page-hero-inner" variants={containerVariant} initial={false} animate="visible">
             <motion.h1 variants={itemVariant} className="page-hero-title">See how practice works.</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">Try a question with Isaac, race the clock or print a worksheet. Your sample session starts below.</motion.p>
             <motion.div variants={itemVariant}>
-              <a href="#features" className="btn-primary">Try the demo</a>
+              <SignupLink location="features_hero" className="btn-primary">Start practising free</SignupLink>
+              <a href="#features" style={{display:"block",marginTop:14,textDecoration:"underline"}}>Try a sample first</a>
             </motion.div>
           </motion.div>
         </header>
@@ -95,7 +96,7 @@ export default function FeaturesPage() {
         <section className="section">
           <div className="section-inner">
             <h2 className="feat-grid-headline">Built around one idea: deliberate practice.</h2>
-            <motion.div className="feat-grid" initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}>
+            <motion.div className="feat-grid" initial={false} whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}>
               {FEATURES.map((f) => (
                 <motion.div key={f.title} className="feat-card" variants={itemVariant}>
                   <div className="feat-card-icon">{f.icon}</div>

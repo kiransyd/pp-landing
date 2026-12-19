@@ -91,7 +91,7 @@ export default function PricingPage() {
       description: 'Free during early access. No credit card required.',
       price: '0',
       priceCurrency: 'AUD',
-      url: `${SITE_URL}/pricing`,
+      url: `${SITE_URL}/pricing/`,
       availability: 'https://schema.org/InStock',
     },
   };
@@ -118,7 +118,7 @@ export default function PricingPage() {
         {/* HERO */}
         <header className="page-hero">
           <div className="page-hero-glow" />
-          <motion.div className="page-hero-inner" initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.div className="page-hero-inner" initial={false} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <span className="hero-badge liquid-glass">Free during early access</span>
             <h1 className="page-hero-title">Simple pricing. No surprises.</h1>
             <p className="page-hero-sub">PracticePapers is free while we&apos;re in early access. No per-paper fees, no upsells, no dark patterns. Premium plans arrive in early 2027, and you&apos;ll hear about them first.</p>
@@ -132,7 +132,7 @@ export default function PricingPage() {
           <div className="pricing-page-wrap">
             <div className="pricing-cards">
               {/* Early access: free now */}
-              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="pricing-card recommended">
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="pricing-card recommended">
                 <div className="pricing-recommended-badge">Available now</div>
                 <div className="pricing-plan-name">Early access</div>
                 <div className="pricing-price">Free</div>
@@ -147,7 +147,7 @@ export default function PricingPage() {
               </motion.div>
 
               {/* Premium: later */}
-              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.08 }} className="pricing-card">
+              <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.08 }} className="pricing-card">
                 <div className="pricing-plan-name">Premium</div>
                 <div className="pricing-price pricing-price-soon">Coming early 2027</div>
                 <p className="pricing-descriptor">Paid plans for after early access. We&apos;ll share what Premium includes and what it costs before anything changes.</p>

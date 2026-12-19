@@ -2,18 +2,29 @@
 
 > HSC Maths practice platform for NSW Year 11-12 students. HSC-style practice questions, self-marked with full worked solutions, plus weak-areas tracking and the Isaac AI tutor. Free during early access.
 
+## Study resources
+
+- [2027 exam formats](https://practicepapers.io/hsc-maths-2027/): NSW exam timing and section marks with NESA sources.
+- [Official past paper links](https://practicepapers.io/hsc-maths-past-papers/): NESA downloads and how to use older papers.
+- [Practice by topic](https://practicepapers.io/hsc-maths-topic-questions/): Original questions and worked examples.
+- [Worked solutions](https://practicepapers.io/hsc-maths-worked-solutions/): Six Advanced examples.
+- [Formula sheet](https://practicepapers.io/hsc-maths-formula-sheet/): Independent maths revision notes.
+- [Study planner](https://practicepapers.io/hsc-maths-study-planner/): Plan a session by course, topic and time.
+- [Mock exams](https://practicepapers.io/hsc-maths-mock-exams/): Try a timed sample.
+- [Isaac](https://practicepapers.io/isaac/): Sample tutor explanations.
+
 ## Courses
 
-- [Mathematics Advanced](https://practicepapers.io/hsc-maths-advanced): Calculus-based HSC Maths course covering functions, trigonometry, calculus, financial maths and statistics.
-- [Mathematics Extension 1](https://practicepapers.io/hsc-maths-extension-1): Builds on Advanced with vectors, combinatorics, proof and harder calculus.
-- [Mathematics Extension 2](https://practicepapers.io/hsc-maths-extension-2): The highest-level HSC Maths course, covering complex numbers, mechanics and harder proof.
-- [Mathematics Standard 2](https://practicepapers.io/hsc-maths-standard-2): Practical HSC Maths (financial maths, networks, measurement, statistics; no calculus). Standard 2 papers are coming soon; students can sign up now and choose Standard 2 to be notified.
+- [Mathematics Advanced](https://practicepapers.io/hsc-maths-advanced/): Calculus-based HSC Maths course covering functions, trigonometry, calculus, financial maths and statistics.
+- [Mathematics Extension 1](https://practicepapers.io/hsc-maths-extension-1/): Builds on Advanced with vectors, combinatorics, proof and harder calculus.
+- [Mathematics Extension 2](https://practicepapers.io/hsc-maths-extension-2/): The highest-level HSC Maths course, covering complex numbers, mechanics and harder proof.
+- [Mathematics Standard 2](https://practicepapers.io/hsc-maths-standard-2/): Practical HSC Maths (financial maths, networks, measurement, statistics; no calculus). Standard 2 papers are coming soon; students can sign up now and choose Standard 2 to be notified.
 
 ## Product
 
 - [Sign up free](https://beta.practicepapers.io/auth/signup): Create a free account and start practising. HSC-style questions, self-marked with full worked solutions, with weak-areas tracking.
-- [Features](https://practicepapers.io/features): Practice by topic, build your own paper, worked solutions, weak-areas tracking and the Isaac AI tutor.
-- [Pricing](https://practicepapers.io/pricing): Free during early access.
+- [Features](https://practicepapers.io/features/): Practice by topic, build your own paper, worked solutions, weak-areas tracking and the Isaac AI tutor.
+- [Pricing](https://practicepapers.io/pricing/): Free during early access.
 
 ## Blog
 

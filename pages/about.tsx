@@ -67,7 +67,7 @@ export default function AboutPage() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: 'About PracticePapers.io',
-    url: `${SITE_URL}/about`,
+    url: `${SITE_URL}/about/`,
     description: 'Why we built PracticePapers.io, a focused HSC Mathematics practice platform for NSW students.',
   };
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
         {/* HERO */}
         <header className="page-hero">
           <div className="page-hero-glow" />
-          <motion.div className="page-hero-inner" variants={containerVariant} initial="hidden" animate="visible">
+          <motion.div className="page-hero-inner" variants={containerVariant} initial={false} animate="visible">
             <motion.h1 variants={itemVariant} className="page-hero-title">We built the tool we wish we&apos;d had.</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">PracticePapers.io started with a simple frustration: HSC students work incredibly hard, yet so much of that effort goes into studying that doesn&apos;t move the needle. We wanted to fix that.</motion.p>
           </motion.div>
@@ -101,7 +101,7 @@ export default function AboutPage() {
       {/* THE STORY — on paper, made for reading */}
       <PaperSheet>
         <section className="section">
-          <motion.div className="about-prose" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }}>
+          <motion.div className="about-prose" initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }}>
             <p className="about-lead">Every year, thousands of NSW students sit down to revise for HSC Maths and reach for the same things: re-reading notes, re-watching videos, colour-coding summaries. It feels productive. It mostly isn&apos;t.</p>
             <p>The students who actually perform aren&apos;t smarter or luckier. They&apos;ve just figured out something the rest learn too late: <strong>the only thing that builds exam skill in maths is doing real questions under real conditions, checking where your reasoning broke, and going again.</strong></p>
             <p>The problem is that doing it properly is a hassle. Past papers are scattered across PDFs. Worked solutions are inconsistent or missing. There&apos;s no easy way to drill one weak topic, no way to see which areas are actually costing you marks, and no patient tutor on hand at 11pm when a step won&apos;t click.</p>
@@ -113,7 +113,7 @@ export default function AboutPage() {
       <div className="night">
         {/* BELIEF */}
         <section className="section section-dark">
-          <motion.div className="about-belief" initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.div className="about-belief" initial={false} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
             <p className="about-belief-q">You don&apos;t need <em>more notes.</em> You need more real practice, and an honest mirror showing you exactly where you&apos;re going wrong.</p>
           </motion.div>
         </section>
@@ -121,11 +121,11 @@ export default function AboutPage() {
         {/* WHAT WE'RE BUILDING — the real paper builder */}
         <section className="section about-build">
           <div className="dive-block">
-            <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }}>
+            <motion.div initial={false} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }}>
               <h2 className="dive-title">A practice system, not another content library.</h2>
               <p className="dive-body">PracticePapers isn&apos;t a pile of PDFs or a wall of videos. It&apos;s a loop: pick what to practise, attempt it cold, check against proper worked solutions, and let the app track where you keep slipping, so every session is pointed at the marks you&apos;re actually losing. That&apos;s the whole product, and we&apos;re obsessive about keeping it that focused.</p>
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }}>
+            <motion.div initial={false} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }}>
               <SceneScreen index={4} />
             </motion.div>
           </div>

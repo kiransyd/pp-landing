@@ -17,6 +17,7 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
+import posthog from 'posthog-js';
 import { SignupLink } from '@/components/signup-link';
 import { Diagram } from './Diagram';
 import { questions, letters, timedSet, score, type Answers, type Question } from './questions';
@@ -27,6 +28,19 @@ type Section = (typeof sections)[number];
 const icons = [BookOpen, Clock3, ClipboardList, ChartNoAxesColumn];
 const all = questions.map((_, i) => i);
 const duration = 90;
+
+type DemoAction =
+  | 'started'
+  | 'hint_requested'
+  | 'question_answered'
+  | 'timed_started'
+  | 'timed_finished'
+  | 'worksheet_created'
+  | 'print_clicked';
+function capture(action: DemoAction) {
+  if (process.env.NEXT_PUBLIC_POSTHOG_KEY)
+    posthog.capture('demo_' + action, { page: window.location.pathname });
+}
 
 function Isaac({
   question: q,
@@ -121,6 +135,7 @@ function Isaac({
             key={key}
             aria-pressed={prompt === key}
             onClick={() => {
+              if (prompt !== key) capture('hint_requested');
               highlight(prompt !== key);
               setPrompt(prompt === key ? '' : key);
             }}
@@ -322,8 +337,24 @@ function Worksheet({
   const [drag, setDrag] = useState<number>();
   const [over, setOver] = useState<number>();
   const [announcement, setAnnouncement] = useState('');
+  const list = useRef<HTMLDivElement>(null);
   function move(from: number, to: number) {
     if (from === to || to < 0 || to >= ids.length) return;
+    if (drag !== undefined && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const rows = Array.from(list.current?.querySelectorAll<HTMLElement>('[data-place]') ?? []);
+      const before = rows.map((row) => row.getBoundingClientRect().top);
+      requestAnimationFrame(() =>
+        rows.forEach((row, n) => {
+          if (!row.isConnected || typeof row.animate !== 'function') return;
+          const delta = before[n] - row.getBoundingClientRect().top;
+          if (delta)
+            row.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'translateY(0)' }], {
+              duration: 180,
+              easing: 'cubic-bezier(.23,1,.32,1)',
+            });
+        }),
+      );
+    }
     const next = [...ids];
     next.splice(to, 0, ...next.splice(from, 1));
     setUndo(ids);
@@ -361,11 +392,18 @@ function Worksheet({
             <RotateCcw size={14} /> Undo
           </button>
         )}
-        <button disabled={!ids.length} onClick={() => window.print()}>
+        <button
+          disabled={!ids.length}
+          onClick={() => {
+            capture('print_clicked');
+            window.print();
+          }}
+        >
           <Printer size={16} /> Print {ids.length || ''}
         </button>
       </div>
       <div
+        ref={list}
         onKeyDown={(e) => {
           if (e.key === 'Escape') cancel();
         }}
@@ -463,14 +501,25 @@ function Worksheet({
   );
 }
 
-export default function PracticeDemo() {
-  const [section, show] = useState<Section>('Practice');
+export default function PracticeDemo({ initialSection = 'Practice' }: { initialSection?: Section }) {
+  const started = useRef(false);
+  function begin() {
+    if (!started.current) {
+      started.current = true;
+      capture('started');
+    }
+  }
+  const [section, show] = useState<Section>(initialSection);
   const [index, setIndex] = useState(0);
   const [practiceId, remember] = useState(0);
   // Clear the tutor’s local hint and step when resetting from the first question.
   const [session, setSession] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [sheet, setSheet] = useState<number[]>([]);
+  function updateSheet(next: number[]) {
+    if (!sheet.length && next.length) capture('worksheet_created');
+    setSheet(next);
+  }
   const [draft, setDraft] = useState<Answers>({});
   const [deadline, setDeadline] = useState<number>();
   const [left, setLeft] = useState(duration);
@@ -501,7 +550,11 @@ export default function PracticeDemo() {
   function open(id: number) {
     navigate('Practice', id);
   }
+  const completing = useRef(false);
   const finish = useCallback(() => {
+    if (completing.current) return;
+    completing.current = true;
+    capture('timed_finished');
     setDeadline(undefined);
     setFinished(true);
     setAnswers((prev) => ({ ...prev, ...draft }));
@@ -533,6 +586,8 @@ export default function PracticeDemo() {
     navigate('Practice');
   }
   function start() {
+    completing.current = false;
+    capture('timed_started');
     setConfirm(false);
     setDraft({});
     setLeft(duration);
@@ -550,14 +605,36 @@ export default function PracticeDemo() {
     }
   }
   const answered = Object.keys(draft).length;
+  const completed = all.filter((n) => answers[n] !== undefined);
+  const missed =
+    answers[id] !== undefined && answers[id] !== questions[id].answer
+      ? id
+      : completed.find((n) => questions[n].answer !== answers[n]);
+  const correct = score(completed, answers);
+  const message =
+    missed !== undefined
+      ? 'Practise more ' + questions[missed].topic.toLowerCase() + ' with Isaac.'
+      : completed.length
+        ? 'Ready for a full Advanced paper?'
+        : sheet.length
+          ? 'Build your next worksheet from the full question bank.'
+          : 'Keep track of your next practice session.';
+  const location = completed.length
+    ? 'sample_after_answer'
+    : sheet.length
+      ? 'sample_worksheet'
+      : 'interactive_sample';
   return (
     <section className={s.demo} aria-labelledby="sample-title">
       <div className={s.intro}>
-        <h2 id="sample-title">Try a question.</h2>
+        <h2 id="sample-title">{initialSection === 'Timed exam' ? 'Try a short exam.' : 'Try a question.'}</h2>
         <p>Six HSC Maths Advanced samples. No sign-up needed.</p>
       </div>
       <div
-        className={s.frame}
+        className={s.frame + ' ph-no-capture'}
+        onClickCapture={(e) => {
+          if ((e.target as Element).closest('button')) begin();
+        }}
         id="features"
         ref={anchor}
         tabIndex={-1}
@@ -596,7 +673,9 @@ export default function PracticeDemo() {
         {confirm && (
           <div className={s.confirm} role="group" aria-label="Confirm">
             {running ? `Finish with ${answered} of 3 answered?` : 'Clear your sample answers and worksheet?'}
-            <button ref={cancel} onClick={() => setConfirm(false)}>Cancel</button>
+            <button ref={cancel} onClick={() => setConfirm(false)}>
+              Cancel
+            </button>
             <button
               onClick={() => {
                 if (running) finish();
@@ -664,7 +743,7 @@ export default function PracticeDemo() {
               </button>
             </div>
             <Problem
-              key={session + "-" + id}
+              key={session + '-' + id}
               id={id}
               timed={running}
               saved={sheet.includes(id)}
@@ -675,12 +754,16 @@ export default function PracticeDemo() {
                     finish();
                     return;
                   }
+                  if (draft[id] === undefined) capture('question_answered');
                   setDraft({ ...draft, [id]: choice });
-                } else setAnswers({ ...answers, [id]: choice });
+                } else {
+                  capture('question_answered');
+                  setAnswers({ ...answers, [id]: choice });
+                }
               }}
               retry={() => setAnswers({ ...answers, [id]: undefined })}
               again={() => open(questions[id].similar)}
-              toggle={() => setSheet(sheet.includes(id) ? sheet.filter((i) => i !== id) : [...sheet, id])}
+              toggle={() => updateSheet(sheet.includes(id) ? sheet.filter((i) => i !== id) : [...sheet, id])}
             />
             {running && (
               <div className={s.tools}>
@@ -703,7 +786,7 @@ export default function PracticeDemo() {
           <div className={s.panel}>
             {finished ? (
               <>
-                <h3 role="status">
+                <h3 className={s.finish} role="status">
                   {left === 0 ? 'Time’s up.' : 'Finished.'} {score(timedSet, draft)} / 3 correct
                 </h3>
                 <p>
@@ -743,10 +826,19 @@ export default function PracticeDemo() {
             </button>
           </div>
         )}
-        {section === 'Worksheet' && <Worksheet ids={sheet} change={setSheet} open={open} />}
+        {section === 'Worksheet' && <Worksheet ids={sheet} change={updateSheet} open={open} />}
         {section === 'Progress' && <Progress answers={answers} open={open} />}
         {!running && (
           <div className={s.bottom}>
+            <div className={s.summary}>
+              {correct > 0 && (
+                <b>
+                  {correct}/{completed.length} correct ·{' '}
+                </b>
+              )}
+              <strong>{message}</strong>
+              <small>Sign up to track new attempts. This sample resets on reload.</small>
+            </div>
             <button
               onClick={() => {
                 setConfirm(true);
@@ -755,8 +847,7 @@ export default function PracticeDemo() {
             >
               <RotateCcw size={14} /> Reset demo
             </button>
-            <span>Sample progress clears on reload.</span>
-            <SignupLink location="interactive_sample" className={s.signup}>
+            <SignupLink location={location} className={s.signup}>
               Start practising free <ArrowRight size={16} />
             </SignupLink>
           </div>

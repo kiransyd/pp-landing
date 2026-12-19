@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Globe, ChevronDown, Menu, X, Instagram, Twitter } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView, useMotionValue, animate, type Variants } from 'motion/react';
+import { studyLinks } from '@/lib/study';
 import { SignupLink } from '@/components/signup-link';
 
 export const SITE_URL = 'https://practicepapers.io';
@@ -112,7 +113,7 @@ export function Seo({
   css,
   noIndex = false,
 }: SeoProps) {
-  const canonical = `${SITE_URL}${path === '/' ? '' : path}`;
+  const canonical = new URL(path.replace(/\/?$/, '/'), SITE_URL).href;
   const absoluteImage = image.startsWith('http') ? image : `${SITE_URL}${image}`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -161,17 +162,17 @@ export function Seo({
 /* ------------------------------------------------------------------ */
 
 const NAV_LINKS = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
+  { href: '/features/', label: 'Features' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/about/', label: 'About' },
 ];
 
 export const COURSE_LINKS = [
-  { href: '/hsc-maths-standard-2', label: 'Standard 2' },
-  { href: '/hsc-maths-advanced', label: 'Advanced' },
-  { href: '/hsc-maths-extension-1', label: 'Extension 1' },
-  { href: '/hsc-maths-extension-2', label: 'Extension 2' },
-  { href: '/hsc-maths-past-papers', label: 'Past Papers' },
+  { href: '/hsc-maths-standard-2/', label: 'Standard 2' },
+  { href: '/hsc-maths-advanced/', label: 'Advanced' },
+  { href: '/hsc-maths-extension-1/', label: 'Extension 1' },
+  { href: '/hsc-maths-extension-2/', label: 'Extension 2' },
+  { href: '/hsc-maths-past-papers/', label: 'Past Papers' },
 ];
 
 export const BLOG_URL = 'https://blog.practicepapers.io';
@@ -179,7 +180,7 @@ export const BLOG_URL = 'https://blog.practicepapers.io';
 export function SiteNav() {
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const { pathname } = useRouter();
-  const isActive = (href: string) => pathname === href || pathname === `${href}/`;
+  const isActive = (href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '');
   const [scrolled, setScrolled] = React.useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -205,12 +206,12 @@ export function SiteNav() {
                 </ul>
               </div>
             </div>
-            <Link href="/about" className={isActive('/about') ? 'is-active' : undefined}>About</Link>
+            <Link href="/about/" className={isActive('/about/') ? 'is-active' : undefined}>About</Link>
             <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link>
           </div>
         </div>
         <div className="site-nav-right">
-          <SignupLink location="nav" className="site-nav-cta liquid-glass">Join the beta</SignupLink>
+          <SignupLink location="nav" className="site-nav-cta">Sign up free</SignupLink>
           <button type="button" className="site-nav-burger" aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((o) => !o)}>
             {mobileNavOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -222,7 +223,7 @@ export function SiteNav() {
           <p className="site-nav-mobile-label">Courses</p>
           {COURSE_LINKS.map((c) => <Link key={c.href} href={c.href} onClick={() => setMobileNavOpen(false)}>{c.label}</Link>)}
           <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileNavOpen(false)}>Blog</Link>
-          <SignupLink location="nav_mobile" className="site-nav-mobile-cta" onClick={() => setMobileNavOpen(false)}>Join the beta</SignupLink>
+          <SignupLink location="nav_mobile" className="site-nav-mobile-cta" onClick={() => setMobileNavOpen(false)}>Sign up free</SignupLink>
         </div>
       )}
     </nav>
@@ -253,17 +254,20 @@ export function PaperSheet({ children }: { children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="footer">
+      <nav aria-label="Study resources" className="footer-resources">
+        {Object.entries(studyLinks).map(([slug,label])=><Link key={slug} href={'/'+slug+'/'}>{label}</Link>)}
+      </nav>
       <div className="footer-inner">
         <Link href="/" className="footer-logo">PracticePapers.io</Link>
         <ul className="footer-links">
-          <li><Link href="/features">Features</Link></li>
-          <li><Link href="/pricing">Pricing</Link></li>
-          <li><Link href="/about">About</Link></li>
+          <li><Link href="/features/">Features</Link></li>
+          <li><Link href="/pricing/">Pricing</Link></li>
+          <li><Link href="/about/">About</Link></li>
           <li><Link href="/#faq">FAQ</Link></li>
-          <li><SignupLink location="footer">Join beta</SignupLink></li>
+          <li><SignupLink location="footer">Sign up free</SignupLink></li>
           <li><Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link></li>
-          <li><Link href="/privacy">Privacy</Link></li>
-          <li><Link href="/terms">Terms</Link></li>
+          <li><Link href="/privacy/">Privacy</Link></li>
+          <li><Link href="/terms/">Terms</Link></li>
         </ul>
         <div className="footer-end">
           <a href="https://www.instagram.com/practicepapers.io" target="_blank" rel="noreferrer" aria-label="PracticePapers on Instagram" className="footer-social"><Instagram size={16} /></a>
@@ -287,7 +291,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]): JsonLd {
       '@type': 'ListItem',
       position: i + 1,
       name: it.name,
-      item: `${SITE_URL}${it.path === '/' ? '' : it.path}`,
+      item: new URL(it.path.replace(/\/?$/, '/'), SITE_URL).href,
     })),
   };
 }
@@ -333,8 +337,8 @@ export const NAV_CSS = `
   .site-nav-menu a { display: block; padding: 8px 12px; border-radius: 12px; font-size: 14px; color: rgba(255,255,255,0.8); text-decoration: none; }
   .site-nav-menu a:hover { background: rgba(255,255,255,0.08); color: #fff; }
   .site-nav-right { display: flex; align-items: center; gap: 12px; }
-  .site-nav-cta { display: inline-flex; align-items: center; height: 40px; border-radius: 999px; padding: 0 20px; font-size: 14px; font-weight: 500; color: #fff; text-decoration: none; transition: background 0.2s; }
-  .site-nav-cta:hover { background: rgba(129, 140, 248, 0.16); }
+  .site-nav-cta { background: #5448dc; display: inline-flex; align-items: center; height: 40px; border-radius: 999px; padding: 0 20px; font-size: 14px; font-weight: 500; color: #fff; text-decoration: none; transition: background 0.2s; }
+  .site-nav-cta:hover { background: #4436cb; }
   .site-nav-burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 999px; background: none; border: 0; color: #fff; cursor: pointer; }
   .site-nav-mobile { max-width: 1024px; margin: 12px auto 0; padding: 16px; border-radius: 24px; background: rgba(8, 8, 12, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; }
   .site-nav-mobile a { padding: 12px; border-radius: 12px; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 16px; }
@@ -344,7 +348,12 @@ export const NAV_CSS = `
   @media (max-width: 900px) {
     .site-nav { padding: 12px 12px 0; }
     .site-nav-links { display: none; }
-    .site-nav-cta { display: none; }
+    .site-nav-cta { padding:0 13px; height:36px; font-size:13px; white-space:nowrap }
+    .site-nav-bar { padding-left:14px }
+    .site-nav-right { gap:3px }
+    .site-nav-logo { font-size:15px }
+    .site-nav-mobile { overflow-y:auto;max-height:calc(100dvh - 88px) }
+    @media(max-width:395px){.site-nav-logo svg{display:none}.site-nav-logo {font-size:14px}.site-nav-cta {font-size:12px;padding:0 10px}}
     .site-nav-burger { display: inline-flex; }
   }
 `;
@@ -372,7 +381,7 @@ export const SITE_CSS = `
   }
   /* In the base layer so Tailwind utilities (used by the app screens) still win */
   @layer base { *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } }
-  html { scroll-behavior: smooth; }
+  @media(prefers-reduced-motion:no-preference){html { scroll-behavior: smooth; }}
   html:root { background: var(--pp-ink-0); scrollbar-color: #2A2A3B var(--pp-ink-0); }
   html body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -547,6 +556,8 @@ export const SITE_CSS = `
   .footer { background: var(--pp-ink-0); border-top: 1px solid var(--pp-line); padding: 48px 40px; }
   .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
   .footer-logo { font-size: 15px; font-weight: 600; color: var(--pp-text); text-decoration: none; letter-spacing: -0.02em; }
+  .footer-resources {max-width:1200px;margin:0 auto 32px;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:14px;color:#cecced}
+  .footer-resources a:hover {text-decoration:underline}
   .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
   .footer-links a { font-size: 13px; color: var(--pp-text-3); text-decoration: none; transition: color 0.15s; }
   .footer-links a:hover { color: var(--pp-text); }

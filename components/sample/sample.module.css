@@ -743,3 +743,87 @@
     height: 105pt;
   }
 }
+.summary {
+  flex: 1;
+  min-width: 0;
+  color: #262537;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.summary strong {
+  font-weight: 550;
+}
+.summary b {
+  color: #096950;
+}
+.summary small {
+  margin-top: 4px;
+}
+@media (max-width: 900px) {
+  .bottom {
+    flex-wrap: wrap;
+  }
+  .summary {
+    flex-basis: 100%;
+  }
+  .bottom .signup {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .bottom {
+    gap: 6px;
+  }
+  .bottom .signup {
+    font-size: 13px;
+  }
+}
+.removed {
+  transform: translateX(-48px);
+  opacity: 0.32;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heightLine {
+    animation: drop 0.24s var(--out);
+    transform-origin: center bottom;
+    transform-box: fill-box;
+  }
+  .diagram g:has(> .removed) .removed {
+    animation: take 0.22s var(--out);
+  }
+  .tangent {
+    animation: flatten 0.2s var(--out);
+    transform-origin: 145px 123px;
+  }
+  .finish::before {
+    content: '✓';
+    color: #008158;
+    display: inline-block;
+    margin-right: 0.3em;
+    animation: check 0.24s var(--out);
+  }
+}
+@keyframes drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes take {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes flatten {
+  from {
+    transform: rotate(-25deg);
+  }
+}
+@keyframes check {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
