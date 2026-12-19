@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -120,6 +121,8 @@ const HERO_VIDEO_SRC =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4';
 
 function CinematicHero() {
+  const reduce = useReducedMotion();
+  const restartRef = useRef<number | undefined>(undefined);
   const videoRef = useRef<HTMLVideoElement>(null);
   const rafRef = useRef<number | null>(null);
   const fadingOutRef = useRef(false);
@@ -141,10 +144,12 @@ function CinematicHero() {
   };
 
   useEffect(() => {
+    fadingOutRef.current = false;
     return () => {
+      window.clearTimeout(restartRef.current);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [reduce]);
 
   // Fade out when 0.55s remain; fadingOutRef stops repeated timeUpdate
   // events from re-triggering the fade.
@@ -163,9 +168,10 @@ function CinematicHero() {
     if (!video) return;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     video.style.opacity = '0';
-    setTimeout(() => {
+    restartRef.current = window.setTimeout(() => {
+      if (video !== videoRef.current) return;
       video.currentTime = 0;
-      video.play();
+      void video.play().catch(() => fadeVideoTo(0));
       fadingOutRef.current = false;
       fadeVideoTo(1);
     }, 100);
@@ -184,20 +190,22 @@ function CinematicHero() {
       />
 
       {/* Background video — shifted down 17% so the top of the frame is cropped */}
-      <video
-        ref={videoRef}
-        src={HERO_VIDEO_SRC}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        poster="/hero-poster.jpg"
-        style={{ opacity: 0 }}
-        onLoadedData={() => fadeVideoTo(1)}
-        onTimeUpdate={handleTimeUpdate}
-        onEnded={handleEnded}
-        className="absolute inset-0 h-full w-full translate-y-[17%] object-cover"
-      />
+      {!reduce && (
+        <video
+          ref={videoRef}
+          src={HERO_VIDEO_SRC}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          poster="/hero-poster.jpg"
+          style={{ opacity: 0 }}
+          onLoadedData={() => fadeVideoTo(1)}
+          onTimeUpdate={handleTimeUpdate}
+          onEnded={handleEnded}
+          className="absolute inset-0 h-full w-full translate-y-[17%] object-cover"
+        />
+      )}
 
       {/* Bottom vignette — settles the video into black before the page begins */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-48 bg-gradient-to-b from-transparent to-black" />
@@ -251,17 +259,19 @@ function CinematicHero() {
 // A paper "sheet" that rises and flattens over the night as it scrolls in.
 function PaperChapter({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.35'] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const radius = useTransform(scrollYProgress, [0, 1], [96, 48]);
   return (
-    <motion.div ref={ref} className="chapter-paper" style={{ scale, borderRadius: radius }}>
+    <motion.div ref={ref} className="chapter-paper" style={{ scale: reduce ? 1 : scale, borderRadius: reduce ? 48 : radius }}>
       {children}
     </motion.div>
   );
 }
 
 export default function Home() {
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
 
   // Parallax for pain section image
@@ -1559,7 +1569,7 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          <motion.div variants={itemVariant} className="pain-image-wrapper" style={{ y: painImageY }}>
+          <motion.div variants={itemVariant} className="pain-image-wrapper" style={{ y: reduce ? 0 : painImageY }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/student.jpeg" alt="HSC student studying late at night, exhausted over maths exam papers" />
           </motion.div>
@@ -1842,8 +1852,8 @@ export default function Home() {
             background: 'radial-gradient(ellipse at 50% 60%, rgba(99,102,241,0.15) 0%, transparent 65%)',
             pointerEvents: 'none',
           }}
-          animate={{ opacity: [0.6, 1, 0.6], scale: [1, 1.08, 1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          animate={reduce ? { opacity: 0.8, scale: 1 } : { opacity: [0.6, 1, 0.6], scale: [1, 1.08, 1] }}
+          transition={reduce ? { duration: 0 } : { duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           className="close-inner"

@@ -7,8 +7,9 @@
 /*  only for exam actions, subject colours as small accents.           */
 /* ------------------------------------------------------------------ */
 
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion, animate, useMotionValue, useInView } from 'motion/react';
+import { motion, AnimatePresence, animate, useMotionValue, useInView } from 'motion/react';
 import { Bookmark, Flame, TrendingUp, ChevronRight, Play, ArrowUp, Lightbulb, ChevronDown, Check, Search } from 'lucide-react';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -43,12 +44,14 @@ function useCues(active: boolean, cues: number[], loopAt: number) {
 }
 
 function Ticker({ value, className, style }: { value: number; className?: string; style?: React.CSSProperties }) {
+  const reduce = useReducedMotion();
   const mv = useMotionValue(value);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
+    if (reduce) { mv.set(value); return; }
     const c = animate(mv, value, { duration: 0.9, ease: EASE, onUpdate: (v) => { if (ref.current) ref.current.textContent = String(Math.round(v)); } });
     return c.stop;
-  }, [value, mv]);
+  }, [value, mv, reduce]);
   return <span ref={ref} className={className} style={style}>{value}</span>;
 }
 
@@ -102,12 +105,13 @@ function AppHeader({ active = 'Papers' }: { active?: string }) {
 }
 
 function IsaacFace({ mood, size = 32 }: { mood: 'happy' | 'thinking' | 'talking'; size?: number }) {
+  const reduce = useReducedMotion();
   const [mouthOpen, setMouthOpen] = useState(false);
   useEffect(() => {
-    if (mood !== 'talking') { setMouthOpen(false); return; }
+    if (reduce || mood !== 'talking') { setMouthOpen(false); return; }
     const i = setInterval(() => setMouthOpen((o) => !o), 180);
     return () => clearInterval(i);
-  }, [mood]);
+  }, [mood, reduce]);
   const px = mood === 'thinking' ? -1 : 0;
   const py = mood === 'thinking' ? -0.8 : 0;
   return (
@@ -261,12 +265,13 @@ function DashboardScene({ active }: { active: boolean }) {
 /* -------------------- scene 2: question → solution ----------------- */
 
 function ExamTimer({ running }: { running: boolean }) {
+  const reduce = useReducedMotion();
   const [secs, setSecs] = useState(4328);
   useEffect(() => {
-    if (!running) return;
+    if (!running || reduce) return;
     const i = setInterval(() => setSecs((s) => s - 1), 1000);
     return () => clearInterval(i);
-  }, [running]);
+  }, [running, reduce]);
   const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
   return <span className="font-mono text-[20px] font-semibold tabular-nums text-emerald-600">{h}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}</span>;
 }
@@ -479,13 +484,13 @@ function IsaacScene({ active }: { active: boolean }) {
   const [count, setCount] = useState(0);
   const open = step >= 2;
   const streaming = step >= 5;
+  const reduce = useReducedMotion();
   useEffect(() => {
     setCount(0);
-    if (!streaming) return;
+    if (!streaming || reduce) return;
     const i = setInterval(() => setCount((c) => (c >= ISAAC_REPLY.length ? c : c + 1)), 420);
     return () => clearInterval(i);
-  }, [streaming, cycle]);
-  const reduce = useReducedMotion();
+  }, [streaming, cycle, reduce]);
   const visible = reduce ? ISAAC_REPLY.length : count;
   const mood: 'happy' | 'thinking' | 'talking' = step === 4 ? 'thinking' : streaming && visible < ISAAC_REPLY.length ? 'talking' : 'happy';
   return (
