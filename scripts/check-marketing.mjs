@@ -16,6 +16,17 @@ const seen = new Set(),
   links = new Map();
 for (const path of paths) {
   const html = readFileSync(directory + (path === '/' ? 'index' : path.slice(1, -1)) + '.html', 'utf8');
+  assert(html.includes('lang="en-AU"'), 'Missing Australian English locale on ' + path);
+  // Check the prose, excluding identifiers such as CSS properties and schema.org types.
+  const prose = html
+    .replace(/<(script|style)\b[^>]*>.*?<\/\1>/gis, ' ')
+    .replace(/<[^>]*>/g, ' ');
+  const descriptions = [...html.matchAll(/(?:name="description" content|alt|aria-label)="([^"]+)"/g)];
+  const copy = [prose, ...descriptions.map((match) => match[1])].join(' ');
+  const american = copy.match(
+    /\b(?:practic(?:ing|ed)|(?:organ|personal|custom|recogn)iz(?:e[ds]?|ing)|analyz(?:e[ds]?|ing)|colors?|centers?|behaviors?|favorites?|memoriz(?:e[ds]?|ing))\b/i,
+  );
+  assert(!american, 'Check Australian spelling on ' + path + ' — ' + american?.[0]);
   const title = html.match(/<title[^>]*>(.*?)<\/title>/)?.[1];
   assert(title && !seen.has(title), 'Missing or duplicate title at ' + path);
   seen.add(title);
@@ -45,4 +56,4 @@ for (const path of paths) {
 const reachable = new Set(['/']);
 for (const path of reachable) for (const link of links.get(path)) reachable.add(link);
 assert.deepEqual(reachable, paths, 'Every published page should be reachable from the homepage');
-console.log('Verified ' + paths.size + ' pages, sitemap, internal links, signup links and structured data.');
+console.log('Verified ' + paths.size + ' pages, Australian spelling, sitemap, internal links, signup links and structured data.');

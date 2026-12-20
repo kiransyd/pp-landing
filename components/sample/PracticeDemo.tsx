@@ -23,7 +23,7 @@ import { Diagram } from './Diagram';
 import { questions, letters, timedSet, score, type Answers, type Question } from './questions';
 import s from './sample.module.css';
 
-const sections = ['Practice', 'Timed exam', 'Worksheet', 'Progress'] as const;
+const sections = ['Practise', 'Timed exam', 'Worksheet', 'Progress'] as const;
 type Section = (typeof sections)[number];
 const icons = [BookOpen, Clock3, ClipboardList, ChartNoAxesColumn];
 const all = questions.map((_, i) => i);
@@ -505,7 +505,7 @@ function Worksheet({
   );
 }
 
-export default function PracticeDemo({ initialSection = 'Practice' }: { initialSection?: Section }) {
+export default function PracticeDemo({ initialSection = 'Practise' }: { initialSection?: Section }) {
   const started = useRef(false);
   function begin() {
     if (!started.current) {
@@ -545,14 +545,14 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
     node?.focus({ preventScroll: true });
   }
   function navigate(tab: Section, i = 0) {
-    if (tab === 'Practice') remember(i);
+    if (tab === 'Practise') remember(i);
     show(tab);
     setIndex(i);
     setConfirm(false);
     top();
   }
   function open(id: number) {
-    navigate('Practice', id);
+    navigate('Practise', id);
   }
   const completing = useRef(false);
   const finish = useCallback(() => {
@@ -587,7 +587,7 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
     setDraft({});
     setSheet([]);
     setFinished(false);
-    navigate('Practice');
+    navigate('Practise');
   }
   function start() {
     completing.current = false;
@@ -671,7 +671,7 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
                     key={name}
                     aria-label={name}
                     aria-pressed={section === name}
-                    onClick={() => navigate(name, name === 'Practice' ? practiceId : 0)}
+                    onClick={() => navigate(name, name === 'Practise' ? practiceId : 0)}
                   >
                     <Icon size={17} />
                     {name}
@@ -699,7 +699,7 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
             </button>
           </div>
         )}
-        {(section === 'Practice' || running) && (
+        {(section === 'Practise' || running) && (
           <>
             <div className={s.pager}>
               <button disabled={index === 0} aria-label="Previous question" onClick={() => go(index - 1)}>
@@ -821,7 +821,7 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
                       </small>
                     </div>
                     <button onClick={() => open(n)}>
-                      {draft[n] === undefined ? 'Practice' : 'Review'} <ArrowRight size={15} />
+                      {draft[n] === undefined ? 'Practise' : 'Review'} <ArrowRight size={15} />
                     </button>
                   </div>
                 ))}

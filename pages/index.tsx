@@ -3,27 +3,29 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 import Image from 'next/image';
 import { ArrowRight, ChevronDown, Pause, Play } from 'lucide-react';
-import { Seo, SITE_CSS, SiteNav, SiteFooter, SITE_URL } from '@/components/site-chrome';
+import { Seo, SITE_CSS, SiteNav, SiteFooter, SITE_URL, PaperSheet } from '@/components/site-chrome';
 import { SignupLink } from '@/components/signup-link';
-import { courseIds, courses, courseLink, type Course } from '@/lib/study';
-import { MathSketch } from '@/components/MathSketch';
+import { courseIds, courses, courseLink } from '@/lib/study';
+import { HomeTour, IsaacAtNight } from '@/components/HomeTour';
+import { TOUR_CSS } from '@/components/product-tour';
+import h from '@/components/home.module.css';
 import PracticeDemo from '@/components/sample/PracticeDemo';
 import s from '@/components/study.module.css';
 
 const thoughts = [
+  {
+    thought: 'It makes sense in class. Then I go blank.',
+    reply:
+      'You can follow every line on the board. Then the numbers change in trials and you don’t know how to start. Try just the first line here. Isaac can give you a clue if you need one.',
+    href: '#features',
+    action: 'Try a hint with Isaac',
+  },
   {
     thought: 'Everyone’s done more papers than me.',
     reply:
       'It’s hard to open the group chat and see “just finished my fifth paper”. Try picking one question you’ve been putting off. Getting that one to make sense is a good night’s work.',
     href: '#features',
     action: 'Try one question',
-  },
-  {
-    thought: 'It makes sense in class. Then I go blank.',
-    reply:
-      'It’s easier when someone else writes the first line. Ask Isaac for just a clue, write the next line yourself, then try a similar question with the working hidden.',
-    href: '/isaac/',
-    action: 'Try a hint with Isaac',
   },
   {
     thought: 'I studied so hard. How did I still get that mark?',
@@ -42,6 +44,10 @@ const thoughts = [
 ];
 
 const faqs = [
+  [
+    'Why use PracticePapers if I can download past papers for free?',
+    'Official NESA papers are great for a full rehearsal. Here you can also pick one topic across papers, see the working, ask Isaac about a step and track your progress over time.',
+  ],
   [
     'Can I try a question without an account?',
     'Yes. Try six Advanced questions, a timed challenge or a printable worksheet on this page. Create an account to practise full papers and track new attempts across sessions.',
@@ -137,15 +143,13 @@ function StudyNight() {
 }
 
 export default function Home() {
-  const [course, setCourse] = useState<Course>('advanced');
-  const current = courses[course];
   return (
     <>
       <Seo
         title="HSC Maths Practice Papers & Worked Solutions | PracticePapers.io"
         description="Practise NSW HSC Maths Advanced, Extension 1 and Extension 2 with timed papers, worked solutions and hints from Isaac. Try a question or sign up free."
         path="/"
-        css={SITE_CSS}
+        css={SITE_CSS + TOUR_CSS}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -171,13 +175,12 @@ export default function Home() {
       <header className={s.hero}>
         <div className={s.heroInner}>
           <div className={s.pitch}>
-            <div className={s.eyebrow}>NSW HSC Maths · Years 11 &amp; 12</div>
             <h1>
-              You turn the page.<em>“I know this one.”</em>
+              <em>Band 6</em> maths students don’t always study more. <span>They practise differently.</span>
             </h1>
             <p>
-              Try the question you’d usually skip. Practise with HSC maths papers, worked solutions and a hint
-              from Isaac when you need one.
+              Find out where you’re losing marks with HSC maths practice papers, worked solutions and a hint
+              from Isaac when you’re stuck.
             </p>
             <div className={s.actions}>
               <SignupLink location="hero" className="btn-primary">
@@ -193,82 +196,93 @@ export default function Home() {
         </div>
       </header>
 
-      <section className={s.paper}>
-        <div className={s.wrap}>
-          <div className={s.story}>
-            <div className={s.portrait}>
-              <Image src="/student.jpeg" alt="" fill sizes="(max-width: 960px) 94vw, 1000px" />
-            </div>
-            <div className={`${s.thoughts} ph-no-capture`}>
-              <h2>What’s on your mind?</h2>
-              {thoughts.map(({ thought, reply, href, action }, i) => (
-                <details key={thought} name="thoughts" open={i === 0}>
-                  <summary>
-                    {thought}
-                    <ChevronDown size={20} aria-hidden="true" />
-                  </summary>
-                  <p>{reply}</p>
-                  <Link href={href}>
-                    {action} <ArrowRight size={16} />
-                  </Link>
-                </details>
-              ))}
+      <PaperSheet>
+        <section className={s.paper}>
+          <div className={s.wrap}>
+            <div className={s.story}>
+              <div className={`${s.thoughts} ph-no-capture`}>
+                <h2>
+                  You’ve put in the hours.
+                  <br />
+                  <em>So why doesn’t it feel like enough?</em>
+                </h2>
+                {thoughts.map(({ thought, reply, href, action }, i) => (
+                  <details key={thought} name="thoughts" open={i === 0}>
+                    <summary>
+                      {thought}
+                      <ChevronDown size={20} aria-hidden="true" />
+                    </summary>
+                    <p>{reply}</p>
+                    <Link href={href}>
+                      {action} <ArrowRight size={16} />
+                    </Link>
+                  </details>
+                ))}
+              </div>
+              <div className={s.portrait}>
+                <Image src="/student.jpeg" alt="" fill sizes="(max-width: 960px) 94vw, 760px" />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </PaperSheet>
       <PracticeDemo />
-      <section className={s.courses}>
-        <div className={s.heroInner}>
-          <div className={s.pitch}>
+      <HomeTour />
+      <IsaacAtNight />
+      <PaperSheet>
+        <section className={h.trust}>
+          <div className={h.desk}>
+            <Image
+              src="/social-desk.jpg"
+              alt="Checking working on a practice paper with a green pen"
+              fill
+              sizes="(max-width: 760px) 94vw, 470px"
+            />
+          </div>
+          <div>
             <h2>
-              “Can you show me <em>why?</em>”
+              Practice that feels like <em>the real exam.</em>
             </h2>
             <p>
-              Sometimes the class moves on while you’re still trying to picture it. Take your time here. Pick
-              your course and move the slider to see what changes.
+              Choose a paper for the 2027 NSW HSC syllabus. Work through it on paper, then check each line
+              against the worked solutions. You can also practise one topic at a time.
             </p>
-            <p>
-              In a practice paper, you can ask Isaac to explain the same step another way. As many times as
-              you need.
-            </p>
-            <SignupLink location="course_demo" className="btn-primary">
-              Start practising free <ArrowRight size={17} />
-            </SignupLink>
-          </div>
-          <div className={s.board}>
-            <div role="group" aria-label="Explore your course" className={s.switcher}>
-              {courseIds.map((id) => (
-                <button key={id} aria-pressed={id === course} onClick={() => setCourse(id)}>
-                  {courses[id].name}
-                </button>
-              ))}
+            <div className={h.guides}>
+              {courseIds.map((id) => {
+                const c = courses[id];
+                return (
+                  <Link key={id} href={courseLink(id)}>
+                    <strong>{c.name}</strong>
+                    <span>
+                      {id === 'standard-2'
+                        ? 'Guide · Papers coming soon'
+                        : c.hours + ' writing · ' + c.marks + ' marks'}
+                    </span>
+                    <ArrowRight size={16} />
+                  </Link>
+                );
+              })}
             </div>
-            <MathSketch course={course} />
-            <Link className={s.courseLink} href={courseLink(course)}>
-              {current.name}{' '}
-              {course === 'standard-2' ? 'guide · Papers coming soon' : 'practice and exam guide'}{' '}
-              <ArrowRight size={15} />
-            </Link>
+            <small>Free during early access. No credit card required.</small>
           </div>
-        </div>
-      </section>
-      <section className={s.faq} id="faq">
-        <div className={s.wrap}>
-          <h2>Before you start</h2>
-          {faqs.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-          <div className={s.links}>
-            <Link href="/hsc-maths-2027/">2027 exam guide</Link>
-            <Link href="/hsc-maths-past-papers/">Official past paper links</Link>
-            <Link href="/pricing/">Pricing</Link>
+        </section>
+        <section className={s.faq} id="faq">
+          <div className={s.wrap}>
+            <h2>Before you start</h2>
+            {faqs.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+            <div className={s.links}>
+              <Link href="/hsc-maths-2027/">2027 exam guide</Link>
+              <Link href="/hsc-maths-past-papers/">Official past paper links</Link>
+              <Link href="/pricing/">Pricing</Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </PaperSheet>
       <section className={`${s.close} ${s.hall}`}>
         <Image src="/examhall.jpeg" alt="" fill sizes="100vw" />
         <h2>

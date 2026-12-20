@@ -6,7 +6,7 @@
 
 - [2027 exam formats](https://practicepapers.io/hsc-maths-2027/): NSW exam timing and section marks with NESA sources.
 - [Official past paper links](https://practicepapers.io/hsc-maths-past-papers/): NESA downloads and how to use older papers.
-- [Practice by topic](https://practicepapers.io/hsc-maths-topic-questions/): Original questions and worked examples.
+- [Practise by topic](https://practicepapers.io/hsc-maths-topic-questions/): Original questions and worked examples.
 - [Worked solutions](https://practicepapers.io/hsc-maths-worked-solutions/): Six Advanced examples.
 - [Formula sheet](https://practicepapers.io/hsc-maths-formula-sheet/): Independent maths revision notes.
 - [Study planner](https://practicepapers.io/hsc-maths-study-planner/): Plan a session by course, topic and time.
@@ -23,7 +23,7 @@
 ## Product
 
 - [Sign up free](https://beta.practicepapers.io/auth/signup): Create a free account and start practising. HSC-style questions, self-marked with full worked solutions, with weak-areas tracking.
-- [Features](https://practicepapers.io/features/): Practice by topic, build your own paper, worked solutions, weak-areas tracking and the Isaac AI tutor.
+- [Features](https://practicepapers.io/features/): Practise by topic, build your own paper, worked solutions, weak-areas tracking and the Isaac AI tutor.
 - [Pricing](https://practicepapers.io/pricing/): Free during early access.
 
 ## Blog

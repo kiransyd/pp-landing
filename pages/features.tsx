@@ -58,7 +58,7 @@ export default function FeaturesPage() {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: 'HSC Mathematics Practice | PracticePapers.io',
-    description: 'Practice for NSW HSC Mathematics Advanced, Extension 1 and Extension 2 (Standard 2 coming soon) with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
+    description: 'Practise for NSW HSC Mathematics Advanced, Extension 1 and Extension 2 (Standard 2 coming soon) with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
     publisher: { '@type': 'Organization', name: 'PracticePapers.io', sameAs: SITE_URL },
   };
 
@@ -66,9 +66,9 @@ export default function FeaturesPage() {
     <>
       <Seo
         title="Features | PracticePapers.io: HSC Maths Practice, Solutions & AI Tutor"
-        description="See everything inside PracticePapers.io: real HSC-style papers, step-by-step worked solutions, practice by topic, custom paper builder, automatic weak-area tracking, and Isaac the AI maths tutor."
+        description="See everything inside PracticePapers.io: real HSC-style papers, step-by-step worked solutions, practise by topic, custom paper builder, automatic weak-area tracking, and Isaac the AI maths tutor."
         path="/features"
-        keywords="HSC maths practice features, HSC worked solutions, practice by topic, custom HSC paper, weak area tracking, AI maths tutor"
+        keywords="HSC maths practice features, HSC worked solutions, practise by topic, custom HSC paper, weak area tracking, AI maths tutor"
         jsonLd={[courseLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }])]}
         css={SITE_CSS + TOUR_CSS + PAGE_CSS}
       />
