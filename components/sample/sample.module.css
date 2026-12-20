@@ -6,7 +6,6 @@
   position: relative;
   isolation: isolate;
   padding: clamp(56px, 7vw, 100px) 24px;
-  background: radial-gradient(ellipse at 50% 52%, #24204c, transparent 68%);
   text-align: left;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 16px;
@@ -35,13 +34,10 @@
 }
 .frame {
   background: #fff;
-  border-radius: 26px;
+  border-radius: 16px;
   max-width: 1016px;
   margin: auto;
   scroll-margin-top: 94px;
-  box-shadow:
-    0 0 0 7px #ffffff15,
-    0 35px 80px -36px #000a;
   outline: none;
   overflow: hidden;
 }
@@ -565,7 +561,7 @@
     font-size: 15px;
   }
   .frame {
-    border-radius: 20px;
+    border-radius: 14px;
     scroll-margin-top: 82px;
   }
   .split {

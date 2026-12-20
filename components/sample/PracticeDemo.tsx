@@ -505,7 +505,13 @@ function Worksheet({
   );
 }
 
-export default function PracticeDemo({ initialSection = 'Practise' }: { initialSection?: Section }) {
+export default function PracticeDemo({
+  initialSection = 'Practise',
+  showIntro = true,
+}: {
+  initialSection?: Section;
+  showIntro?: boolean;
+}) {
   const started = useRef(false);
   function begin() {
     if (!started.current) {
@@ -630,7 +636,7 @@ export default function PracticeDemo({ initialSection = 'Practise' }: { initialS
       : 'interactive_sample';
   return (
     <section className={s.demo} aria-labelledby="sample-title">
-      <div className={s.intro}>
+      <div className={showIntro ? s.intro : "sr-only"}>
         <h2 id="sample-title">
           {initialSection === 'Timed exam' ? 'Get used to the clock.' : 'Let’s do one together.'}
         </h2>

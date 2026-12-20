@@ -16,28 +16,28 @@ const thoughts = [
   {
     thought: 'It makes sense in class. Then I go blank.',
     reply:
-      'You can follow every line on the board. Then the numbers change in trials and you don’t know how to start. Try just the first line here. Isaac can give you a clue if you need one.',
+      'In the exam, the diagram’s the other way round and suddenly you’re stuck. Try the triangle below. Ask Isaac for a clue, then write the first line yourself.',
     href: '#features',
     action: 'Try a hint with Isaac',
   },
   {
     thought: 'Everyone’s done more papers than me.',
     reply:
-      'It’s hard to open the group chat and see “just finished my fifth paper”. Try picking one question you’ve been putting off. Getting that one to make sense is a good night’s work.',
+      'Someone in the group chat just finished their fifth paper. You’ve still got that one question circled from yesterday. Working that one out on your own tonight counts too.',
     href: '#features',
     action: 'Try one question',
   },
   {
     thought: 'I studied so hard. How did I still get that mark?',
     reply:
-      'It hurts to put in the hours and still feel disappointed. When you’re ready, look at one question from your paper. Find the first line where your working went a different way. That’s where to start next time.',
+      'Put the score aside for a minute. Find a question you thought you’d nailed and compare your working with the solution. Which line went differently?',
     href: '/hsc-maths-topic-questions/',
     action: 'Find a question on that topic',
   },
   {
     thought: 'I know the maths. I keep running out of time.',
     reply:
-      'Try three questions with the clock on. Practise making one decision early. If you’re stuck, move on and come back to it. Afterwards, see which question took the most thought.',
+      'Try three questions in 90 seconds. If one takes too long, skip it and come back. Getting comfortable with that decision takes practice too.',
     href: '/hsc-maths-mock-exams/',
     action: 'Try the 90-second challenge',
   },
@@ -142,6 +142,50 @@ function StudyNight() {
   );
 }
 
+function MarkedAnswer() {
+  return (
+    <figure className={h.answer}>
+      <figcaption>
+        Mathematics Advanced <span>Sample working</span>
+      </figcaption>
+      <p>
+        Find the <em>coordinates</em> of the turning point on <span>y = x² − 6x + 5.</span>
+      </p>
+      <div className={h.working}>
+        <div>y′ = 2x − 6</div>
+        <div>2x − 6 = 0</div>
+        <div>
+          x = 3
+          <svg aria-label="Correct so far" role="img" width="32" height="26" viewBox="0 0 32 26">
+            <path d="M2 14q3 2 7 9Q17 9 30 2" />
+          </svg>
+        </div>
+      </div>
+      <details>
+        <summary>
+          <span>What’s missing?</span>
+          <span>Hide the last step</span>
+          <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <div className={h.annotation}>
+          <p>
+            You need both coordinates. Put 3 back into the original equation to find <i>y</i>.
+          </p>
+          <div>y = 3² − 6(3) + 5 = −4</div>
+          <div>
+            <span>
+              (3, −4)
+              <svg aria-hidden="true" viewBox="0 0 100 44" preserveAspectRatio="none">
+                <path pathLength="1" d="M76 4C54 -1 3 5 3 24C3 47 95 45 97 20Q97 2 62 2" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </details>
+    </figure>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -204,7 +248,7 @@ export default function Home() {
                 <h2>
                   You’ve put in the hours.
                   <br />
-                  <em>So why doesn’t it feel like enough?</em>
+                  <em>Why doesn’t it feel like enough?</em>
                 </h2>
                 {thoughts.map(({ thought, reply, href, action }, i) => (
                   <details key={thought} name="thoughts" open={i === 0}>
@@ -231,22 +275,19 @@ export default function Home() {
       <IsaacAtNight />
       <PaperSheet>
         <section className={h.trust}>
-          <div className={h.desk}>
-            <Image
-              src="/social-desk.jpg"
-              alt="Checking working on a practice paper with a green pen"
-              fill
-              sizes="(max-width: 760px) 94vw, 470px"
-            />
-          </div>
-          <div>
+          <div className={h.exampleIntro}>
             <h2>
-              Practice that feels like <em>the real exam.</em>
+              You got <em>x</em> right. <br />
+              Where did the mark go?
             </h2>
             <p>
-              Choose a paper for the 2027 NSW HSC syllabus. Work through it on paper, then check each line
-              against the worked solutions. You can also practise one topic at a time.
+              Read the question again, then check the last line. Each HSC-style practice paper comes with
+              worked solutions so you can see where you stopped short.
             </p>
+          </div>
+          <MarkedAnswer />
+          <div className={h.courseList}>
+            <h3>Explore the 2027 HSC maths courses</h3>
             <div className={h.guides}>
               {courseIds.map((id) => {
                 const c = courses[id];
@@ -263,7 +304,6 @@ export default function Home() {
                 );
               })}
             </div>
-            <small>Free during early access. No credit card required.</small>
           </div>
         </section>
         <section className={s.faq} id="faq">
@@ -290,10 +330,7 @@ export default function Home() {
           <br />
           <em>knowing where to start.</em>
         </h2>
-        <p>
-          Start with one question tonight. Create a free account to keep your progress and come back to it
-          tomorrow.
-        </p>
+        <p>Start a paper tonight. Your free account saves your place for tomorrow.</p>
         <SignupLink location="close_cta" className="btn-primary">
           Create my free account <ArrowRight size={17} />
         </SignupLink>

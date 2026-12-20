@@ -82,12 +82,10 @@ export default function AboutPage() {
         css={SITE_CSS + TOUR_CSS + PAGE_CSS}
       />
 
+      <SiteNav />
       <div className="night">
-        <SiteNav />
-
         {/* HERO */}
         <header className="page-hero">
-          <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" variants={containerVariant} initial={false} animate="visible">
             <motion.h1 variants={itemVariant} className="page-hero-title">We built the tool we wish we&apos;d had.</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">For the student who nods along in class, gets home, opens the same question and has no idea what to write. We know that feeling.</motion.p>
@@ -156,8 +154,8 @@ export default function AboutPage() {
           <div className="cta-band-inner">
             <h2 className="cta-band-title">Be part of how it gets built.</h2>
             <p className="cta-band-sub">PracticePapers.io is in beta and free for HSC students right now. Join in, and your feedback shapes what we build next.</p>
-            <SignupLink location="about_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
-            <p className="cta-band-micro">No credit card. No catch.</p>
+            <SignupLink location="about_cta" className="btn-white">Start practising free</SignupLink>
+            <p className="cta-band-micro">Free during early access. No credit card required.</p>
           </div>
         </section>
 

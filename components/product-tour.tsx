@@ -381,13 +381,13 @@ const MARK_PILLS = [
 function MarkingScene({ active }: { active: boolean }) {
   const { step, reduce } = useCues(active, [1300, 1800, 4300], 9500);
   const marked = step >= 2;
-  const score = marked ? 74 : 72;
+  const score = marked ? 84 : 82;
   const showWeak = step >= 3;
-  const tone = score >= 70 ? '#F59E0B' : '#F97316';
+  const tone = '#12815c';
   const weak = [
     { t: 'Trigonometric Functions', p: 38, c: '#C0533F', meta: '3 correct · 1 partial · 4 wrong · Advanced' },
-    { t: 'Geometric Series', p: 50, c: '#C08229', meta: '5 correct · 2 partial · 3 wrong · Advanced' },
     { t: 'Inverse Trigonometric Functions', p: 44, c: '#C08229', meta: '4 correct · 3 partial · 2 wrong · Ext 1' },
+    { t: 'Geometric Series', p: 50, c: '#C08229', meta: '5 correct · 2 partial · 3 wrong · Advanced' },
     { t: 'Differentiation', p: 85, c: '#2F8F5B', meta: '11 correct · 1 partial · 1 wrong · Advanced' },
   ];
   return (
@@ -407,7 +407,7 @@ function MarkingScene({ active }: { active: boolean }) {
                   <p className="font-mono text-[20px] font-semibold tabular-nums" style={{ color: tone }}><Ticker value={score} />%</p>
                   <AnimatePresence mode="wait">
                     <motion.p key={score} className="text-[10px] font-medium text-zinc-700" initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}>
-                      {score >= 70 ? 'Great effort, nearly there.' : 'Solid start. Keep practising.'}
+                      {marked ? 'Part (b) marked' : 'Mark your working'}
                     </motion.p>
                   </AnimatePresence>
                 </div>
@@ -674,7 +674,7 @@ function BuilderScene({ active }: { active: boolean }) {
                 <motion.div key={n} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-zinc-900/[0.06]" style={{ boxShadow: CARD_SHADOW }}
                   initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: EASE }}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white">{n}</span>
-                  <p className="flex-1 truncate text-[11px] text-zinc-800" style={{ fontFamily: i % 2 ? undefined : undefined }}>{q}</p>
+                  <p className="flex-1 truncate text-[11px] text-zinc-800">{q}</p>
                   <span className="rounded-full px-1.5 py-0.5 text-[8px] text-zinc-600 ring-1 ring-zinc-200">{m}</span>
                   <span className="rounded-full bg-white px-2 py-1 text-[9px] font-medium text-zinc-900 ring-1 ring-zinc-200">Show solution</span>
                 </motion.div>
@@ -703,13 +703,7 @@ function BuilderScene({ active }: { active: boolean }) {
 
 /* --------------------------- device + tour -------------------------- */
 
-const SCENES = [
-  { url: 'practicepapers.io', Comp: DashboardScene },
-  { url: 'practicepapers.io/papers/advanced-01', Comp: SolutionScene },
-  { url: 'practicepapers.io/papers/advanced-01#solutions', Comp: MarkingScene },
-  { url: 'practicepapers.io/papers/advanced-01#solutions', Comp: IsaacScene },
-  { url: 'practicepapers.io/topics', Comp: BuilderScene },
-];
+const SCENES = [DashboardScene, SolutionScene, MarkingScene, IsaacScene, BuilderScene];
 
 function useFit(ref: React.RefObject<HTMLDivElement | null>) {
   const [scale, setScale] = useState(1);
@@ -726,7 +720,7 @@ function useFit(ref: React.RefObject<HTMLDivElement | null>) {
 // Mount only the selected final frame. Keeping this a separate tree also
 // cancels in-flight springs and layout animations on a preference change.
 function StillScene({ index }: { index: number }) {
-  const { Comp } = SCENES[index];
+  const Comp = SCENES[index];
   return (
     <MotionConfig isStatic>
       <Comp active />
@@ -734,54 +728,21 @@ function StillScene({ index }: { index: number }) {
   );
 }
 
-function Device({ index }: { index: number }) {
+export function SceneScreen({ index }: { index: number }) {
   const reduce = useReducedMotion();
   const fitRef = useRef<HTMLDivElement>(null);
   const scale = useFit(fitRef);
-  const { url, Comp } = SCENES[index];
+  const Comp = SCENES[index];
   const inView = useInView(fitRef, { amount: 0.3 });
   return (
     <div className="tour-device">
-      <div className="tour-glow" aria-hidden />
-      <div className="tour-frame">
-        <div className="tour-chrome">
-          <span className="tour-dots"><i /><i /><i /></span>
-          {reduce ? <span className="tour-url">{url}</span> : (
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span key={url} className="tour-url" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>{url}</motion.span>
-            </AnimatePresence>
-          )}
-        </div>
-        <div ref={fitRef} className="relative w-full overflow-hidden bg-[#F8F7F4]" style={{ aspectRatio: W / H, fontFamily: "'Outfit', 'Inter', sans-serif", letterSpacing: '0.01em' }}>
-          <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            {reduce
-              ? <StillScene key={index} index={index} />
-              : <motion.div key={index} className="absolute inset-0" initial={{ opacity: 0.75 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: EASE }}>
-                  <Comp active={inView} />
-                </motion.div>}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function SceneScreen({ index }: { index: number }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.5 });
-  const fitRef = useRef<HTMLDivElement>(null);
-  const scale = useFit(fitRef);
-  const { url, Comp } = SCENES[index];
-  return (
-    <div ref={ref} className="tour-device">
-      <div className="tour-glow" aria-hidden />
-      <div className="tour-frame">
-        <div className="tour-chrome"><span className="tour-dots"><i /><i /><i /></span><span className="tour-url">{url}</span></div>
-        <div ref={fitRef} className="relative w-full overflow-hidden bg-[#F8F7F4]" style={{ aspectRatio: W / H, fontFamily: "'Outfit', 'Inter', sans-serif", letterSpacing: '0.01em' }}>
-          <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            {reduce ? <StillScene key={index} index={index} /> : <Comp active={inView} />}
-          </div>
+      <div ref={fitRef} className="tour-frame" style={{ aspectRatio: W / H }}>
+        <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
+          {reduce
+            ? <StillScene key={index} index={index} />
+            : <motion.div key={index} className="absolute inset-0" initial={{ opacity: 0.75 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: EASE }}>
+                <Comp active={inView} />
+              </motion.div>}
         </div>
       </div>
     </div>
@@ -848,13 +809,13 @@ export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; sce
   }, []);
   return (
     <>
-      {/* Desktop: sticky lit screen, copy scrolls past it */}
+      {/* Desktop: sticky screen, copy scrolls past it */}
       <div className="tour-desktop">
         <div ref={copy} className="tour-copy">
           {chapters.map((c, i) => (
             <motion.div key={i} className="tour-step"
               animate={{ opacity: reduce || active === i ? 1 : 0.72 }} transition={{ duration: reduce ? 0.15 : 0.4 }}>
-              <div className="tour-rail" aria-hidden><span data-on={active === i} /></div>
+              <span className="tour-count" aria-hidden data-on={active === i}>{i + 1} / {chapters.length}</span>
               <h3 className="feature-copy-headline">{c.title}</h3>
               <div className="feature-copy-body">{c.body}</div>
             </motion.div>
@@ -862,10 +823,7 @@ export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; sce
         </div>
         <div className="tour-stage" aria-hidden="true">
           <div className="tour-sticky">
-            <Device index={sceneFor(active)} />
-            <div className="tour-progress" aria-hidden>
-              {chapters.map((_, i) => <span key={i} data-on={active === i} />)}
-            </div>
+            <SceneScreen index={sceneFor(active)} />
           </div>
         </div>
       </div>
@@ -901,7 +859,7 @@ export function ProductShowcase() {
   }, [index, inView, reduce]);
   return (
     <div ref={ref}>
-      <Device index={index} />
+      <SceneScreen index={index} />
       <div className="tour-progress">
         {SCENES.map((_, i) => (
           <button key={i} type="button" aria-label={`Show scene ${i + 1}`} aria-pressed={index === i} onClick={() => setIndex(i)}>
@@ -918,43 +876,28 @@ export const TOUR_CSS = `
   .feature-copy-body { font-size: 16px; color: #B4B4C3; line-height: 1.8; max-width: 60ch; }
   .tour-desktop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; max-width: 1280px; margin: 0 auto; }
   .tour-copy { position: relative; padding: 8vh 0 24vh; }
-  .tour-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding-left: 28px; }
-  .tour-rail { position: absolute; left: 0; top: 50%; height: 120px; width: 2px; transform: translateY(-50%); background: rgba(199, 210, 254, 0.12); border-radius: 2px; overflow: hidden; }
-  .tour-rail span { display: block; width: 100%; height: 100%; background: #818CF8; transform-origin: top; }
+  .tour-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .tour-count { font: italic 22px/1.2 var(--pp-serif); color: #b7b6b3; margin-bottom: 12px; }
+  .tour-count[data-on="true"] { color: var(--pp-stock); }
   .tour-stage { position: relative; }
   .tour-sticky { position: sticky; top: calc(50vh - 280px); padding: 40px 0; }
   .tour-device { position: relative; }
-  .tour-glow {
-    position: absolute; inset: 8% -6% -14% -6%; z-index: 0; pointer-events: none;
-    background: radial-gradient(60% 55% at 50% 45%, rgba(248, 247, 244, 0.22) 0%, rgba(129, 140, 248, 0.20) 38%, rgba(79, 70, 229, 0) 72%);
-    filter: blur(40px);
-  }
   .tour-frame {
-    position: relative; z-index: 1; border-radius: 18px; overflow: hidden;
-    background: #111118; padding: 0 6px 6px;
-    box-shadow: 0 0 0 1px rgba(199, 210, 254, 0.14), 0 60px 120px -40px rgba(0, 0, 0, 0.95), 0 0 80px -20px rgba(129, 140, 248, 0.35);
+    position: relative; overflow: hidden; border-radius: 14px;
+    background: #f8f7f4; font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: .01em;
+    box-shadow: 0 16px 40px -20px #0008;
   }
-  .tour-frame > div:last-child { border-radius: 12px; }
-  .tour-chrome { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px; }
-  .tour-dots { display: flex; gap: 6px; }
-  .tour-dots i { width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); display: block; }
-  .tour-url { flex: 1; text-align: center; font-size: 11px; color: #8C8C9E; background: rgba(255, 255, 255, 0.05); border-radius: 999px; padding: 4px 12px; margin-right: 48px; }
   .tour-progress { display: flex; gap: 6px; justify-content: center; margin-top: 28px; }
   .tour-progress button { display: grid; place-items: center; padding: 0; width: 32px; height: 32px; cursor: pointer; }
   .tour-progress span { width: 28px; height: 4px; background: #A5B4FC; display: block; clip-path: inset(0 10px round 4px); opacity: .35; }
   .tour-progress span[data-on="true"] { clip-path: inset(0 round 4px); opacity: 1; }
-  .tour-rail span[data-on="false"] { transform: scaleY(0); }
   @media (prefers-reduced-motion: no-preference) {
     .tour-progress span { transition: clip-path 200ms cubic-bezier(.23,1,.32,1), opacity 160ms ease; }
-    .tour-rail span { transition: transform 240ms cubic-bezier(.23,1,.32,1); }
   }
   .tour-mobile { display: none; }
   @media (max-width: 1023px) {
     .tour-desktop { display: none; }
     .tour-mobile { display: flex; flex-direction: column; gap: 96px; }
     .tour-mobile-step .tour-device { margin: 32px -14px 0; }
-    .tour-frame { border-radius: 14px; padding: 0 4px 4px; }
-    .tour-chrome { height: 28px; }
-    .tour-url { font-size: 9px; margin-right: 24px; }
   }
 `;

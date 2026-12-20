@@ -73,22 +73,20 @@ export default function FeaturesPage() {
         css={SITE_CSS + TOUR_CSS + PAGE_CSS}
       />
 
+      <SiteNav />
       <div className="night">
-        <SiteNav />
-
         {/* Try the product before creating an account. */}
         <header className="page-hero" style={{paddingBottom:0}}>
-          <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" variants={containerVariant} initial={false} animate="visible">
             <motion.h1 variants={itemVariant} className="page-hero-title">Stuck on the same step again?</motion.h1>
-            <motion.p variants={itemVariant} className="page-hero-sub">Ask Isaac for a clue, have a go yourself and check each line. When you feel ready, put the clock on.</motion.p>
+            <motion.p variants={itemVariant} className="page-hero-sub">Try a Maths Advanced question below, no sign-up needed. Ask Isaac for a clue or see how you go with the clock on.</motion.p>
             <motion.div variants={itemVariant}>
               <SignupLink location="features_hero" className="btn-primary">Start practising free</SignupLink>
-              <a href="#features" style={{display:"block",marginTop:14,textDecoration:"underline"}}>Try a sample first</a>
+              <a href="#features" style={{display:"block",marginTop:14,textDecoration:"underline"}}>Try a question</a>
             </motion.div>
           </motion.div>
         </header>
-        <PracticeDemo />
+        <PracticeDemo showIntro={false} />
       </div>
 
       {/* FEATURE GRID — on paper */}
@@ -133,8 +131,8 @@ export default function FeaturesPage() {
           <div className="cta-band-inner">
             <h2 className="cta-band-title">Give that question another go.</h2>
             <p className="cta-band-sub">Keep your progress as you work through HSC maths papers at your own pace.</p>
-            <SignupLink location="features_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
-            <p className="cta-band-micro">No credit card. No catch.</p>
+            <SignupLink location="features_cta" className="btn-white">Start practising free</SignupLink>
+            <p className="cta-band-micro">Free during early access. No credit card required.</p>
           </div>
         </section>
 

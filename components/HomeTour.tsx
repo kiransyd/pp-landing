@@ -89,38 +89,38 @@ export function HomeTour() {
         <h2 id="tour-title">
           What do I practise <em>tomorrow?</em>
         </h2>
-        <p>Here’s how a free account helps you decide. Follow Anika’s example.</p>
+        <p>Take Anika’s example. She’s just scored 84%. Should she sit another full paper?</p>
       </div>
       <ProductTour
         scenes={[0, 2, 4]}
         chapters={[
           {
             mobileScene: <PocketScene index={0} />,
-            title: 'Know exactly where you stand.',
+            title: 'Am I getting better?',
             body: (
               <p>
-                Anika wants to know if those evenings at her desk are paying off. Her dashboard puts her last
-                six attempts side by side so she can see what’s changed.
+                That drop from 63% to 60% felt like going backwards. Look at all six papers together and you
+                can see how far Anika’s come.
               </p>
             ),
           },
           {
             mobileScene: <PocketScene index={2} />,
-            title: 'See what’s costing you marks.',
+            title: 'Where did I lose marks?',
             body: (
               <p>
-                When she marks her papers, a pattern emerges. She’s getting 11 out of 13 right in
-                differentiation, but only 3 out of 8 in trig. That’s where she’ll start.
+                Across those papers, Anika got 11 out of 13 right in differentiation and just 3 out of 8 in
+                trig. That’s easy to miss when you’re only looking at the total.
               </p>
             ),
           },
           {
             mobileScene: <PocketScene index={4} />,
-            title: 'Make tomorrow’s practice count.',
+            title: 'Can I just do the trig?',
             body: (
               <p>
-                Anika builds a paper with trig and a little calculus. You can choose your own mix, right down
-                to the topics you want another go at.
+                Yes. Pick trigonometry on its own, or mix in some calculus like Anika did. She’s got 12
+                questions to try tomorrow.
               </p>
             ),
           },
@@ -166,8 +166,8 @@ export function IsaacAtNight() {
           A maths tutor who’s awake <em>at 11pm.</em>
         </h2>
         <p>
-          It’s the line everyone else seemed to get straight away. Ask Isaac, your AI tutor, to slow down, go
-          over that line again or explain it in your language.
+          The teacher’s moved on. You’re still wondering why the 4 in that triangle can’t be the height. Ask
+          Isaac, your AI tutor, to explain that bit again in your language.
         </p>
         <Link href="/isaac/">
           More about Isaac <ArrowRight size={16} />
