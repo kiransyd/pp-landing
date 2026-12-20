@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import Image from 'next/image';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Pause, Play } from 'lucide-react';
 import { Seo, SITE_CSS, SiteNav, SiteFooter, SITE_URL } from '@/components/site-chrome';
 import { SignupLink } from '@/components/signup-link';
 import { courseIds, courses, courseLink, type Course } from '@/lib/study';
@@ -67,6 +68,74 @@ const faqs = [
   ],
 ];
 
+function StudyNight() {
+  const reduce = useReducedMotion();
+  const film = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const video = film.current;
+    if (!video) {
+      setStarted(false);
+      return;
+    }
+    let visible = false;
+    function sync() {
+      if (!video) return;
+      if (visible && !document.hidden && !paused) {
+        void video.play().catch(() => {
+          // Autoplay can be blocked by low-power mode. Keep the poster visible.
+          if (video === film.current && visible && !document.hidden) setPaused(true);
+        });
+      } else video.pause();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      visible = false;
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      video.pause();
+    };
+  }, [reduce, paused]);
+
+  return (
+    <>
+      <div className={s.night} aria-hidden="true">
+        <Image src="/hero-poster.jpg" width={1924} height={1076} alt="" priority unoptimized />
+        {!reduce && (
+          <video
+            ref={film}
+            src="/study-night.mp4"
+            playsInline
+            muted
+            loop
+            preload="none"
+            onPlaying={() => setStarted(true)}
+            onError={() => setStarted(false)}
+            data-playing={started}
+          />
+        )}
+      </div>
+      {!reduce && started && (
+        <button
+          type="button"
+          className={s.filmControl}
+          aria-label={paused ? 'Play background animation' : 'Pause background animation'}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <Play size={16} /> : <Pause size={16} />}
+        </button>
+      )}
+    </>
+  );
+}
+
 export default function Home() {
   const [course, setCourse] = useState<Course>('advanced');
   const current = courses[course];
@@ -120,12 +189,7 @@ export default function Home() {
             </div>
             <small>Free during early access. No credit card required.</small>
           </div>
-          <div className={s.night} aria-hidden="true">
-            <Image src="/hero-poster.jpg" width={1924} height={1076} alt="" priority unoptimized />
-            <i />
-            <i />
-            <i />
-          </div>
+          <StudyNight />
         </div>
       </header>
 

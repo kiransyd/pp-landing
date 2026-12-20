@@ -33,7 +33,7 @@
   left: 23%;
   pointer-events: none;
   mask-image:
-    linear-gradient(90deg, transparent 1%, black 34%, black 89%, transparent),
+    linear-gradient(90deg, transparent 18%, black 36%, black 89%, transparent),
     linear-gradient(transparent, black 25%);
   mask-composite: intersect;
 }
@@ -42,34 +42,55 @@
   width: 100%;
   height: auto;
 }
-.night i {
+.night video {
   position: absolute;
-  width: 42px;
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, white, #ffe4ac77 22%, transparent);
-  left: 58%;
-  top: 34%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
+  transition: opacity 480ms ease-out;
 }
-.night i:nth-of-type(2) {
-  top: 64%;
-  left: 32%;
-  animation-delay: 0.95s;
+.night video[data-playing='true'] {
+  opacity: 1;
 }
-.night i:nth-of-type(3) {
-  top: 70%;
-  left: 66%;
-  animation-delay: 1.8s;
+.filmControl {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff54;
+  background: #040509aa;
+  color: white;
+  cursor: pointer;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .night i {
-    animation: light 2.3s ease-in-out;
+.filmControl:hover {
+  background: #040509e0;
+}
+@media (max-width: 960px) {
+  .night {
+    mask-image: linear-gradient(transparent 29%, black 37%);
   }
 }
-@keyframes light {
-  50% {
-    opacity: 0.9;
-    transform: scale(1.45);
+@media (prefers-reduced-motion: no-preference) {
+  .hero .pitch > :is(h1, p, .actions, small) {
+    animation: arrive 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero .pitch > p {
+    animation-delay: 90ms;
+  }
+  .hero .pitch > :is(.actions, small) {
+    animation-delay: 150ms;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.45;
+    transform: translateY(12px);
   }
 }
 .courses {
@@ -694,7 +715,7 @@
   .night {
     width: 160%;
     left: -32%;
-    margin-top: -33%;
+    margin-top: -29%;
   }
   .thoughts h2 {
     margin-bottom: 20px;
