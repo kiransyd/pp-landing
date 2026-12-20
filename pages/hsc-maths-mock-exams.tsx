@@ -7,7 +7,7 @@ export default function Guide() {
     <StudyPage
       title="HSC maths mock exams"
       path="/hsc-maths-mock-exams/"
-      lead="Try a short Advanced challenge with three questions in 90 seconds. Create an account to sit full timed practice papers and review your marks."
+      lead="Do you finish at home but run out of time in the exam? Start small with three Advanced questions in 90 seconds. Afterwards, you can take as long as you like to review."
       action={
         <a className={s.secondary} href="#features">
           Try the sample

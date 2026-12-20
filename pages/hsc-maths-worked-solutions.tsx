@@ -9,7 +9,7 @@ export default function Guide() {
     <StudyPage
       title="HSC maths worked solutions"
       path="/hsc-maths-worked-solutions/"
-      lead="Check the working for six Advanced sample questions on triangle area, stationary points and conditional probability."
+      lead="Got a different answer? Compare one line at a time across six Advanced questions on triangle area, stationary points and probability."
     >
       <Link href="/#features">Try the questions first</Link>
       {questions.map((q, i) => (

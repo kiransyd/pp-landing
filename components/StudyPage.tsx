@@ -74,11 +74,11 @@ export function StudyPage({
         <div className={s.lesson}>{children}</div>
       </article>
       <section className={s.close}>
-        <h2>{standard ? 'Get ready for Standard 2.' : 'What will you practise next?'}</h2>
+        <h2>{standard ? 'Get ready for Standard 2.' : 'One question is a good start.'}</h2>
         <p>
           {standard
             ? 'Choose Standard 2 during setup to hear when papers are ready.'
-            : 'Create your account to practise full papers and track new marks across sessions.'}
+            : 'Start a paper at your own pace. Your account keeps track of the topics you want to come back to.'}
         </p>
         <SignupLink location="guide_end" className="btn-primary">
           Create a free account <ArrowRight size={16} />

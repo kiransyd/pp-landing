@@ -8,7 +8,7 @@ export default function Guide() {
     <StudyPage
       title="HSC maths questions by topic"
       path="/hsc-maths-topic-questions/"
-      lead="Choose a skill, work through an example and attempt a second question. Each topic includes a common mistake to check."
+      lead="Remember that question you left blank in trials? Find the topic here. Work through one example, then give a similar question a go."
     >
       <h2>What do you want to work on?</h2>
       {Object.entries(lessons).map(([key, item]) => (

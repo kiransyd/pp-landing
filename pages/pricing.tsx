@@ -120,8 +120,8 @@ export default function PricingPage() {
           <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" initial={false} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <span className="hero-badge liquid-glass">Free during early access</span>
-            <h1 className="page-hero-title">Simple pricing. No surprises.</h1>
-            <p className="page-hero-sub">PracticePapers is free while we&apos;re in early access. No per-paper fees, no upsells, no dark patterns. Premium plans arrive in early 2027, and you&apos;ll hear about them first.</p>
+            <h1 className="page-hero-title">How much will this cost?</h1>
+            <p className="page-hero-sub">You can use every paper, worked solution and Isaac hint for free during early access. You won’t need a card to get started. We’ll let you know before paid plans arrive.</p>
           </motion.div>
         </header>
       </div>

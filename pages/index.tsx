@@ -1,12 +1,44 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Seo, SITE_CSS, SiteNav, SiteFooter, SITE_URL } from '@/components/site-chrome';
 import { SignupLink } from '@/components/signup-link';
 import { courseIds, courses, courseLink, type Course } from '@/lib/study';
 import { MathSketch } from '@/components/MathSketch';
 import PracticeDemo from '@/components/sample/PracticeDemo';
 import s from '@/components/study.module.css';
+
+const thoughts = [
+  {
+    thought: 'Everyone’s done more papers than me.',
+    reply:
+      'It’s hard to open the group chat and see “just finished my fifth paper”. Try picking one question you’ve been putting off. Getting that one to make sense is a good night’s work.',
+    href: '#features',
+    action: 'Try one question',
+  },
+  {
+    thought: 'It makes sense in class. Then I go blank.',
+    reply:
+      'It’s easier when someone else writes the first line. Ask Isaac for just a clue, write the next line yourself, then try a similar question with the working hidden.',
+    href: '/isaac/',
+    action: 'Try a hint with Isaac',
+  },
+  {
+    thought: 'I studied so hard. How did I still get that mark?',
+    reply:
+      'It hurts to put in the hours and still feel disappointed. When you’re ready, look at one question from your paper. Find the first line where your working went a different way. That’s where to start next time.',
+    href: '/hsc-maths-topic-questions/',
+    action: 'Find a question on that topic',
+  },
+  {
+    thought: 'I know the maths. I keep running out of time.',
+    reply:
+      'Try three questions with the clock on. Practise making one decision early. If you’re stuck, move on and come back to it. Afterwards, see which question took the most thought.',
+    href: '/hsc-maths-mock-exams/',
+    action: 'Try the 90-second challenge',
+  },
+];
 
 const faqs = [
   [
@@ -67,16 +99,16 @@ export default function Home() {
         ]}
       />
       <SiteNav />
-      <section className={s.hero}>
+      <header className={s.hero}>
         <div className={s.heroInner}>
           <div className={s.pitch}>
             <div className={s.eyebrow}>NSW HSC Maths · Years 11 &amp; 12</div>
             <h1>
-              HSC maths practice. <em>Know what to fix next.</em>
+              You turn the page.<em>“I know this one.”</em>
             </h1>
             <p>
-              Try a timed paper. Check your working line by line. Ask Isaac about the step that cost you a
-              mark.
+              Try the question you’d usually skip. Practise with HSC maths papers, worked solutions and a hint
+              from Isaac when you need one.
             </p>
             <div className={s.actions}>
               <SignupLink location="hero" className="btn-primary">
@@ -87,6 +119,58 @@ export default function Home() {
               </a>
             </div>
             <small>Free during early access. No credit card required.</small>
+          </div>
+          <div className={s.night} aria-hidden="true">
+            <Image src="/hero-poster.jpg" width={1924} height={1076} alt="" priority unoptimized />
+            <i />
+            <i />
+            <i />
+          </div>
+        </div>
+      </header>
+
+      <section className={s.paper}>
+        <div className={s.wrap}>
+          <div className={s.story}>
+            <div className={s.portrait}>
+              <Image src="/student.jpeg" alt="" fill sizes="(max-width: 960px) 94vw, 1000px" />
+            </div>
+            <div className={`${s.thoughts} ph-no-capture`}>
+              <h2>What’s on your mind?</h2>
+              {thoughts.map(({ thought, reply, href, action }, i) => (
+                <details key={thought} name="thoughts" open={i === 0}>
+                  <summary>
+                    {thought}
+                    <ChevronDown size={20} aria-hidden="true" />
+                  </summary>
+                  <p>{reply}</p>
+                  <Link href={href}>
+                    {action} <ArrowRight size={16} />
+                  </Link>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <PracticeDemo />
+      <section className={s.courses}>
+        <div className={s.heroInner}>
+          <div className={s.pitch}>
+            <h2>
+              “Can you show me <em>why?</em>”
+            </h2>
+            <p>
+              Sometimes the class moves on while you’re still trying to picture it. Take your time here. Pick
+              your course and move the slider to see what changes.
+            </p>
+            <p>
+              In a practice paper, you can ask Isaac to explain the same step another way. As many times as
+              you need.
+            </p>
+            <SignupLink location="course_demo" className="btn-primary">
+              Start practising free <ArrowRight size={17} />
+            </SignupLink>
           </div>
           <div className={s.board}>
             <div role="group" aria-label="Explore your course" className={s.switcher}>
@@ -105,93 +189,9 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <section className={s.paper}>
-        <div className={s.wrap}>
-          <div className={s.story}>
-            <div>
-              <div className={s.eyebrow}>From your first attempt to your next one</div>
-              <h2>
-                One small slip.
-                <br />A different answer.
-              </h2>
-              <p>
-                It’s easy to use the sloping side of a triangle as its height. See how a tutor would mark that
-                line, then try the question yourself.
-              </p>
-              <Link href="/isaac/">
-                See how Isaac explains it <ArrowRight size={16} />
-              </Link>
-            </div>
-            <div className={s.notebook}>
-              <div className={s.noteLabel}>Advanced &nbsp; / &nbsp; Trigonometry</div>
-              <div className={s.working}>
-                <svg
-                  viewBox="0 0 192 155"
-                  role="img"
-                  aria-label="Triangle with sides of 7 and 4 centimetres and an included angle of 60 degrees. The height is perpendicular to the base."
-                >
-                  <path d="M16 109L60 32L170 109Z" fill="#e6e6ff" stroke="#4338ca" strokeWidth="2.5" />
-                  <path
-                    d="M60 32V109m0 -10h10v10"
-                    fill="none"
-                    stroke="#008158"
-                    strokeWidth="2.5"
-                    strokeDasharray="5 3"
-                  />
-                  <text x="20" y="58">
-                    4
-                  </text>
-                  <text x="86" y="132">
-                    7
-                  </text>
-                  <text x="35" y="102" fontSize="13">
-                    60°
-                  </text>
-                  <text x="68" y="90" fill="#008158">
-                    h
-                  </text>
-                </svg>
-                <div>
-                  <del>A = ½ × 7 × 4</del>
-                  <span>h = 4 sin 60°</span>
-                  <strong>
-                    A = 7√3 cm² <Check size={21} />
-                  </strong>
-                </div>
-              </div>
-              <div className={s.comment}>Use the perpendicular height here.</div>
-            </div>
-          </div>
-          <div className={s.reasons}>
-            <div>
-              <b>01</b>
-              <h3>Choose your paper</h3>
-              <p>
-                Practise Advanced, Extension 1 or Extension 2. Build a timed mock exam from the topics you
-                choose.
-              </p>
-            </div>
-            <div>
-              <b>02</b>
-              <h3>Find the missed step</h3>
-              <p>
-                Compare your method with a worked solution. Ask Isaac for a clue or a different explanation.
-              </p>
-            </div>
-            <div>
-              <b>03</b>
-              <h3>Know what to redo</h3>
-              <p>See which topics need work. Build a worksheet from tricky questions and try them again.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <PracticeDemo />
       <section className={s.faq} id="faq">
         <div className={s.wrap}>
-          <div className={s.eyebrow}>Before you start</div>
-          <h2>Questions, answered.</h2>
+          <h2>Before you start</h2>
           {faqs.map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>
@@ -205,9 +205,17 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className={s.close}>
-        <h2>Ready for your first paper?</h2>
-        <p>Choose your course and start tracking your progress.</p>
+      <section className={`${s.close} ${s.hall}`}>
+        <Image src="/examhall.jpeg" alt="" fill sizes="100vw" />
+        <h2>
+          Imagine sitting here,
+          <br />
+          <em>knowing where to start.</em>
+        </h2>
+        <p>
+          Start with one question tonight. Create a free account to keep your progress and come back to it
+          tomorrow.
+        </p>
         <SignupLink location="close_cta" className="btn-primary">
           Create my free account <ArrowRight size={17} />
         </SignupLink>

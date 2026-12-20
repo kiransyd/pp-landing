@@ -5,7 +5,7 @@ export const courses = {
     hours: '3 hours',
     marks: 100,
     first: 10,
-    lead: 'Work through functions, calculus and probability. Check each line of your working and revisit the topics costing you marks.',
+    lead: 'You followed the calculus example in class. Can you start a fresh one on your own? Try it here, then check the first line you felt unsure about.',
     focus: 'How do I find a stationary point?',
     tip: 'Differentiate the function, solve for a zero gradient, then substitute back into the original equation for the y-coordinate.',
     topics: [
@@ -24,7 +24,7 @@ export const courses = {
     hours: '2 hours',
     marks: 70,
     first: 10,
-    lead: 'Practise proof by induction, vectors and harder calculus. Compare your reasoning with a worked solution before tackling the next question.',
+    lead: 'If you can do the base case but get stuck on the induction step, start there. Practise proofs, vectors and calculus with each step worked out.',
     focus: 'How do I add two vectors?',
     tip: 'Add matching components. Draw the second arrow from the tip of the first. The arrow from the starting point to the final tip is their sum.',
     topics: [
@@ -43,7 +43,7 @@ export const courses = {
     hours: '3 hours',
     marks: 100,
     first: 10,
-    lead: 'Build a complete argument in proof, complex numbers and mechanics. Check the method behind a difficult step with Isaac after your attempt.',
+    lead: 'Sometimes the hardest part of a proof is seeing how to begin. Try one idea on paper, then ask Isaac to walk you through the step you couldn’t see.',
     focus: 'What does multiplying by i do?',
     tip: 'On an Argand diagram, multiplying a non-zero complex number by i rotates it 90° anticlockwise about the origin, preserving its distance from zero.',
     topics: [

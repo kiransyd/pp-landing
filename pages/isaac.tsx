@@ -7,7 +7,7 @@ export default function Guide() {
     <StudyPage
       title="Isaac, your HSC maths tutor"
       path="/isaac/"
-      lead="Ask for a hint, unpack a step in a worked solution or try a related question after you finish a timed exam."
+      lead="Ever wanted to put your hand up after the class had already moved on? Ask Isaac about that one line. You can ask again in your own words or in another language."
       action={
         <a className={s.secondary} href="#features">
           Try the sample

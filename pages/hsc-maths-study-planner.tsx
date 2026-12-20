@@ -6,7 +6,7 @@ export default function Guide() {
     <StudyPage
       title="HSC maths study planner"
       path="/hsc-maths-study-planner/"
-      lead="Choose a course, topic and time limit. Build a session with time for answering, marking and retrying questions."
+      lead="If “study maths” has been on your list all day, make it smaller. Choose a topic and the time you actually have tonight."
     >
       <StudyPlanner />
       <TopicLinks />

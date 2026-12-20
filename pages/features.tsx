@@ -40,11 +40,11 @@ const Icon = {
 const FEATURES = [
   { icon: Icon.paper, title: 'HSC-style practice papers', body: 'Choose Advanced, Extension 1 or Extension 2. Look for 2027 papers when preparing for the first HSC exams under the new syllabus.' },
   { icon: Icon.solution, title: 'Check your working', body: 'Follow each calculation, spot the step you missed and mark how you went.' },
-  { icon: Icon.target, title: 'Progress by syllabus dot point', body: 'Your latest marks on distinct questions show which skills you’re practising, improving or mastering.' },
+  { icon: Icon.target, title: 'See what’s starting to click', body: 'Your latest marks on distinct questions show which skills you’re practising, improving or mastering.' },
   { icon: Icon.build, title: 'Timed exams and worksheets', body: 'Choose topics for a timed mock exam or build a printable worksheet. Drag questions into order, remove one and undo if you change your mind.' },
-  { icon: Icon.chart, title: 'Weak areas, tracked automatically', body: 'Mark your answers and PracticePapers learns your weakest topics, then surfaces them first. Your revision plan builds itself from real performance data.' },
+  { icon: Icon.chart, title: 'Know where to start tomorrow', body: 'If integration keeps tripping you up, it’ll show up in your results. Start there next time you sit down.' },
   { icon: Icon.isaac, title: 'Ask Isaac', body: 'Start with a clue, then ask why a formula works or try a similar question. In timed exams, Isaac waits until you finish.' },
-  { icon: Icon.dashboard, title: 'Your personal best', body: 'See your highest recorded score for a paper and build a streak by completing papers on consecutive days.' },
+  { icon: Icon.dashboard, title: 'Your personal best', body: 'Come back to a paper after a few days. Compare your mark with your own best attempt.' },
   { icon: Icon.globe, title: 'Explanations in your language', body: "If English isn't your first language, Isaac explains in yours (Arabic, Chinese, Hindi, Vietnamese and eight more), so the maths is never lost in translation." },
 ];
 
@@ -80,8 +80,8 @@ export default function FeaturesPage() {
         <header className="page-hero" style={{paddingBottom:0}}>
           <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" variants={containerVariant} initial={false} animate="visible">
-            <motion.h1 variants={itemVariant} className="page-hero-title">See how practice works.</motion.h1>
-            <motion.p variants={itemVariant} className="page-hero-sub">Try a question with Isaac, race the clock or print a worksheet. Your sample session starts below.</motion.p>
+            <motion.h1 variants={itemVariant} className="page-hero-title">Stuck on the same step again?</motion.h1>
+            <motion.p variants={itemVariant} className="page-hero-sub">Ask Isaac for a clue, have a go yourself and check each line. When you feel ready, put the clock on.</motion.p>
             <motion.div variants={itemVariant}>
               <SignupLink location="features_hero" className="btn-primary">Start practising free</SignupLink>
               <a href="#features" style={{display:"block",marginTop:14,textDecoration:"underline"}}>Try a sample first</a>
@@ -95,7 +95,7 @@ export default function FeaturesPage() {
       <PaperSheet>
         <section className="section">
           <div className="section-inner">
-            <h2 className="feat-grid-headline">Built around one idea: deliberate practice.</h2>
+            <h2 className="feat-grid-headline">What would help you today?</h2>
             <motion.div className="feat-grid" initial={false} whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}>
               {FEATURES.map((f) => (
                 <motion.div key={f.title} className="feat-card" variants={itemVariant}>
@@ -131,8 +131,8 @@ export default function FeaturesPage() {
         {/* CTA */}
         <section className="cta-band">
           <div className="cta-band-inner">
-            <h2 className="cta-band-title">See it for yourself.</h2>
-            <p className="cta-band-sub">Every feature is free during the beta. No credit card, no trial clock. Just start practising.</p>
+            <h2 className="cta-band-title">Give that question another go.</h2>
+            <p className="cta-band-sub">Keep your progress as you work through HSC maths papers at your own pace.</p>
             <SignupLink location="features_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
             <p className="cta-band-micro">No credit card. No catch.</p>
           </div>

@@ -17,14 +17,15 @@
 }
 .intro {
   text-align: center;
-  margin: 0 auto 94px;
+  margin: 0 auto 48px;
   color: white;
 }
 .intro h2 {
+  font-family: var(--pp-serif);
   font-size: clamp(40px, 5vw, 68px);
-  font-weight: 550;
+  font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.02em;
   color: inherit;
 }
 .intro p {
@@ -292,6 +293,12 @@
   margin-top: 8px;
   justify-content: space-between;
 }
+.feedback button {
+  flex-shrink: 0;
+}
+.feedback span {
+  color: #464651;
+}
 .feedback b {
   color: #252536;
 }
@@ -552,7 +559,7 @@
     padding: 56px 16px 72px;
   }
   .intro {
-    margin-bottom: 82px;
+    margin-bottom: 36px;
   }
   .intro p {
     font-size: 15px;
@@ -638,7 +645,10 @@
     margin: 8px auto 14px;
   }
   .feedback {
-    font-size: 13px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    font-size: 14px;
     margin-top: 4px;
   }
   .bottom {

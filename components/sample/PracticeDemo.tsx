@@ -178,12 +178,7 @@ function Problem({
   const solved = !timed && selected !== undefined;
   const [highlight, setHighlight] = useState(false);
   const tutor = useRef<HTMLDivElement>(null);
-  const feedback =
-    selected === undefined
-      ? ''
-      : selected === q.answer
-        ? 'Nailed it!'
-        : `You chose ${letters[selected]}. ${letters[q.answer]} is correct.`;
+  const [revisiting, setRevisiting] = useState(false);
   return (
     <div className={timed ? s.solo : s.split}>
       <div className={s.question}>
@@ -227,10 +222,21 @@ function Problem({
         <div className={s.feedback} role="status">
           {solved ? (
             <>
-              <b>{feedback}</b>{' '}
+              <span>
+                <b>
+                  {selected === q.answer
+                    ? revisiting
+                      ? 'You got it this time. '
+                      : 'That’s it. '
+                    : `You picked ${letters[selected]}. `}
+                </b>
+                {q.feedback[selected]}
+                {selected !== q.answer && <b> The answer is {letters[q.answer]}.</b>}
+              </span>{' '}
               <button
                 onClick={() => {
                   setHighlight(false);
+                  setRevisiting(selected !== q.answer);
                   retry();
                 }}
               >
@@ -273,16 +279,14 @@ function Progress({ answers, open }: { answers: Answers; open: (id: number) => v
   return (
     <div className={s.panel}>
       <h3>
-        {marked.length
-          ? `${score(marked, answers)} of ${marked.length} correct`
-          : 'Your first mark starts here'}
+        {marked.length ? `${score(marked, answers)} of ${marked.length} correct` : 'Choose a place to start'}
       </h3>
       <p>
         {misses.length
-          ? 'Revisit a missed question or try its partner.'
+          ? 'Pick one question to revisit. Find the first step that surprised you, then try its partner.'
           : marked.length === 6
-            ? 'All six correct. Your sample set is complete.'
-            : 'Pick a topic and try a question. Each new answer replaces your last mark for that question.'}
+            ? 'You got both questions in all three topics. Try explaining one of them tomorrow without the working.'
+            : 'Try another question when you’re ready. You’ll see your latest attempt here.'}
       </p>
       {questions.slice(0, 3).map((q, i) => {
         const ids = [i, q.similar];
@@ -293,7 +297,7 @@ function Progress({ answers, open }: { answers: Answers; open: (id: number) => v
           <div className={s.row} key={i}>
             <div className={s.grow}>
               <strong>{q.label}</strong>
-              <small>{done.length ? `Practising · ${count}/${done.length} correct` : 'Untouched'}</small>
+              <small>{done.length ? `Practising · ${count}/${done.length} correct` : 'Ready to try'}</small>
             </div>
             <div className={s.dots} aria-hidden>
               {ids.map((id) => (
@@ -317,8 +321,8 @@ function Progress({ answers, open }: { answers: Answers; open: (id: number) => v
         </button>
       )}
       <p className={s.note}>
-        In the full app, Mastered takes at least four correct out of five distinct questions across two or
-        more Sydney dates, including the last two correct.
+        In the full app, you can see how you’re doing on each topic over several days. One tricky question is
+        only part of the picture.
       </p>
     </div>
   );
@@ -613,12 +617,12 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
   const correct = score(completed, answers);
   const message =
     missed !== undefined
-      ? 'Practise more ' + questions[missed].topic.toLowerCase() + ' with Isaac.'
+      ? 'Give ' + questions[missed].topic.toLowerCase() + ' another go with Isaac.'
       : completed.length
-        ? 'Ready for a full Advanced paper?'
+        ? 'Keep going at your own pace with a full paper.'
         : sheet.length
           ? 'Build your next worksheet from the full question bank.'
-          : 'Keep track of your next practice session.';
+          : 'Come back to the questions you found tricky.';
   const location = completed.length
     ? 'sample_after_answer'
     : sheet.length
@@ -627,8 +631,16 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
   return (
     <section className={s.demo} aria-labelledby="sample-title">
       <div className={s.intro}>
-        <h2 id="sample-title">{initialSection === 'Timed exam' ? 'Try a short exam.' : 'Try a question.'}</h2>
-        <p>Six HSC Maths Advanced samples. No sign-up needed.</p>
+        <h2 id="sample-title">
+          {initialSection === 'Timed exam' ? 'Get used to the clock.' : 'Let’s do one together.'}
+        </h2>
+        <p>
+          {initialSection === 'Timed exam'
+            ? 'The timer starts when you’re ready.'
+            : 'Take your time. You can ask Isaac for a clue before you answer.'}{' '}
+          <br />
+          Maths Advanced · No sign-up needed.
+        </p>
       </div>
       <div
         className={s.frame + ' ph-no-capture'}
@@ -790,8 +802,11 @@ export default function PracticeDemo({ initialSection = 'Practice' }: { initialS
                   {left === 0 ? 'Time’s up.' : 'Finished.'} {score(timedSet, draft)} / 3 correct
                 </h3>
                 <p>
-                  Only answered questions count towards your progress. Review opens your latest practice
-                  attempt.
+                  {answered < timedSet.length
+                    ? 'Pick up an unanswered question with the clock off. Only the questions you answered count towards your progress.'
+                    : score(timedSet, draft) === timedSet.length
+                      ? 'You got all three under time pressure. Which one would you tackle first next time?'
+                      : 'Take the clock away and revisit one question. See if a little more time changes your approach.'}
                 </p>
                 {timedSet.map((n, i) => (
                   <div key={n} className={s.row}>

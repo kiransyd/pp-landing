@@ -51,7 +51,7 @@ export default function Guide() {
     <StudyPage
       title="HSC maths formula sheet"
       path="/hsc-maths-formula-sheet/"
-      lead="A revision sheet for seven common HSC maths methods. See when to use each formula and open a worked example. This is an independent study aid."
+      lead="Knowing the formula is one thing. Spotting when to use it can be trickier. Try these seven methods with worked examples in this independent revision guide."
     >
       <h2>Which formula should I use?</h2>
       {formulas.map(([label, formula, help, slug]) => (
