@@ -180,14 +180,7 @@ export const BLOG_URL = 'https://blog.practicepapers.io';
 function Wordmark() {
   return (
     <Link href="/" className="wordmark">
-      <svg aria-hidden="true" width="29" height="30" viewBox="0 0 32 32" fill="none">
-        <path d="M4 24 1.8 5.8 19.6 2 20 5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M7 6 26 7.4 24.4 30 5.4 28.6Z" fill="currentColor" />
-        <path d="m10 11 10 .8m-10.4 3 6 .5" stroke="#171619" strokeWidth="1.4" />
-        <path d="m13 20 4 4.8Q22 17 30 13" stroke="#0a0a0d" strokeWidth="4" />
-        <path d="m13 20 4 4.8Q22 17 30 13" stroke="#e4a837" strokeWidth="2.5" strokeLinecap="round" />
-      </svg>
-      PracticePapers.io
+      PracticePapers
     </Link>
   );
 }
@@ -336,7 +329,7 @@ export const NAV_CSS = `
   .site-nav { position: fixed; inset: 0 0 auto; z-index: 100; padding: 0 5vw; transition: background-color 180ms ease; }
   .site-nav.is-scrolled { background: #090a0e; box-shadow: 0 1px 0 #ffffff1c; }
   .site-nav-bar { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
-  .wordmark { display: inline-flex; align-items: center; gap: 9px; color: #fffdf6; font-size: 18px; font-weight: 600; letter-spacing: -.045em; text-decoration: none; white-space: nowrap; }
+  .wordmark { color: #fffdf6; font-size: 20px; font-weight: 600; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
   .site-nav-links { display: flex; align-items: center; gap: 30px; margin-right: 6vw; }
   .site-nav-links a, .site-nav-courses > button { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); text-decoration: none; background: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: inherit; transition: color 0.15s; }
   .site-nav-links a:hover, .site-nav-links a.is-active, .site-nav-courses:hover > button, .site-nav-courses:focus-within > button { color: #fff; }
@@ -365,9 +358,9 @@ export const NAV_CSS = `
     .site-nav-cta { padding:0 13px; height:36px; font-size:13px; white-space:nowrap }
     .site-nav-bar { min-height: 64px; }
     .site-nav-right { gap:3px }
-    .wordmark { font-size:16px; gap:6px } .wordmark svg { width:24px; }
+    .wordmark { font-size: 18px; }
     .site-nav-mobile { overflow-y:auto;max-height:calc(100dvh - 88px) }
-    @media(max-width:370px){.wordmark {font-size:14px}.site-nav-cta {font-size:12px;padding:0 10px}}
+    @media(max-width:370px){.site-nav-cta {font-size:12px;padding:0 10px}}
     .site-nav-burger { display: inline-flex; }
   }
 `;
@@ -548,6 +541,7 @@ export const SITE_CSS = `
   /* FOOTER */
   .footer { background: var(--pp-ink-0); border-top: 1px solid var(--pp-line); padding: 48px 40px; }
   .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer .wordmark { font-size: 16px; }
   .footer-resources { max-width:1200px; margin:0 auto 32px; padding-bottom:28px; border-bottom:1px solid var(--pp-line-strong); display:flex; flex-wrap:wrap; gap:12px 26px; font-size:14px; color:#dedddb; }
   @media(max-width: 680px) {
     .footer-resources { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
