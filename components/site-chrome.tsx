@@ -10,6 +10,10 @@ import { motion, useScroll, useTransform, useInView, useMotionValue, animate, ty
 import { SignupLink } from '@/components/signup-link';
 
 export const SITE_URL = 'https://practicepapers.io';
+
+function pageUrl(path: string) {
+  return SITE_URL + (path.endsWith('/') ? path : path + '/');
+}
 export const SITE_NAME = 'PracticePapers.io';
 export const CURRENT_YEAR = new Date().getFullYear();
 
@@ -112,7 +116,7 @@ export function Seo({
   css,
   noIndex = false,
 }: SeoProps) {
-  const canonical = `${SITE_URL}${path === '/' ? '' : path}`;
+  const canonical = pageUrl(path);
   const absoluteImage = image.startsWith('http') ? image : `${SITE_URL}${image}`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -287,7 +291,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]): JsonLd {
       '@type': 'ListItem',
       position: i + 1,
       name: it.name,
-      item: `${SITE_URL}${it.path === '/' ? '' : it.path}`,
+      item: pageUrl(it.path),
     })),
   };
 }

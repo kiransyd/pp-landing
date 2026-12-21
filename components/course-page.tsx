@@ -46,6 +46,29 @@ const COURSES = [
   { href: '/hsc-maths-past-papers', label: 'Past Papers' },
 ];
 
+const studyLinks: Record<string, [string, string][]> = {
+  '/hsc-maths-standard-2': [
+    ['hsc-standard-2-past-papers', 'Standard 2 finance questions from the 2026 exam'],
+    ['hsc-standard-2-critical-path', 'Try a critical path problem'],
+  ],
+  '/hsc-maths-advanced': [
+    ['hsc-maths-advanced-past-papers', 'Advanced past papers and a calculus practice set'],
+    ['hsc-advanced-tangent-line', 'Explore a tangent line'],
+  ],
+  '/hsc-maths-extension-1': [
+    ['hsc-extension-1-past-papers', 'Extension 1 past papers by topic'],
+    ['hsc-extension-1-binomial-probability', 'Try a binomial probability question'],
+  ],
+  '/hsc-maths-extension-2': [
+    ['hsc-extension-2-past-papers', 'Extension 2 linked questions from the 2026 exam'],
+    ['hsc-extension-2-complex-multiplication', 'Rotate a complex number'],
+  ],
+  '/hsc-maths-past-papers': [
+    ['hsc-maths-past-papers', 'Find 2020–2026 questions by course and topic'],
+    ['hsc-maths-syllabus-explained', 'Check the 2027 exam changes'],
+  ],
+};
+
 const HELP_ICON = { target: Target, solutions: BookOpenCheck, tracking: BarChart3, isaac: MessageCircle };
 
 function Cell({ value }: { value: string }) {
@@ -96,7 +119,14 @@ export function CoursePage(p: CoursePageProps) {
           <div className="section-inner">
             <div className="course-intro">
               <h2 className="section-headline">{p.introHeading}</h2>
-              <p className="course-intro-body">{p.intro}</p>
+              <div>
+                <p className="course-intro-body">{p.intro}</p>
+                {studyLinks[p.path] && <nav aria-label="Free study guides" className="course-study">
+                  {studyLinks[p.path].map(([slug, label]) =>
+                    <a key={slug} href={'https://blog.practicepapers.io/blog/' + slug + '/'}>{label} <span aria-hidden="true">↗</span></a>
+                  )}
+                </nav>}
+              </div>
             </div>
           </div>
         </section>
@@ -199,6 +229,9 @@ const COURSE_CSS = `
 
   .course-intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: start; }
   .course-intro .section-headline { margin-bottom: 0; }
+  .course-study { display: grid; justify-items: start; gap: 12px; margin-top: 24px; }
+  .course-study a { font-size: 16px; line-height: 1.5; font-weight: 500; color: #4338ca; text-decoration: underline; text-underline-offset: 4px; }
+  .course-study a:hover { color: #312e81; }
   .course-intro-body { font-size: 19px; line-height: 1.8; color: var(--pp-ink-2); max-width: 62ch; }
   .course-topics-headline { margin-bottom: 64px; max-width: 18ch; }
   .course-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }

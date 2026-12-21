@@ -67,7 +67,7 @@ export default function AboutPage() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name: 'About PracticePapers.io',
-    url: `${SITE_URL}/about`,
+    url: `${SITE_URL}/about/`,
     description: 'Why we built PracticePapers.io, a focused HSC Mathematics practice platform for NSW students.',
   };
 

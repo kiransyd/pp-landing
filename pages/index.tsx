@@ -6,7 +6,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { SiteFooter, SiteNav, NAV_CSS, SITE_URL, breadcrumbLd } from '@/components/site-chrome';
+import { SiteFooter, SiteNav, NAV_CSS, SITE_URL, BLOG_URL, breadcrumbLd } from '@/components/site-chrome';
 import { ProductTour, TOUR_CSS } from '@/components/product-tour';
 import { SignupLink } from '@/components/signup-link';
 
@@ -343,7 +343,7 @@ export default function Home() {
                 description: 'Free during early access. No credit card required.',
                 price: '0',
                 priceCurrency: 'AUD',
-                url: `${SITE_URL}/pricing`,
+                url: `${SITE_URL}/pricing/`,
                 availability: 'https://schema.org/InStock',
               },
             }),
@@ -1892,6 +1892,12 @@ export default function Home() {
           <h2 className="faq-headline">Questions, answered</h2>
           <p className="faq-sub">Everything students and parents ask before getting started.</p>
           <FaqAccordion />
+          <p className="faq-foot">
+            Want to practise without an account?{' '}
+            <a href={BLOG_URL + '/blog/hsc-maths-past-papers/'}>Find past HSC questions by topic</a>,{' '}
+            <a href={BLOG_URL + '/blog/hsc-maths-by-topic/'}>print a practice worksheet</a> or{' '}
+            <a href={BLOG_URL + '/hsc-maths-formula-sheet/'}>search the maths formula sheet</a>.
+          </p>
           <p className="faq-foot">Still wondering something? <SignupLink location="faq">Join the beta</SignupLink>. It&apos;s free, and you can try everything yourself.</p>
         </motion.div>
       </section>

@@ -91,7 +91,7 @@ export default function PricingPage() {
       description: 'Free during early access. No credit card required.',
       price: '0',
       priceCurrency: 'AUD',
-      url: `${SITE_URL}/pricing`,
+      url: `${SITE_URL}/pricing/`,
       availability: 'https://schema.org/InStock',
     },
   };
