@@ -6,7 +6,8 @@ import {
   SiteNav, SiteFooter, Seo, SITE_CSS, SITE_URL, breadcrumbLd,
   containerVariant, itemVariant, CountUp, PaperSheet,
 } from '@/components/site-chrome';
-import { ProductShowcase, ProductTour, TOUR_CSS } from '@/components/product-tour';
+import PracticeDemo from '@/components/sample/PracticeDemo';
+import { ProgressTour, TOUR_CSS } from '@/components/product-tour';
 import { SignupLink } from '@/components/signup-link';
 
 const Icon = {
@@ -37,66 +38,63 @@ const Icon = {
 };
 
 const FEATURES = [
-  { icon: Icon.paper, title: 'Real HSC-style papers', body: 'Past-paper-quality questions across Advanced, Extension 1 and Extension 2 (Standard 2 coming soon), formatted exactly like the real exam, so practice feels like the real thing.' },
-  { icon: Icon.solution, title: 'Worked solutions, step by step', body: 'Every question has a complete worked solution: the method, the reasoning, correct notation, and how to set out your working for full marks. Not just the final answer.' },
-  { icon: Icon.target, title: 'Practice by topic', body: 'Drill a single topic (Integration, Probability, Vectors, Proof by Induction) across every past paper at once. Focused repetition, not random noise.' },
-  { icon: Icon.build, title: 'Build your own paper', body: 'Tick the topics you want and generate a custom paper drawn from across every past paper. Sit one focused exam on exactly the areas costing you marks.' },
-  { icon: Icon.chart, title: 'Weak areas, tracked automatically', body: 'Mark your answers and PracticePapers learns your weakest topics, then surfaces them first. Your revision plan builds itself from real performance data.' },
-  { icon: Icon.isaac, title: 'Isaac, your AI maths tutor', body: 'Stuck on a step? Ask Isaac. He explains the reasoning, flags common HSC traps, and re-explains as many times as you need, without ever making you feel slow.' },
-  { icon: Icon.dashboard, title: 'A personalised dashboard', body: 'Open the app and see exactly where you stand: your average score and trend, papers completed, and your weakest topic front and centre, so you always know what to do next.' },
+  { icon: Icon.paper, title: 'HSC-style practice papers', body: 'Choose Advanced, Extension 1 or Extension 2. Look for 2027 papers when preparing for the first HSC exams under the new syllabus.' },
+  { icon: Icon.solution, title: 'Check your working', body: 'Follow each calculation, spot the step you missed and mark how you went.' },
+  { icon: Icon.target, title: 'See what’s starting to click', body: 'Your latest marks on distinct questions show which skills you’re practising, improving or mastering.' },
+  { icon: Icon.build, title: 'Timed exams and worksheets', body: 'Choose topics for a timed mock exam or build a printable worksheet. Drag questions into order, remove one and undo if you change your mind.' },
+  { icon: Icon.chart, title: 'Know where to start tomorrow', body: 'If integration keeps tripping you up, it’ll show up in your results. Start there next time you sit down.' },
+  { icon: Icon.isaac, title: 'Ask Isaac', body: 'Start with a clue, then ask why a formula works or try a similar question. In timed exams, Isaac waits until you finish.' },
+  { icon: Icon.dashboard, title: 'Your personal best', body: 'Come back to a paper after a few days. Compare your mark with your own best attempt.' },
   { icon: Icon.globe, title: 'Explanations in your language', body: "If English isn't your first language, Isaac explains in yours (Arabic, Chinese, Hindi, Vietnamese and eight more), so the maths is never lost in translation." },
 ];
 
 const PAGE_CSS = `
-  .feat-showcase { max-width: 1040px; margin: 72px auto 0; position: relative; z-index: 1; }
+
   .feat-stats-headline { max-width: 16ch; margin-bottom: 64px !important; color: #fff; }
 `;
 
 export default function FeaturesPage() {
   const courseLd = {
     '@context': 'https://schema.org',
-    '@type': 'Course',
+    '@type': 'WebPage',
     name: 'HSC Mathematics Practice | PracticePapers.io',
-    description: 'Practice for NSW HSC Mathematics Advanced, Extension 1 and Extension 2 (Standard 2 coming soon) with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
-    provider: { '@type': 'Organization', name: 'PracticePapers.io', sameAs: SITE_URL },
+    description: 'Practise for NSW HSC Mathematics Advanced, Extension 1 and Extension 2 (Standard 2 coming soon) with real HSC-style questions, worked solutions, custom papers, weak-area tracking, and an AI maths tutor.',
+    publisher: { '@type': 'Organization', name: 'PracticePapers.io', sameAs: SITE_URL },
   };
 
   return (
     <>
       <Seo
         title="Features | PracticePapers.io: HSC Maths Practice, Solutions & AI Tutor"
-        description="See everything inside PracticePapers.io: real HSC-style papers, step-by-step worked solutions, practice by topic, custom paper builder, automatic weak-area tracking, and Isaac the AI maths tutor."
+        description="See everything inside PracticePapers.io: real HSC-style papers, step-by-step worked solutions, practise by topic, custom paper builder, automatic weak-area tracking, and Isaac the AI maths tutor."
         path="/features"
-        keywords="HSC maths practice features, HSC worked solutions, practice by topic, custom HSC paper, weak area tracking, AI maths tutor"
+        keywords="HSC maths practice features, HSC worked solutions, practise by topic, custom HSC paper, weak area tracking, AI maths tutor"
         jsonLd={[courseLd, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }])]}
         css={SITE_CSS + TOUR_CSS + PAGE_CSS}
       />
 
+      <SiteNav />
       <div className="night">
-        <SiteNav />
-
-        {/* HERO — headline, then the real app glowing in the dark */}
-        <header className="page-hero">
-          <div className="page-hero-glow" />
-          <motion.div className="page-hero-inner" variants={containerVariant} initial="hidden" animate="visible">
-            <motion.h1 variants={itemVariant} className="page-hero-title">Everything you need to practise HSC Maths properly.</motion.h1>
-            <motion.p variants={itemVariant} className="page-hero-sub">One platform that turns past-paper grind into a focused, measurable system: real questions, real solutions, and feedback that tells you exactly where to spend your time.</motion.p>
+        {/* Try the product before creating an account. */}
+        <header className="page-hero" style={{paddingBottom:0}}>
+          <motion.div className="page-hero-inner" variants={containerVariant} initial={false} animate="visible">
+            <motion.h1 variants={itemVariant} className="page-hero-title">Stuck on the same step again?</motion.h1>
+            <motion.p variants={itemVariant} className="page-hero-sub">Try a Maths Advanced question below, no sign-up needed. Ask Isaac for a clue or see how you go with the clock on.</motion.p>
             <motion.div variants={itemVariant}>
               <SignupLink location="features_hero" className="btn-primary">Start practising free</SignupLink>
+              <a href="#features" style={{display:"block",marginTop:14,textDecoration:"underline"}}>Try a question</a>
             </motion.div>
           </motion.div>
-          <motion.div className="feat-showcase" initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}>
-            <ProductShowcase />
-          </motion.div>
         </header>
+        <PracticeDemo showIntro={false} />
       </div>
 
       {/* FEATURE GRID — on paper */}
       <PaperSheet>
         <section className="section">
           <div className="section-inner">
-            <h2 className="feat-grid-headline">Built around one idea: deliberate practice.</h2>
-            <motion.div className="feat-grid" initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}>
+            <h2 className="feat-grid-headline">What would help you today?</h2>
+            <motion.div className="feat-grid" initial={false} whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}>
               {FEATURES.map((f) => (
                 <motion.div key={f.title} className="feat-card" variants={itemVariant}>
                   <div className="feat-card-icon">{f.icon}</div>
@@ -112,14 +110,7 @@ export default function FeaturesPage() {
       <div className="night">
         {/* DEEP DIVES — pinned tour of the real screens */}
         <section className="section">
-          <ProductTour
-            scenes={[4, 2, 3]}
-            chapters={[
-              { title: 'Every topic. Every paper. One place.', body: <p>Browse by course, then drill into any topic, from Differentiation to Binomial Probability. Each shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise and which areas you&apos;ve actually covered.</p> },
-              { title: 'It knows where you keep going wrong.', body: <p>After you mark your answers, PracticePapers tracks performance by topic across every course level. Consistently dropping marks on Extension 1 Trigonometric Equations? It rises to the top. Your next session targets exactly what&apos;s costing you marks. A revision plan that&apos;s yours, not generic.</p> },
-              { title: <>A maths tutor who&apos;s awake at 11pm the night before your exam.</>, body: <p>Tap &quot;Ask Isaac&quot; next to any solution step. He breaks down why the method works, what the marker looks for, and where students slip up, and he&apos;ll explain it a different way, and another, for as long as you need. Not a chatbot that hands you the answer; a patient tutor that makes it click.</p> },
-            ]}
-          />
+          <ProgressTour />
         </section>
 
         {/* SCOPE */}
@@ -138,10 +129,10 @@ export default function FeaturesPage() {
         {/* CTA */}
         <section className="cta-band">
           <div className="cta-band-inner">
-            <h2 className="cta-band-title">See it for yourself.</h2>
-            <p className="cta-band-sub">Every feature is free during the beta. No credit card, no trial clock. Just start practising.</p>
-            <SignupLink location="features_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
-            <p className="cta-band-micro">No credit card. No catch.</p>
+            <h2 className="cta-band-title">Give that question another go.</h2>
+            <p className="cta-band-sub">Keep your progress as you work through HSC maths papers at your own pace.</p>
+            <SignupLink location="features_cta" className="btn-white">Start practising free</SignupLink>
+            <p className="cta-band-micro">Free during early access. No credit card required.</p>
           </div>
         </section>
 

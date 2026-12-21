@@ -7,7 +7,7 @@ export default function Terms() {
       <Head>
         <title>Terms of Service | PracticePapers.io</title>
         <meta name="description" content="The terms governing your use of PracticePapers.io." />
-        <link rel="canonical" href="https://practicepapers.io/terms" />
+        <link rel="canonical" href="https://practicepapers.io/terms/" />
         <meta name="robots" content="index, follow" />
       </Head>
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '80px 24px', fontFamily: 'Inter, system-ui, sans-serif', lineHeight: 1.7, color: '#09090B' }}>

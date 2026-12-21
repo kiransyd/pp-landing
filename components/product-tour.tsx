@@ -95,7 +95,7 @@ function AppHeader({ active = 'Papers' }: { active?: string }) {
       <div className="flex items-center gap-6">
         <span className="text-[15px] font-semibold tracking-tight text-zinc-900">PracticePapers</span>
         <div className="flex gap-4 text-[11px] font-medium">
-          {['Papers', 'Practice by Topic', 'My Weak Areas'].map((n) => (
+          {['Papers', 'Practise by Topic', 'My Weak Areas'].map((n) => (
             <span key={n} className={n === active ? 'text-zinc-900' : 'text-zinc-500'}>{n}</span>
           ))}
         </div>
@@ -108,7 +108,7 @@ function AppHeader({ active = 'Papers' }: { active?: string }) {
   );
 }
 
-function IsaacFace({ mood, size = 32 }: { mood: 'happy' | 'thinking' | 'talking'; size?: number }) {
+export function IsaacFace({ mood, size = 32 }: { mood: 'happy' | 'thinking' | 'talking'; size?: number }) {
   const reduce = useReducedMotion();
   const [mouthOpen, setMouthOpen] = useState(false);
   useEffect(() => {
@@ -161,13 +161,13 @@ function PaperCard({ s, status, score, time, cta, lift }: { s: typeof SUBJECT.ad
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} />{status}
         </span>
         <div className="absolute bottom-2 left-3">
-          <p className="text-[8px] font-medium text-zinc-500">Paper · 2026</p>
+          <p className="text-[8px] font-medium text-zinc-500">Paper · 2027</p>
           <p className="text-[16px] font-medium leading-tight text-zinc-900">{s.name}</p>
         </div>
       </div>
       <div className="p-3">
         <p className="truncate text-[10px] font-medium text-zinc-900">Original Practice Paper 0{s.name === 'Advanced' ? 1 : s.name === 'Extension 1' ? 3 : 2}</p>
-        <p className="mt-0.5 text-[9px] text-zinc-500">16 questions • Medium</p>
+        <p className="mt-0.5 text-[9px] text-zinc-500">HSC practice • Medium</p>
         <div className="mt-2 flex items-end justify-between">
           <div>
             <p className="text-[8px] text-zinc-500">{status === 'In progress' ? 'Score so far' : 'Final score'}</p>
@@ -187,6 +187,8 @@ function PaperCard({ s, status, score, time, cta, lift }: { s: typeof SUBJECT.ad
   );
 }
 
+export const recentScores = [55, 63, 60, 74, 78, 84];
+
 function DashboardScene({ active }: { active: boolean }) {
   const { step } = useCues(active, [500, 2600, 3300], 6500);
   const [greeting, setGreeting] = useState('Good evening');
@@ -198,7 +200,6 @@ function DashboardScene({ active }: { active: boolean }) {
     setDate(now.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
   }, []);
   const go = step >= 1;
-  const bars = [38, 46, 41, 58, 64, 71];
   return (
     <div className="relative h-full">
       <AppHeader />
@@ -215,13 +216,13 @@ function DashboardScene({ active }: { active: boolean }) {
           <div className="p-3">
             <p className="text-[9px] font-medium text-zinc-500">Average score</p>
             <p className="mt-1 font-mono text-[26px] font-semibold leading-none tabular-nums text-zinc-900"><Ticker value={go ? 71 : 0} /><span className="text-[14px] text-zinc-400">%</span></p>
-            <p className="mt-1.5 flex items-center gap-1 text-[9px] font-medium text-emerald-600"><TrendingUp size={10} />+8% recent</p>
+            <p className="mt-1.5 flex items-center gap-1 text-[9px] font-medium text-emerald-600"><TrendingUp size={10} />Last paper 84%</p>
           </div>
           <div className="p-3">
             <p className="text-[9px] font-medium text-zinc-500">Recent papers</p>
             <div className="mt-1.5 flex h-[34px] items-end gap-1">
-              {bars.map((b, i) => (
-                <motion.span key={i} className="h-full w-3 origin-bottom rounded-sm" style={{ background: i === bars.length - 1 ? '#18181B' : '#D4D4D8' }}
+              {recentScores.map((b, i) => (
+                <motion.span key={i} className="h-full w-3 origin-bottom rounded-sm" style={{ background: i === recentScores.length - 1 ? '#18181B' : '#D4D4D8' }}
                   initial={false} animate={{ scaleY: go ? b / 100 : 0 }} transition={{ duration: 0.6, delay: i * 0.05, ease: EASE }} />
               ))}
             </div>
@@ -232,7 +233,7 @@ function DashboardScene({ active }: { active: boolean }) {
             <p className="mt-1 font-mono text-[15px] font-semibold tabular-nums text-zinc-900"><Ticker value={go ? 7 : 0} /> <span className="text-zinc-400">/ 20</span></p>
             <motion.span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[8px] font-semibold text-emerald-700"
               initial={false} animate={{ scale: go ? [0.6, 1.12, 1] : 0.6, opacity: go ? 1 : 0 }} transition={{ duration: 0.5, delay: 0.6 }}>
-              <Flame size={9} />5-day streak
+              <Flame size={9} />5-day completion streak
             </motion.span>
             <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-zinc-100">
               <motion.div className="h-full origin-left rounded-full bg-zinc-900" initial={false} animate={{ scaleX: go ? 0.35 : 0 }} transition={{ duration: 0.8, ease: EASE }} />
@@ -241,14 +242,14 @@ function DashboardScene({ active }: { active: boolean }) {
           <div className="p-3">
             <p className="text-[9px] font-medium text-zinc-500">Focus area</p>
             <p className="mt-1 text-[12px] font-semibold leading-tight text-zinc-900">Trigonometric Functions</p>
-            <p className="mt-1 text-[8px] text-zinc-500"><b className="text-zinc-900">42% accuracy</b> · your weakest topic</p>
+            <p className="mt-1 text-[8px] text-zinc-500"><b className="text-zinc-900">38% accuracy</b> · your weakest topic</p>
             <p className="mt-1 flex items-center text-[9px] font-medium text-zinc-900">Practise it <ChevronRight size={10} /></p>
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between">
           <div className="flex h-7 w-[220px] items-center gap-1.5 rounded-full bg-white px-3 text-[9px] text-zinc-400 ring-1 ring-zinc-200"><Search size={10} />Search by title or year…</div>
-          <p className="text-[9px] text-zinc-500">12 papers · 7 completed · 1 in progress</p>
+          <p className="text-[9px] text-zinc-500">20 papers · 7 completed · 1 in progress</p>
         </div>
 
         <div className="mt-3 grid grid-cols-3 gap-3">
@@ -295,7 +296,7 @@ function SolutionScene({ active }: { active: boolean }) {
     <div className="relative h-full">
       <AppHeader />
       <div className="px-6 pt-3">
-        <p className="text-[13px] font-semibold tracking-[-0.01em] text-zinc-900">HSC Mathematics Advanced — Original Practice Paper 01 (2026 syllabus)</p>
+        <p className="text-[13px] font-semibold tracking-[-0.01em] text-zinc-900">HSC Mathematics Advanced — Original Practice Paper 01 (2027 HSC)</p>
         <div className="mt-2 flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2">
           <div className="flex items-center gap-4">
             <div>
@@ -380,14 +381,14 @@ const MARK_PILLS = [
 function MarkingScene({ active }: { active: boolean }) {
   const { step, reduce } = useCues(active, [1300, 1800, 4300], 9500);
   const marked = step >= 2;
-  const score = marked ? 74 : 66;
+  const score = marked ? 84 : 82;
   const showWeak = step >= 3;
-  const tone = score >= 70 ? '#F59E0B' : '#F97316';
+  const tone = '#12815c';
   const weak = [
-    { t: 'Trigonometric Functions', p: 42, c: '#C0533F', meta: '3 correct · 1 partial · 4 wrong · Advanced' },
-    { t: 'Geometric Series', p: 55, c: '#C08229', meta: '5 correct · 2 partial · 3 wrong · Advanced' },
-    { t: 'Inverse Trigonometric Functions', p: 61, c: '#C08229', meta: '4 correct · 3 partial · 2 wrong · Ext 1' },
-    { t: 'Differentiation', p: 86, c: '#2F8F5B', meta: '11 correct · 1 partial · 1 wrong · Advanced' },
+    { t: 'Trigonometric Functions', p: 38, c: '#C0533F', meta: '3 correct · 1 partial · 4 wrong · Advanced' },
+    { t: 'Inverse Trigonometric Functions', p: 44, c: '#C08229', meta: '4 correct · 3 partial · 2 wrong · Ext 1' },
+    { t: 'Geometric Series', p: 50, c: '#C08229', meta: '5 correct · 2 partial · 3 wrong · Advanced' },
+    { t: 'Differentiation', p: 85, c: '#2F8F5B', meta: '11 correct · 1 partial · 1 wrong · Advanced' },
   ];
   return (
     <div className="relative h-full">
@@ -406,7 +407,7 @@ function MarkingScene({ active }: { active: boolean }) {
                   <p className="font-mono text-[20px] font-semibold tabular-nums" style={{ color: tone }}><Ticker value={score} />%</p>
                   <AnimatePresence mode="wait">
                     <motion.p key={score} className="text-[10px] font-medium text-zinc-700" initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}>
-                      {score >= 70 ? 'Great effort, nearly there.' : 'Solid start. Keep practising.'}
+                      {marked ? 'Part (b) marked' : 'Mark your working'}
                     </motion.p>
                   </AnimatePresence>
                 </div>
@@ -424,7 +425,7 @@ function MarkingScene({ active }: { active: boolean }) {
             </div>
 
             <div className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-zinc-900/[0.06]" style={{ boxShadow: CARD_SHADOW }}>
-              <p className="text-[10px] font-semibold text-zinc-900">Part (b) <span className="font-normal text-zinc-500">· 8 marks · <span className="text-emerald-600">●</span> high confidence</span></p>
+              <p className="text-[10px] font-semibold text-zinc-900">Part (b) <span className="font-normal text-zinc-500">· 2 marks · <span className="text-emerald-600">●</span> high confidence</span></p>
               <div className="mt-2 rounded-xl bg-zinc-50 p-2.5 text-[11px] text-zinc-800">Two sides of a triangle are 4 cm and 7 cm, and their included angle is 60°. Find the exact area of the triangle.</div>
               <p className="mt-2 text-[11.5px] leading-[1.7] text-zinc-700">Using <M>A</M> = ½<M>ab</M> sin <M>C</M>, the area is 7√3 square centimetres.</p>
               <div className="mt-3 flex items-center justify-between">
@@ -450,7 +451,7 @@ function MarkingScene({ active }: { active: boolean }) {
           <motion.div key="weak" className="mx-auto max-w-[520px] px-6 pt-5" initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
             <p className="text-[10px] font-medium text-zinc-500">From your marking</p>
             <p className="mt-1 text-[22px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Anika&apos;s weak areas</p>
-            <p className="mt-2 text-[11px] text-zinc-500">Topics you&apos;ve marked wrong most often, weakest first. Pick one to practise it.</p>
+            <p className="mt-2 text-[11px] text-zinc-500">Your weaker topics come first. Pick one to practise it.</p>
             <div className="mt-4 divide-y divide-zinc-100 rounded-2xl bg-white px-4 ring-1 ring-zinc-900/[0.06]" style={{ boxShadow: CARD_SHADOW }}>
               {weak.map((w, i) => (
                 <div key={w.t} className="py-3">
@@ -619,7 +620,7 @@ function BuilderScene({ active }: { active: boolean }) {
   const [cx, cy] = cursorAt[Math.min(step, 6)];
   return (
     <div className="relative h-full">
-      <AppHeader active="Practice by Topic" />
+      <AppHeader active="Practise by Topic" />
       <AnimatePresence mode="wait" initial={false}>
         {!generated ? (
           <motion.div key="pick" className="mx-auto max-w-[480px] px-6 pt-4" exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }} transition={{ duration: 0.3, ease: EASE }}>
@@ -658,7 +659,7 @@ function BuilderScene({ active }: { active: boolean }) {
         ) : (
           <motion.div key="paper" className="mx-auto max-w-[520px] px-6 pt-4" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <p className="flex items-center gap-1.5 text-[10px] font-medium text-zinc-500"><span className="h-1.5 w-1.5 rounded-full" style={{ background: SUBJECT.adv.color }} />Advanced</p>
-            <p className="mt-1 text-[20px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Your practice paper</p>
+            <p className="mt-1 text-[20px] font-semibold leading-none tracking-[-0.03em] text-zinc-900">Practise by dot point</p>
             <div className="mt-2 flex items-center gap-1.5">
               {['Differentiation', 'Applications of Differentiation', 'Trigonometric Functions'].map((c) => <span key={c} className="rounded-full bg-zinc-100 px-2 py-0.5 text-[9px] text-zinc-700">{c}</span>)}
             </div>
@@ -673,7 +674,7 @@ function BuilderScene({ active }: { active: boolean }) {
                 <motion.div key={n} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-zinc-900/[0.06]" style={{ boxShadow: CARD_SHADOW }}
                   initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: EASE }}>
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white">{n}</span>
-                  <p className="flex-1 truncate text-[11px] text-zinc-800" style={{ fontFamily: i % 2 ? undefined : undefined }}>{q}</p>
+                  <p className="flex-1 truncate text-[11px] text-zinc-800">{q}</p>
                   <span className="rounded-full px-1.5 py-0.5 text-[8px] text-zinc-600 ring-1 ring-zinc-200">{m}</span>
                   <span className="rounded-full bg-white px-2 py-1 text-[9px] font-medium text-zinc-900 ring-1 ring-zinc-200">Show solution</span>
                 </motion.div>
@@ -688,9 +689,9 @@ function BuilderScene({ active }: { active: boolean }) {
           <motion.div className="absolute inset-x-0 bottom-0 z-30 flex justify-center pb-4 pt-10" style={{ background: 'linear-gradient(to top, #F8F7F4 40%, rgba(248,247,244,0))' }}
             initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 32 }}>
             <div className="flex items-center gap-4 rounded-full bg-zinc-900 py-1.5 pl-4 pr-1.5 text-white shadow-2xl">
-              <span className="text-[10px]"><b><Ticker value={nSel} /> topic{nSel > 1 ? 's' : ''}</b> · about <Ticker value={nSel * 6} /> questions</span>
+              <span className="text-[10px]"><b><Ticker value={nSel} /> topic{nSel > 1 ? 's' : ''}</b> · about <Ticker value={nSel * 4} /> questions</span>
               <span className="text-[10px] text-zinc-400">Clear</span>
-              <motion.span animate={{ scale: step === 5 ? 0.94 : 1 }} className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-zinc-900">Generate paper</motion.span>
+              <motion.span animate={{ scale: step === 5 ? 0.94 : 1 }} className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-zinc-900">Practise</motion.span>
             </div>
           </motion.div>
         )}
@@ -702,13 +703,7 @@ function BuilderScene({ active }: { active: boolean }) {
 
 /* --------------------------- device + tour -------------------------- */
 
-const SCENES = [
-  { url: 'practicepapers.io', Comp: DashboardScene },
-  { url: 'practicepapers.io/papers/advanced-01', Comp: SolutionScene },
-  { url: 'practicepapers.io/papers/advanced-01#solutions', Comp: MarkingScene },
-  { url: 'practicepapers.io/papers/advanced-01#solutions', Comp: IsaacScene },
-  { url: 'practicepapers.io/topics', Comp: BuilderScene },
-];
+const SCENES = [DashboardScene, SolutionScene, MarkingScene, IsaacScene, BuilderScene];
 
 function useFit(ref: React.RefObject<HTMLDivElement | null>) {
   const [scale, setScale] = useState(1);
@@ -725,7 +720,7 @@ function useFit(ref: React.RefObject<HTMLDivElement | null>) {
 // Mount only the selected final frame. Keeping this a separate tree also
 // cancels in-flight springs and layout animations on a preference change.
 function StillScene({ index }: { index: number }) {
-  const { Comp } = SCENES[index];
+  const Comp = SCENES[index];
   return (
     <MotionConfig isStatic>
       <Comp active />
@@ -733,57 +728,21 @@ function StillScene({ index }: { index: number }) {
   );
 }
 
-function Device({ index }: { index: number }) {
-  const reduce = useReducedMotion();
-  const fitRef = useRef<HTMLDivElement>(null);
-  const scale = useFit(fitRef);
-  const { url } = SCENES[index];
-  return (
-    <div className="tour-device">
-      <div className="tour-glow" aria-hidden />
-      <div className="tour-frame">
-        <div className="tour-chrome">
-          <span className="tour-dots"><i /><i /><i /></span>
-          {reduce ? <span className="tour-url">{url}</span> : (
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span key={url} className="tour-url" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>{url}</motion.span>
-            </AnimatePresence>
-          )}
-        </div>
-        <div ref={fitRef} className="relative w-full overflow-hidden bg-[#F8F7F4]" style={{ height: H * scale, fontFamily: "'Outfit', 'Inter', sans-serif", letterSpacing: '0.01em' }}>
-          <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            {reduce
-              ? <StillScene key={index} index={index} />
-              : SCENES.map(({ Comp }, i) => (
-                <motion.div key={i} className="absolute inset-0" initial={false}
-                  animate={{ opacity: i === index ? 1 : 0, scale: i === index ? 1 : 0.985, filter: i === index ? 'blur(0px)' : 'blur(6px)' }}
-                  transition={{ duration: 0.5, ease: EASE }} style={{ pointerEvents: i === index ? 'auto' : 'none' }}>
-                  <Comp active={i === index} />
-                </motion.div>
-              ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function SceneScreen({ index }: { index: number }) {
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.5 });
   const fitRef = useRef<HTMLDivElement>(null);
   const scale = useFit(fitRef);
-  const { url, Comp } = SCENES[index];
+  const Comp = SCENES[index];
+  const inView = useInView(fitRef, { amount: 0.3 });
   return (
-    <div ref={ref} className="tour-device">
-      <div className="tour-glow" aria-hidden />
-      <div className="tour-frame">
-        <div className="tour-chrome"><span className="tour-dots"><i /><i /><i /></span><span className="tour-url">{url}</span></div>
-        <div ref={fitRef} className="relative w-full overflow-hidden bg-[#F8F7F4]" style={{ height: H * scale, fontFamily: "'Outfit', 'Inter', sans-serif", letterSpacing: '0.01em' }}>
-          <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-            {reduce ? <StillScene key={index} index={index} /> : <Comp active={inView} />}
-          </div>
+    <div className="tour-device">
+      <div ref={fitRef} className="tour-frame" style={{ aspectRatio: W / H }}>
+        <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
+          {reduce
+            ? <StillScene key={index} index={index} />
+            : <motion.div key={index} className="absolute inset-0" initial={{ opacity: 0.75 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: EASE }}>
+                <Comp active={inView} />
+              </motion.div>}
         </div>
       </div>
     </div>
@@ -791,34 +750,80 @@ export function SceneScreen({ index }: { index: number }) {
 }
 
 export interface TourChapter {
+  mobileScene?: React.ReactNode;
   title: React.ReactNode;
   body: React.ReactNode;
+}
+
+export function ProgressTour() {
+  return (
+    <ProductTour
+      scenes={[0, 2]}
+      chapters={[
+        {
+          title: 'Pick up where you left off.',
+          body: <p>Your dashboard keeps your papers, scores and next topic together. Return to a timed paper, or open a saved paper for a quick practice session.</p>,
+        },
+        {
+          title: 'Turn a missed mark into your next question.',
+          body: <p>Mark your working against the solution. Your weak areas show where you lost marks, so you can practise the exact skills that need another go.</p>,
+        },
+      ]}
+    />
+  );
 }
 
 export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; scenes?: number[] }) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const sceneFor = (i: number) => (scenes ? scenes[i] : i);
+  const copy = useRef<HTMLDivElement>(null);
+  // A short chapter can be fully on screen alongside its neighbour. Follow
+  // the one nearest the centre, even when scrolling upwards or resizing.
+  useEffect(() => {
+    const column = copy.current;
+    if (!column) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+      } else detach();
+    });
+    function update() {
+      const bounds = column?.getBoundingClientRect();
+      if (!bounds?.height || !column) return;
+      const centre = window.innerHeight / 2 - bounds.top;
+      let next = 0;
+      for (const [i, child] of Array.from(column.children).entries()) {
+        if ((child as HTMLElement).offsetTop <= centre) next = i;
+      }
+      setActive(next);
+    }
+    function detach() {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    }
+    observer.observe(column);
+    return () => { observer.disconnect(); detach(); };
+  }, []);
   return (
     <>
-      {/* Desktop: sticky lit screen, copy scrolls past it */}
+      {/* Desktop: sticky screen, copy scrolls past it */}
       <div className="tour-desktop">
-        <div className="tour-copy">
+        <div ref={copy} className="tour-copy">
           {chapters.map((c, i) => (
-            <motion.div key={i} className="tour-step" onViewportEnter={() => setActive(i)} viewport={{ amount: 0.6 }}
-              animate={{ opacity: reduce || active === i ? 1 : 0.28 }} transition={{ duration: reduce ? 0.15 : 0.4 }}>
-              <div className="tour-rail" aria-hidden><span data-on={active === i} /></div>
+            <motion.div key={i} className="tour-step"
+              animate={{ opacity: reduce || active === i ? 1 : 0.72 }} transition={{ duration: reduce ? 0.15 : 0.4 }}>
+              <span className="tour-count" aria-hidden data-on={active === i}>{i + 1} / {chapters.length}</span>
               <h3 className="feature-copy-headline">{c.title}</h3>
               <div className="feature-copy-body">{c.body}</div>
             </motion.div>
           ))}
         </div>
-        <div className="tour-stage">
+        <div className="tour-stage" aria-hidden="true">
           <div className="tour-sticky">
-            <Device index={sceneFor(active)} />
-            <div className="tour-progress" aria-hidden>
-              {chapters.map((_, i) => <span key={i} data-on={active === i} />)}
-            </div>
+            <SceneScreen index={sceneFor(active)} />
           </div>
         </div>
       </div>
@@ -829,7 +834,9 @@ export function ProductTour({ chapters, scenes }: { chapters: TourChapter[]; sce
           <div key={i} className="tour-mobile-step">
             <h3 className="feature-copy-headline">{c.title}</h3>
             <div className="feature-copy-body">{c.body}</div>
-            <SceneScreen index={sceneFor(i)} />
+            <div aria-hidden="true">
+              {c.mobileScene ?? <SceneScreen index={sceneFor(i)} />}
+            </div>
           </div>
         ))}
       </div>
@@ -852,7 +859,7 @@ export function ProductShowcase() {
   }, [index, inView, reduce]);
   return (
     <div ref={ref}>
-      <Device index={index} />
+      <SceneScreen index={index} />
       <div className="tour-progress">
         {SCENES.map((_, i) => (
           <button key={i} type="button" aria-label={`Show scene ${i + 1}`} aria-pressed={index === i} onClick={() => setIndex(i)}>
@@ -868,44 +875,29 @@ export const TOUR_CSS = `
   .feature-copy-headline { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; color: #F2F2F7; font-size: clamp(30px, 3vw, 42px); line-height: 1.08; margin-bottom: 20px; text-wrap: balance; }
   .feature-copy-body { font-size: 16px; color: #B4B4C3; line-height: 1.8; max-width: 60ch; }
   .tour-desktop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; max-width: 1280px; margin: 0 auto; }
-  .tour-copy { padding: 8vh 0 24vh; }
-  .tour-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding-left: 28px; }
-  .tour-rail { position: absolute; left: 0; top: 50%; height: 120px; width: 2px; transform: translateY(-50%); background: rgba(199, 210, 254, 0.12); border-radius: 2px; overflow: hidden; }
-  .tour-rail span { display: block; width: 100%; height: 100%; background: #818CF8; transform-origin: top; }
+  .tour-copy { position: relative; padding: 8vh 0 24vh; }
+  .tour-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .tour-count { font: italic 22px/1.2 var(--pp-serif); color: #b7b6b3; margin-bottom: 12px; }
+  .tour-count[data-on="true"] { color: var(--pp-stock); }
   .tour-stage { position: relative; }
   .tour-sticky { position: sticky; top: calc(50vh - 280px); padding: 40px 0; }
   .tour-device { position: relative; }
-  .tour-glow {
-    position: absolute; inset: 8% -6% -14% -6%; z-index: 0; pointer-events: none;
-    background: radial-gradient(60% 55% at 50% 45%, rgba(248, 247, 244, 0.22) 0%, rgba(129, 140, 248, 0.20) 38%, rgba(79, 70, 229, 0) 72%);
-    filter: blur(40px);
-  }
   .tour-frame {
-    position: relative; z-index: 1; border-radius: 18px; overflow: hidden;
-    background: #111118; padding: 0 6px 6px;
-    box-shadow: 0 0 0 1px rgba(199, 210, 254, 0.14), 0 60px 120px -40px rgba(0, 0, 0, 0.95), 0 0 80px -20px rgba(129, 140, 248, 0.35);
+    position: relative; overflow: hidden; border-radius: 14px;
+    background: #f8f7f4; font-family: 'Outfit', 'Inter', sans-serif; letter-spacing: .01em;
+    box-shadow: 0 16px 40px -20px #0008;
   }
-  .tour-frame > div:last-child { border-radius: 12px; }
-  .tour-chrome { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px; }
-  .tour-dots { display: flex; gap: 6px; }
-  .tour-dots i { width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); display: block; }
-  .tour-url { flex: 1; text-align: center; font-size: 11px; color: #8C8C9E; background: rgba(255, 255, 255, 0.05); border-radius: 999px; padding: 4px 12px; margin-right: 48px; }
   .tour-progress { display: flex; gap: 6px; justify-content: center; margin-top: 28px; }
   .tour-progress button { display: grid; place-items: center; padding: 0; width: 32px; height: 32px; cursor: pointer; }
   .tour-progress span { width: 28px; height: 4px; background: #A5B4FC; display: block; clip-path: inset(0 10px round 4px); opacity: .35; }
   .tour-progress span[data-on="true"] { clip-path: inset(0 round 4px); opacity: 1; }
-  .tour-rail span[data-on="false"] { transform: scaleY(0); }
   @media (prefers-reduced-motion: no-preference) {
     .tour-progress span { transition: clip-path 200ms cubic-bezier(.23,1,.32,1), opacity 160ms ease; }
-    .tour-rail span { transition: transform 240ms cubic-bezier(.23,1,.32,1); }
   }
   .tour-mobile { display: none; }
   @media (max-width: 1023px) {
     .tour-desktop { display: none; }
     .tour-mobile { display: flex; flex-direction: column; gap: 96px; }
     .tour-mobile-step .tour-device { margin: 32px -14px 0; }
-    .tour-frame { border-radius: 14px; padding: 0 4px 4px; }
-    .tour-chrome { height: 28px; }
-    .tour-url { font-size: 9px; margin-right: 24px; }
   }
 `;

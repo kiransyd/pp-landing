@@ -5,8 +5,9 @@ import React, { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Globe, ChevronDown, Menu, X, Instagram, Twitter } from 'lucide-react';
+import { ChevronDown, Menu, X, Instagram, Twitter } from 'lucide-react';
 import { motion, useScroll, useTransform, useInView, useMotionValue, animate, type Variants } from 'motion/react';
+import { studyLinks } from '@/lib/study';
 import { SignupLink } from '@/components/signup-link';
 
 export const SITE_URL = 'https://practicepapers.io';
@@ -112,7 +113,7 @@ export function Seo({
   css,
   noIndex = false,
 }: SeoProps) {
-  const canonical = `${SITE_URL}${path === '/' ? '' : path}`;
+  const canonical = new URL(path.replace(/\/?$/, '/'), SITE_URL).href;
   const absoluteImage = image.startsWith('http') ? image : `${SITE_URL}${image}`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -161,25 +162,54 @@ export function Seo({
 /* ------------------------------------------------------------------ */
 
 const NAV_LINKS = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
+  { href: '/features/', label: 'Features' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/about/', label: 'About' },
 ];
 
 export const COURSE_LINKS = [
-  { href: '/hsc-maths-standard-2', label: 'Standard 2' },
-  { href: '/hsc-maths-advanced', label: 'Advanced' },
-  { href: '/hsc-maths-extension-1', label: 'Extension 1' },
-  { href: '/hsc-maths-extension-2', label: 'Extension 2' },
-  { href: '/hsc-maths-past-papers', label: 'Past Papers' },
+  { href: '/hsc-maths-standard-2/', label: 'Standard 2' },
+  { href: '/hsc-maths-advanced/', label: 'Advanced' },
+  { href: '/hsc-maths-extension-1/', label: 'Extension 1' },
+  { href: '/hsc-maths-extension-2/', label: 'Extension 2' },
+  { href: '/hsc-maths-past-papers/', label: 'Past Papers' },
 ];
 
 export const BLOG_URL = 'https://blog.practicepapers.io';
 
+function Wordmark() {
+  return (
+    <Link href="/" className="wordmark">
+      PracticePapers
+    </Link>
+  );
+}
+
 export function SiteNav() {
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    function dismiss(event: Event) {
+      if (!nav.current?.contains(event.target as Node)) setMobileNavOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      setMobileNavOpen(false);
+      burger.current?.focus({ preventScroll: true });
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [mobileNavOpen]);
   const { pathname } = useRouter();
-  const isActive = (href: string) => pathname === href || pathname === `${href}/`;
+  const isActive = (href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '');
   const [scrolled, setScrolled] = React.useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -189,29 +219,27 @@ export function SiteNav() {
   }, []);
 
   return (
-    <nav className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
-      <div className="site-nav-bar liquid-glass">
-        <div className="site-nav-left">
-          <Link href="/" className="site-nav-logo"><Globe size={22} />PracticePapers.io</Link>
-          <div className="site-nav-links">
-            {NAV_LINKS.slice(0, 2).map((l) => (
-              <Link key={l.href} href={l.href} className={isActive(l.href) ? 'is-active' : undefined}>{l.label}</Link>
-            ))}
-            <div className="site-nav-courses">
-              <button type="button" aria-haspopup="true">Courses <ChevronDown size={14} /></button>
-              <div className="site-nav-menu">
-                <ul>
-                  {COURSE_LINKS.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
-                </ul>
-              </div>
+    <nav ref={nav} aria-label="Main" className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="site-nav-bar">
+        <Wordmark />
+        <div className="site-nav-links">
+          {NAV_LINKS.slice(0, 2).map((l) => (
+            <Link key={l.href} href={l.href} className={isActive(l.href) ? 'is-active' : undefined}>{l.label}</Link>
+          ))}
+          <div className="site-nav-courses">
+            <button type="button" aria-haspopup="true">Courses <ChevronDown size={14} /></button>
+            <div className="site-nav-menu">
+              <ul>
+                {COURSE_LINKS.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
+              </ul>
             </div>
-            <Link href="/about" className={isActive('/about') ? 'is-active' : undefined}>About</Link>
-            <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link>
           </div>
+          <Link href="/about/" className={isActive('/about/') ? 'is-active' : undefined}>About</Link>
+          <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link>
         </div>
         <div className="site-nav-right">
-          <SignupLink location="nav" className="site-nav-cta liquid-glass">Join the beta</SignupLink>
-          <button type="button" className="site-nav-burger" aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((o) => !o)}>
+          <SignupLink location={mobileNavOpen ? "nav_mobile" : "nav"} className="site-nav-cta">Sign up free</SignupLink>
+          <button ref={burger} type="button" className="site-nav-burger" aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((o) => !o)}>
             {mobileNavOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -222,7 +250,6 @@ export function SiteNav() {
           <p className="site-nav-mobile-label">Courses</p>
           {COURSE_LINKS.map((c) => <Link key={c.href} href={c.href} onClick={() => setMobileNavOpen(false)}>{c.label}</Link>)}
           <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileNavOpen(false)}>Blog</Link>
-          <SignupLink location="nav_mobile" className="site-nav-mobile-cta" onClick={() => setMobileNavOpen(false)}>Join the beta</SignupLink>
         </div>
       )}
     </nav>
@@ -237,10 +264,9 @@ export function PaperSheet({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.35'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-  const radius = useTransform(scrollYProgress, [0, 1], [96, 48]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.975, 1]);
   return (
-    <motion.div ref={ref} className="paper-sheet" style={{ scale: reduce ? 1 : scale, borderRadius: reduce ? 48 : radius }}>
+    <motion.div ref={ref} className="paper-sheet" style={{ scale: reduce ? 1 : scale }}>
       {children}
     </motion.div>
   );
@@ -253,17 +279,20 @@ export function PaperSheet({ children }: { children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="footer">
+      <nav aria-label="Study resources" className="footer-resources">
+        {Object.entries(studyLinks).map(([slug,label])=><Link key={slug} href={'/'+slug+'/'}>{label}</Link>)}
+      </nav>
       <div className="footer-inner">
-        <Link href="/" className="footer-logo">PracticePapers.io</Link>
+        <Wordmark />
         <ul className="footer-links">
-          <li><Link href="/features">Features</Link></li>
-          <li><Link href="/pricing">Pricing</Link></li>
-          <li><Link href="/about">About</Link></li>
+          <li><Link href="/features/">Features</Link></li>
+          <li><Link href="/pricing/">Pricing</Link></li>
+          <li><Link href="/about/">About</Link></li>
           <li><Link href="/#faq">FAQ</Link></li>
-          <li><SignupLink location="footer">Join beta</SignupLink></li>
+          <li><SignupLink location="footer">Sign up free</SignupLink></li>
           <li><Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link></li>
-          <li><Link href="/privacy">Privacy</Link></li>
-          <li><Link href="/terms">Terms</Link></li>
+          <li><Link href="/privacy/">Privacy</Link></li>
+          <li><Link href="/terms/">Terms</Link></li>
         </ul>
         <div className="footer-end">
           <a href="https://www.instagram.com/practicepapers.io" target="_blank" rel="noreferrer" aria-label="PracticePapers on Instagram" className="footer-social"><Instagram size={16} /></a>
@@ -287,7 +316,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]): JsonLd {
       '@type': 'ListItem',
       position: i + 1,
       name: it.name,
-      item: `${SITE_URL}${it.path === '/' ? '' : it.path}`,
+      item: new URL(it.path.replace(/\/?$/, '/'), SITE_URL).href,
     })),
   };
 }
@@ -297,29 +326,11 @@ export function breadcrumbLd(items: { name: string; path: string }[]): JsonLd {
 /* ------------------------------------------------------------------ */
 
 export const NAV_CSS = `
-  /* LIQUID GLASS (same as the hero) */
-  .liquid-glass {
-    background: rgba(129, 140, 248, 0.07);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: inset 0 1px 1px rgba(199, 210, 254, 0.15);
-    position: relative;
-  }
-  .liquid-glass::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
-    background: linear-gradient(180deg, rgba(224,231,255,0.5) 0%, rgba(199,210,254,0.2) 30%, rgba(199,210,254,0.14) 50%, rgba(199,210,254,0.18) 70%, rgba(224,231,255,0.32) 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
-  }
-
-  /* NAV: the hero's glass pill, floating over every page */
-  .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 24px 0; pointer-events: none; }
-  .site-nav-bar, .site-nav-mobile { pointer-events: auto; }
-  .site-nav.is-scrolled .site-nav-bar { background: rgba(10, 10, 16, 0.84); box-shadow: inset 0 1px 1px rgba(199, 210, 254, 0.15), 0 18px 40px -18px rgba(0, 0, 0, 0.75); }
-  .site-nav-bar { max-width: 1024px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-radius: 999px; padding: 6px 6px 6px 22px; background: rgba(12, 12, 20, 0.45); transition: background 0.3s, box-shadow 0.3s; }
-  .site-nav-left { display: flex; align-items: center; gap: 32px; }
-  .site-nav-logo { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
-  .site-nav-links { display: flex; align-items: center; gap: 28px; }
+  .site-nav { position: fixed; inset: 0 0 auto; z-index: 100; padding: 0 5vw; transition: background-color 180ms ease; }
+  .site-nav.is-scrolled { background: #090a0e; box-shadow: 0 1px 0 #ffffff1c; }
+  .site-nav-bar { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+  .wordmark { color: #fffdf6; font-size: 20px; font-weight: 600; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
+  .site-nav-links { display: flex; align-items: center; gap: 30px; margin-right: 6vw; }
   .site-nav-links a, .site-nav-courses > button { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); text-decoration: none; background: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: inherit; transition: color 0.15s; }
   .site-nav-links a:hover, .site-nav-links a.is-active, .site-nav-courses:hover > button, .site-nav-courses:focus-within > button { color: #fff; }
   .site-nav-courses { position: relative; }
@@ -333,18 +344,23 @@ export const NAV_CSS = `
   .site-nav-menu a { display: block; padding: 8px 12px; border-radius: 12px; font-size: 14px; color: rgba(255,255,255,0.8); text-decoration: none; }
   .site-nav-menu a:hover { background: rgba(255,255,255,0.08); color: #fff; }
   .site-nav-right { display: flex; align-items: center; gap: 12px; }
-  .site-nav-cta { display: inline-flex; align-items: center; height: 40px; border-radius: 999px; padding: 0 20px; font-size: 14px; font-weight: 500; color: #fff; text-decoration: none; transition: background 0.2s; }
-  .site-nav-cta:hover { background: rgba(129, 140, 248, 0.16); }
+  .site-nav-cta { background: var(--pp-stock); display: inline-flex; align-items: center; height: 40px; border-radius: 10px; padding: 0 18px; font-size: 14px; font-weight: 600; color: var(--pp-ink-0); text-decoration: none; transition: background 0.2s; }
+  .site-nav-cta:hover { background: var(--pp-stock-hover); }
   .site-nav-burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 999px; background: none; border: 0; color: #fff; cursor: pointer; }
-  .site-nav-mobile { max-width: 1024px; margin: 12px auto 0; padding: 16px; border-radius: 24px; background: rgba(8, 8, 12, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; }
+  @media(min-width: 901px) { .site-nav .site-nav-mobile { display: none; } }
+  .site-nav-mobile { position: absolute; inset: 100% 12px auto; padding: 12px; border-radius: 16px; background: #101015; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; }
   .site-nav-mobile a { padding: 12px; border-radius: 12px; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 16px; }
-  .site-nav-mobile-label { padding: 16px 12px 4px; font-size: 12px; color: rgba(255,255,255,0.45); }
-  .site-nav-mobile .site-nav-mobile-cta { margin-top: 12px; text-align: center; background: var(--pp-accent); border-radius: 999px; font-weight: 500; }
+  .site-nav-mobile-label { padding: 16px 12px 4px; font-size: 13px; color: #bbb9bc; }
 
   @media (max-width: 900px) {
-    .site-nav { padding: 12px 12px 0; }
+    .site-nav { padding: 0 12px 0 18px; }
     .site-nav-links { display: none; }
-    .site-nav-cta { display: none; }
+    .site-nav-cta { padding:0 13px; height:36px; font-size:13px; white-space:nowrap }
+    .site-nav-bar { min-height: 64px; }
+    .site-nav-right { gap:3px }
+    .wordmark { font-size: 18px; }
+    .site-nav-mobile { overflow-y:auto;max-height:calc(100dvh - 88px) }
+    @media(max-width:370px){.site-nav-cta {font-size:12px;padding:0 10px}}
     .site-nav-burger { display: inline-flex; }
   }
 `;
@@ -357,7 +373,9 @@ export const SITE_CSS = `
      ============================================================ */
   :root {
     color-scheme: dark;
-    --pp-ink-0: #07070B;
+    --pp-ink-0: #08090c;
+    --pp-stock: #ffedc7;
+    --pp-stock-hover: #ffdf9c;
     --pp-ink-1: #0E0E15;
     --pp-ink-2: #15151F;
     --pp-line: rgba(199, 210, 254, 0.10);
@@ -365,14 +383,12 @@ export const SITE_CSS = `
     --pp-text: #F2F2F7;
     --pp-text-2: #B4B4C3;
     --pp-text-3: #8C8C9E;
-    --pp-accent: #4F46E5;
-    --pp-accent-hover: #5D55F0;
     --pp-accent-text: #A5B4FC;
     --pp-serif: 'Instrument Serif', Georgia, serif;
   }
   /* In the base layer so Tailwind utilities (used by the app screens) still win */
   @layer base { *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } }
-  html { scroll-behavior: smooth; }
+  @media(prefers-reduced-motion:no-preference){html { scroll-behavior: smooth; }}
   html:root { background: var(--pp-ink-0); scrollbar-color: #2A2A3B var(--pp-ink-0); }
   html body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -389,7 +405,7 @@ export const SITE_CSS = `
 
   /* TYPE */
   .page-hero-title, .section-headline, .dive-title, .feat-card-title, .faq-headline,
-  .cta-band-title, .about-belief-q, .about-value-title, .stat-num, .pricing-price, .feat-grid-headline {
+  .cta-band-title, .about-belief-q, .about-value-title, .stat-num, .feat-grid-headline {
     font-family: var(--pp-serif); font-weight: 400; letter-spacing: -0.01em; text-wrap: balance;
   }
   .section-headline, .feat-grid-headline, .faq-headline { font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; color: var(--pp-text); margin-bottom: 24px; }
@@ -397,13 +413,17 @@ export const SITE_CSS = `
   /* BUTTONS — the hero's two shapes */
   .btn-primary, .btn-white, .btn-dark {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--pp-accent); color: #fff; font-size: 15px; font-weight: 500;
-    padding: 14px 30px; border-radius: 999px; text-decoration: none;
-    box-shadow: 0 12px 32px -12px rgba(79, 70, 229, 0.8);
-    transition: background 0.2s, box-shadow 0.2s;
+    background: var(--pp-stock); color: var(--pp-ink-0); font-size: 15px; font-weight: 600;
+    padding: 14px 24px; border-radius: 12px; text-decoration: none;
+    transition: background-color 160ms ease;
   }
-  .btn-dark { display: flex; width: 100%; }
-  .btn-primary:hover, .btn-white:hover, .btn-dark:hover { background: var(--pp-accent-hover); }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-primary svg { transition: transform 180ms ease-out; }
+    .btn-primary:hover svg { transform: translateX(3px); }
+  }
+  .btn-dark { background: #18181b; color:white; }
+  .btn-primary:hover, .btn-white:hover { background: var(--pp-stock-hover); }
+  .btn-dark:hover { background: #34343b; }
   .btn-outline {
     display: flex; width: 100%; align-items: center; justify-content: center;
     background: rgba(129, 140, 248, 0.06); color: var(--pp-text); font-size: 15px; font-weight: 500;
@@ -419,22 +439,18 @@ export const SITE_CSS = `
   .page-hero-inner { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
   .page-hero-title { font-size: clamp(44px, 6vw, 80px); line-height: 1.0; color: #fff; margin-bottom: 28px; }
   .page-hero-sub { font-size: 18px; color: var(--pp-text-2); line-height: 1.7; max-width: 620px; margin: 0 auto 40px; }
-  .page-hero-glow { position: absolute; top: -260px; left: 50%; transform: translateX(-50%); width: 1100px; height: 700px; background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.32) 0%, rgba(79, 70, 229, 0.08) 45%, transparent 70%); pointer-events: none; z-index: 0; }
-  .hero-badge { display: inline-block; font-size: 13px; font-weight: 500; color: var(--pp-accent-text); padding: 7px 18px; border-radius: 999px; margin-bottom: 28px; }
 
   /* SECTIONS */
   .section { padding: 140px 40px; position: relative; }
   .section-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
   .section-dark { overflow: hidden; }
-  .section-dark::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 1000px; height: 600px; background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.2) 0%, transparent 65%); pointer-events: none; }
 
   /* PAPER SHEET */
   .paper-sheet {
     --pp-paper: #F3F0E8; --pp-paper-2: #FBF9F4; --pp-ink: #0B0B12; --pp-ink-2: #3E3E4C; --pp-ink-3: #66667A;
     --pp-rule: rgba(11, 11, 18, 0.10); --pp-rule-strong: rgba(11, 11, 18, 0.16);
     position: relative; z-index: 2; background: var(--pp-paper); color: var(--pp-ink);
-    border-radius: 48px; overflow: hidden; transform-origin: 50% 0%;
-    box-shadow: 0 -40px 120px -40px rgba(79, 70, 229, 0.35);
+    border-radius: 22px; overflow: hidden; transform-origin: 50% 0%;
   }
   .paper-sheet::before {
     content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -477,31 +493,10 @@ export const SITE_CSS = `
 
   /* CTA BAND */
   .cta-band { padding: 160px 40px; text-align: center; position: relative; overflow: hidden; }
-  .cta-band::before { content: ''; position: absolute; bottom: -300px; left: 50%; transform: translateX(-50%); width: 1000px; height: 700px; background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.25) 0%, transparent 65%); pointer-events: none; }
   .cta-band-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
   .cta-band-title { font-size: clamp(40px, 5vw, 68px); line-height: 1.02; color: #fff; margin-bottom: 24px; }
   .cta-band-sub { font-size: 18px; color: var(--pp-text-2); line-height: 1.7; margin: 0 auto 40px; max-width: 52ch; }
   .cta-band-micro { font-size: 13px; color: var(--pp-text-3); margin-top: 16px; }
-
-  /* PRICING — paper cards, Smart is a piece of the night */
-  .pricing-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
-  .pricing-card { background: var(--pp-paper-2, rgba(255,255,255,0.04)); border: 1px solid var(--pp-rule-strong, var(--pp-line)); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; box-shadow: 0 24px 50px -36px rgba(11, 11, 18, 0.4); }
-  .pricing-card > div:last-child { margin-top: auto; }
-  .pricing-card.recommended { background: radial-gradient(120% 80% at 50% 0%, rgba(79, 70, 229, 0.45) 0%, rgba(79, 70, 229, 0) 60%), #0B0B14; border-color: rgba(129, 140, 248, 0.45); box-shadow: 0 50px 90px -40px rgba(49, 46, 129, 0.75); color: #F2F2F7; }
-  .pricing-recommended-badge { align-self: flex-start; font-size: 11px; font-weight: 600; background: rgba(129, 140, 248, 0.16); color: var(--pp-accent-text); border: 1px solid rgba(129, 140, 248, 0.35); padding: 4px 12px; border-radius: 999px; margin-bottom: 20px; }
-  .pricing-plan-name { font-size: 15px; font-weight: 600; color: var(--pp-ink, var(--pp-text)); margin-bottom: 8px; }
-  .pricing-price { font-size: 64px; line-height: 1; color: var(--pp-ink, var(--pp-text)); margin-bottom: 10px; }
-  .pricing-price span { font-family: 'Inter', sans-serif; font-size: 15px; color: var(--pp-ink-3, var(--pp-text-3)); }
-  .pricing-descriptor { font-size: 14px; color: var(--pp-ink-2, var(--pp-text-2)); margin-bottom: 28px; line-height: 1.5; }
-  .pricing-divider { border: none; border-top: 1px solid var(--pp-rule, var(--pp-line)); margin-bottom: 24px; }
-  .pricing-features { list-style: none; margin-bottom: 32px; }
-  .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--pp-ink-2, var(--pp-text-2)); margin-bottom: 12px; line-height: 1.5; }
-  .pricing-features li svg { flex-shrink: 0; margin-top: 2px; color: #4338CA; }
-  .pricing-card.recommended .pricing-plan-name, .pricing-card.recommended .pricing-price { color: #F2F2F7; }
-  .pricing-card.recommended .pricing-descriptor, .pricing-card.recommended .pricing-features li { color: #C4C4D4; }
-  .pricing-card.recommended .pricing-price span { color: #9A9AAE; }
-  .pricing-card.recommended .pricing-divider { border-top-color: rgba(199, 210, 254, 0.14); }
-  .pricing-card.recommended .pricing-features li svg { color: #A5B4FC; }
 
   /* FAQ (night) */
   .faq-section { padding: 140px 40px; }
@@ -546,8 +541,13 @@ export const SITE_CSS = `
   /* FOOTER */
   .footer { background: var(--pp-ink-0); border-top: 1px solid var(--pp-line); padding: 48px 40px; }
   .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-  .footer-logo { font-size: 15px; font-weight: 600; color: var(--pp-text); text-decoration: none; letter-spacing: -0.02em; }
-  .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+  .footer .wordmark { font-size: 16px; }
+  .footer-resources { max-width:1200px; margin:0 auto 32px; padding-bottom:28px; border-bottom:1px solid var(--pp-line-strong); display:flex; flex-wrap:wrap; gap:12px 26px; font-size:14px; color:#dedddb; }
+  @media(max-width: 680px) {
+    .footer-resources { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  }
+  .footer-resources a:hover {text-decoration:underline}
+  .footer-links { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
   .footer-links a { font-size: 13px; color: var(--pp-text-3); text-decoration: none; transition: color 0.15s; }
   .footer-links a:hover { color: var(--pp-text); }
   .footer-copy { font-size: 12px; color: var(--pp-text-3); }
@@ -562,15 +562,13 @@ export const SITE_CSS = `
     .page-hero { padding: 128px 20px 64px; }
     .section, .faq-section { padding: 96px 20px; }
     .cta-band { padding: 112px 20px; }
-    .paper-sheet { border-radius: 28px; }
+    .paper-sheet { border-radius: 16px; }
     .night + .paper-sheet, .paper-sheet + .night { margin-top: -28px; }
     .paper-sheet + .night > section:first-child { padding-top: 124px; }
     .night + .paper-sheet > section:first-child, .night + .paper-sheet > div:first-child { padding-top: 96px; }
     .feat-grid { grid-template-columns: 1fr; gap: 40px; }
     .dive-block { grid-template-columns: 1fr; gap: 40px; }
     .stat-row { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
-    .pricing-cards { grid-template-columns: 1fr; }
-    .pricing-card { padding: 28px; }
     .about-values { grid-template-columns: 1fr; gap: 40px; }
     .about-prose p { font-size: 17px; }
     .btn-white { width: 100%; }

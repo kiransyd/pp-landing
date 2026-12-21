@@ -28,23 +28,30 @@ const PRICING_FAQ = [
   },
   {
     q: 'Can I cancel any time?',
-    a: 'There is nothing to cancel during free early access. Once paid plans launch, you can cancel any time from your account settings. No phone calls, no retention hoops.',
+    a: 'There is nothing to cancel during free early access. Once paid plans launch, you can cancel any time from your account settings.',
   },
 ];
 
 const EARLY_ACCESS_FEATURES = [
   'Advanced, Extension 1 and Extension 2 papers',
   'Step-by-step worked solutions',
-  'Practice by topic and build your own paper',
-  'Weak areas tracking',
-  'Isaac, the AI maths tutor',
+  'Timed mock exams and printable worksheets',
+  'Weak areas and syllabus progress',
+  'Isaac hints and follow-up explanations',
 ];
 
 const PAGE_CSS = `
-  .pricing-page-wrap { max-width: 920px; margin: 0 auto; }
-  .pricing-fine-print { font-size: 13px; color: var(--pp-ink-3); max-width: 520px; margin: 32px auto 0; line-height: 1.6; text-align: center; }
-  .pricing-faq-wrap { max-width: 760px; margin: 0 auto; }
-  .pricing-price.pricing-price-soon { font-size: 40px; line-height: 1.05; }
+  .night + .paper-sheet > .plans:first-child { padding-block: clamp(56px, 6vw, 96px); }
+  .pricing-page-wrap { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; }
+  .pricing-page-wrap p { color: var(--pp-ink-2); margin-bottom: 18px; }
+  .pricing-features { list-style: none; margin: 0 0 28px; }
+  .pricing-features li { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .pricing-features svg { color: #086747; flex-shrink: 0; align-self: center; }
+  .pricing-faq-wrap { max-width: 760px; }
+  .pricing-faq-wrap .faq-headline { margin-bottom: 42px; }
+  @media(max-width: 800px) {
+    .pricing-page-wrap { grid-template-columns: 1fr; gap: 56px; max-width: 540px; }
+  }
 `;
 
 function PricingFaq() {
@@ -91,7 +98,7 @@ export default function PricingPage() {
       description: 'Free during early access. No credit card required.',
       price: '0',
       priceCurrency: 'AUD',
-      url: `${SITE_URL}/pricing`,
+      url: `${SITE_URL}/pricing/`,
       availability: 'https://schema.org/InStock',
     },
   };
@@ -112,50 +119,34 @@ export default function PricingPage() {
         css={SITE_CSS + PAGE_CSS}
       />
 
+      <SiteNav />
       <div className="night">
-        <SiteNav />
-
         {/* HERO */}
         <header className="page-hero">
-          <div className="page-hero-glow" />
-          <motion.div className="page-hero-inner" initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-            <span className="hero-badge liquid-glass">Free during early access</span>
-            <h1 className="page-hero-title">Simple pricing. No surprises.</h1>
-            <p className="page-hero-sub">PracticePapers is free while we&apos;re in early access. No per-paper fees, no upsells, no dark patterns. Premium plans arrive in early 2027, and you&apos;ll hear about them first.</p>
+          <motion.div className="page-hero-inner" initial={false} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+            <h1 className="page-hero-title">How much will this cost?</h1>
+            <p className="page-hero-sub">It’s free during early access. You don’t need a credit card.</p>
           </motion.div>
         </header>
       </div>
 
-      {/* PLANS — on paper */}
       <PaperSheet>
-        <section className="section">
+        <section className="section plans">
           <div className="pricing-page-wrap">
-            <div className="pricing-cards">
-              {/* Early access: free now */}
-              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="pricing-card recommended">
-                <div className="pricing-recommended-badge">Available now</div>
-                <div className="pricing-plan-name">Early access</div>
-                <div className="pricing-price">Free</div>
-                <p className="pricing-descriptor">Everything that&apos;s available today, free while we&apos;re in early access.</p>
-                <hr className="pricing-divider" />
-                <ul className="pricing-features">
-                  {EARLY_ACCESS_FEATURES.map((f) => (
-                    <li key={f}><CheckIcon />{f}</li>
-                  ))}
-                </ul>
-                <div><SignupLink location="pricing_card" plan="early_access" className="btn-dark">Start free</SignupLink></div>
-              </motion.div>
-
-              {/* Premium: later */}
-              <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.08 }} className="pricing-card">
-                <div className="pricing-plan-name">Premium</div>
-                <div className="pricing-price pricing-price-soon">Coming early 2027</div>
-                <p className="pricing-descriptor">Paid plans for after early access. We&apos;ll share what Premium includes and what it costs before anything changes.</p>
-                <hr className="pricing-divider" />
-                <p className="pricing-descriptor">Start free now and you&apos;ll hear about Premium first.</p>
-              </motion.div>
+            <div>
+              <h2 className="section-headline">What’s included?</h2>
+              <ul className="pricing-features">
+                {EARLY_ACCESS_FEATURES.map((f) => (
+                  <li key={f}><CheckIcon />{f}</li>
+                ))}
+              </ul>
+              <SignupLink location="pricing_card" plan="early_access" className="btn-dark">Start practising free</SignupLink>
             </div>
-            <p className="pricing-fine-print">Free during early access. No credit card required.</p>
+            <div>
+              <h2 className="section-headline">What happens in 2027?</h2>
+              <p>We plan to introduce Premium in early 2027. We’ll let you know what’s included and how much it costs before early access ends.</p>
+              <p>Sign up during early access and you’ll qualify for founding-member pricing.</p>
+            </div>
           </div>
         </section>
       </PaperSheet>
@@ -165,7 +156,6 @@ export default function PricingPage() {
         <section className="faq-section">
           <div className="faq-inner pricing-faq-wrap">
             <h2 className="faq-headline">Pricing questions</h2>
-            <p className="faq-sub">The honest answers, before you commit anything.</p>
             <PricingFaq />
           </div>
         </section>
@@ -173,10 +163,10 @@ export default function PricingPage() {
         {/* CTA */}
         <section className="cta-band">
           <div className="cta-band-inner">
-            <h2 className="cta-band-title">Try everything free while we&apos;re in beta.</h2>
-            <p className="cta-band-sub">Full access to every feature, no credit card, founding-member pricing locked in for when we launch.</p>
-            <SignupLink location="pricing_cta" className="btn-white">Join the beta, it&apos;s free</SignupLink>
-            <p className="cta-band-micro">No credit card. No catch.</p>
+            <h2 className="cta-band-title">Ready to try a paper?</h2>
+            <p className="cta-band-sub">Join during early access to lock in founding-member pricing when Premium launches.</p>
+            <SignupLink location="pricing_cta" className="btn-white">Start practising free</SignupLink>
+            <p className="cta-band-micro">Free during early access. No credit card required.</p>
           </div>
         </section>
 

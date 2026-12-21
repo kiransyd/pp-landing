@@ -5,7 +5,7 @@ export default function Document() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'PracticePapers.io',
-    url: 'https://practicepapers.io',
+    url: 'https://practicepapers.io/',
     logo: 'https://practicepapers.io/og-pp.png',
     description:
       'HSC Mathematics practice platform for Year 11 and 12 students in NSW, Australia: real HSC-style questions, worked solutions, weak-area tracking, and an AI maths tutor.',
@@ -16,7 +16,7 @@ export default function Document() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'PracticePapers.io',
-    url: 'https://practicepapers.io',
+    url: 'https://practicepapers.io/',
     inLanguage: 'en-AU',
   }
 
@@ -53,7 +53,8 @@ export default function Document() {
           }}
         />
         <noscript>
-          <img
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt=""
             height="1"
             width="1"
             style={{ display: 'none' }}
@@ -74,6 +75,7 @@ export default function Document() {
         />
       </Head>
       <body>
+        <noscript><style>{'main * { opacity:1 !important; filter:none !important; animation:none !important }'}</style></noscript>
         <Main />
         <NextScript />
       </body>

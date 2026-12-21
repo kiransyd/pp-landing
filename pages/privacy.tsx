@@ -7,7 +7,7 @@ export default function Privacy() {
       <Head>
         <title>Privacy Policy | PracticePapers.io</title>
         <meta name="description" content="How PracticePapers.io collects, uses, and protects your data." />
-        <link rel="canonical" href="https://practicepapers.io/privacy" />
+        <link rel="canonical" href="https://practicepapers.io/privacy/" />
         <meta name="robots" content="index, follow" />
       </Head>
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '80px 24px', fontFamily: 'Inter, system-ui, sans-serif', lineHeight: 1.7, color: '#09090B' }}>
