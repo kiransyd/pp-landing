@@ -28,12 +28,12 @@ const faqLd = {
 
 const props: CoursePageProps = {
   metaTitle: "HSC Maths Standard 2 Topic Practice | PracticePapers.io",
-  metaDescription: "Practise HSC Maths Standard 2 by topic with worked solutions. Try an annuities question free. Full practice papers are coming soon.",
+  metaDescription: "Practise HSC Maths Standard 2 by topic with worked solutions. Try six free questions on networks and financial maths. Full practice papers are coming soon.",
   path: '/hsc-maths-standard-2',
   jsonLd: [jsonLd, faqLd],
   badge: "Topic practice available now",
-  h1: "HSC Maths Standard 2 practice by topic",
-  sub: "Practise financial maths, statistics and networks with worked solutions. Try a question without an account. Full Standard 2 papers are coming soon.",
+  h1: "HSC Maths Standard 2 practice questions",
+  sub: "Trace a critical path, calculate loan repayments and find a break-even point. Try all six parts free, with hints and worked solutions. Full Standard 2 practice papers are coming soon.",
   heroCtaLabel: "Start Standard 2 practice",
   ctaButtonLabel: "Practise Standard 2 free",
   introHeading: "What is HSC Mathematics Standard 2?",
@@ -54,14 +54,7 @@ const props: CoursePageProps = {
     { icon: 'tracking', title: "Weak-Areas Tracking", body: "As you mark your answers, PracticePapers shows which topics are costing you marks." },
     { icon: 'isaac', title: "Isaac AI Tutor", body: "Stuck on a step? Isaac explains it in plain language." },
   ],
-  comparison: [
-    ["Mark yourself against worked solutions", "yes", "no", "partial: Manual"],
-    ["Worked solutions", "yes: Every question", "partial: Some", "yes"],
-    ["Weak-areas tracking", "yes: Automatic", "no", "partial: Subjective"],
-    ["AI tutor (multi-language)", "yes", "no", "no"],
-    ["Available 24/7", "yes", "yes", "no: Scheduled"],
-    ["Cost", "Free (beta)", "Free", "$40-80/hr"],
-  ],
+
   faqs: courseFaqs,
   ctaHeading: "Choose your first Standard 2 topic",
   ctaSub: "Sign up for free topic practice. No credit card required.",

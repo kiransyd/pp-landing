@@ -4,10 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { motion } from 'motion/react';
-import { Check, X, Minus, Target, BookOpenCheck, BarChart3, MessageCircle, ChevronDown } from 'lucide-react';
+import { Target, BookOpenCheck, BarChart3, MessageCircle, ChevronDown } from 'lucide-react';
 import { SiteNav, SiteFooter, Seo, SITE_CSS, PaperSheet, itemVariant, containerVariant } from '@/components/site-chrome';
 import { SceneScreen, TOUR_CSS } from '@/components/product-tour';
-import { FreeQuestion, PastPaperSample } from './free-practice';
+import { pageCourse } from '@/lib/appLink';
+import { FreeQuestion } from './free-practice';
 import { SignupLink } from '@/components/signup-link';
 
 export interface CourseTopic { glyph: string; title: string; body: string }
@@ -28,8 +29,6 @@ export interface CoursePageProps {
   topics: CourseTopic[];
   helpsHeading: string;
   helps: CourseHelp[];
-  /** [feature, PracticePapers, Past papers (PDF), Tutoring]; cells may start with "yes", "no" or "partial", then ": note" */
-  comparison: [string, string, string, string][];
   faqs: CourseFaq[];
   ctaHeading: string;
   ctaSub: string;
@@ -64,28 +63,9 @@ const studyLinks: Record<string, [string, string][]> = {
     ['hsc-extension-2-past-papers', 'Extension 2 linked questions from the 2026 exam'],
     ['hsc-extension-2-complex-multiplication', 'Rotate a complex number'],
   ],
-  '/hsc-maths-past-papers': [
-    ['hsc-maths-past-papers', 'Find 2020–2026 questions by course and topic'],
-    ['hsc-maths-syllabus-explained', 'Check the 2027 exam changes'],
-  ],
 };
 
 const HELP_ICON = { target: Target, solutions: BookOpenCheck, tracking: BarChart3, isaac: MessageCircle };
-
-function Cell({ value }: { value: string }) {
-  const m = value.match(/^(yes|no|partial)(?::\s*(.*))?$/i);
-  if (!m) return <span>{value}</span>;
-  const kind = m[1].toLowerCase();
-  const note = m[2];
-  const Icon = kind === 'yes' ? Check : kind === 'no' ? X : Minus;
-  const label = kind === 'yes' ? 'Yes' : kind === 'no' ? 'No' : 'Partly';
-  return (
-    <span className={`course-cell course-cell-${kind}`}>
-      <Icon size={16} strokeWidth={2.5} aria-label={label} />
-      {note && <span>{note}</span>}
-    </span>
-  );
-}
 
 export function CoursePage(p: CoursePageProps) {
   const { pathname } = useRouter();
@@ -93,24 +73,23 @@ export function CoursePage(p: CoursePageProps) {
     <>
       <Seo title={p.metaTitle} description={p.metaDescription} path={p.path} jsonLd={p.jsonLd} css={SITE_CSS + TOUR_CSS + COURSE_CSS} />
 
+      <SiteNav />
       <div className="night">
-        <SiteNav />
         <header className="page-hero course-hero">
           <div className="page-hero-glow" />
           <motion.div className="page-hero-inner" variants={containerVariant} initial="hidden" animate="visible">
             {p.badge && <motion.span variants={itemVariant} className="hero-badge liquid-glass">{p.badge}</motion.span>}
             <motion.h1 variants={itemVariant} className="page-hero-title">{p.h1}</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">{p.sub}</motion.p>
-            {p.path === '/hsc-maths-past-papers' && <PastPaperSample />}
             <motion.div variants={itemVariant} className="course-hero-ctas">
-              {p.path !== '/hsc-maths-past-papers' && <a href="#free-question" className="course-btn-glass liquid-glass">Try a free question</a>}
+              <a href="#free-question" className="course-btn-glass liquid-glass">Try the practice set</a>
               <SignupLink location="course_hero" className="btn-primary">{p.heroCtaLabel ?? 'Start practising free'}</SignupLink>
               <Link href="https://blog.practicepapers.io/hsc-maths-formula-sheet/" className="course-btn-glass liquid-glass">View formula sheet</Link>
             </motion.div>
             <motion.nav variants={itemVariant} className="course-tabs" aria-label="HSC Maths courses">
               {COURSES.map((c) => {
                 const on = pathname === c.href || pathname === `${c.href}/`;
-                return <Link key={c.href} href={c.href} className={on ? 'is-active' : undefined} aria-current={on ? 'page' : undefined}>{c.label}</Link>;
+                return <Link key={c.href} href={c.href==='/hsc-maths-past-papers'?c.href+'/?course='+pageCourse(p.path):c.href} className={on ? 'is-active' : undefined} aria-current={on ? 'page' : undefined}>{c.label}</Link>;
               })}
             </motion.nav>
           </motion.div>
@@ -118,7 +97,7 @@ export function CoursePage(p: CoursePageProps) {
       </div>
 
       <PaperSheet>
-        {p.path !== '/hsc-maths-past-papers' && <FreeQuestion key={p.path} path={p.path} />}
+        <FreeQuestion key={p.path} path={p.path} />
         <section className="section">
           <div className="section-inner">
             <div className="course-intro">
@@ -126,6 +105,7 @@ export function CoursePage(p: CoursePageProps) {
               <div>
                 <p className="course-intro-body">{p.intro}</p>
                 {studyLinks[p.path] && <nav aria-label="Free study guides" className="course-study">
+                  <a href={'/hsc-maths-past-papers/?course=' + pageCourse(p.path)}>Browse official papers and marking guides →</a>
                   {studyLinks[p.path].map(([slug, label]) =>
                     <a key={slug} href={'https://blog.practicepapers.io/blog/' + slug + '/'}>{label} <span aria-hidden="true">↗</span></a>
                   )}
@@ -174,23 +154,6 @@ export function CoursePage(p: CoursePageProps) {
           </div>
         </section>
 
-        <section className="section course-compare-section">
-          <div className="section-inner">
-            <h2 className="section-headline">PracticePapers vs other HSC Maths resources</h2>
-            <div className="course-table-wrap">
-              <table className="course-table">
-                <thead>
-                  <tr><th>Feature</th><th className="is-us">PracticePapers</th><th>Past papers (PDF)</th><th>Tutoring</th></tr>
-                </thead>
-                <tbody>
-                  {p.comparison.map(([f, a, b, c]) => (
-                    <tr key={f}><td>{f}</td><td className="is-us"><Cell value={a} /></td><td><Cell value={b} /></td><td><Cell value={c} /></td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
       </div>
 
       <PaperSheet>
@@ -250,20 +213,6 @@ const COURSE_CSS = `
   .course-help-icon { color: var(--pp-accent-text); flex-shrink: 0; margin-top: 4px; }
   .course-help-title { font-size: 17px; font-weight: 600; color: var(--pp-text); margin-bottom: 4px; }
   .course-help-body { font-size: 15px; line-height: 1.7; color: var(--pp-text-2); max-width: 52ch; }
-
-  .course-compare-section { padding-top: 40px; }
-  .course-table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 20px; border: 1px solid var(--pp-line); background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); }
-  .course-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
-  .course-table th { text-align: left; font-size: 13px; font-weight: 600; color: var(--pp-text-3); padding: 18px 22px; border-bottom: 1px solid var(--pp-line); }
-  .course-table td { padding: 16px 22px; color: var(--pp-text-2); border-bottom: 1px solid var(--pp-line); }
-  .course-table tr:last-child td { border-bottom: 0; }
-  .course-table td:first-child { color: var(--pp-text); font-weight: 500; }
-  .course-table .is-us { background: rgba(79, 70, 229, 0.10); }
-  .course-table th.is-us { color: var(--pp-accent-text); }
-  .course-cell { display: inline-flex; align-items: center; gap: 8px; }
-  .course-cell-yes svg { color: #34D399; }
-  .course-cell-no svg { color: #F87171; }
-  .course-cell-partial svg { color: #FBBF24; }
 
   .course-faq { max-width: 780px; margin: 0 auto; }
   .course-faq .section-headline { margin-bottom: 48px; }

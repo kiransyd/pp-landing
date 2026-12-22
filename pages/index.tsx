@@ -37,15 +37,15 @@ const itemVariant: Variants = {
 // FAQ content — also serialised into FAQPage structured data for SEO
 const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   {
-    q: 'Past papers are free on the NESA website. Why pay for this?',
-    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. All of this is free during early access.',
+    q: 'Can I use past papers without an account?',
+    a: 'Yes. Search the official NESA papers by topic or year, open the marking guides and build a printable checklist. The app also offers original practice questions with worked solutions.',
     aHtml: (
-      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. All of this is free during early access.</>
+      <>Yes. Search the <Link href="/hsc-maths-past-papers/">official NESA papers</Link> by topic or year, open the marking guides and build a printable checklist. The app also offers original practice questions with worked solutions.</>
     ),
   },
   {
     q: 'Which courses and year levels does it cover?',
-    a: 'PracticePapers covers NSW HSC Mathematics Advanced, Extension 1 and Extension 2, plus Standard 2 topic practice. Full Standard 2 papers are coming soon. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
+    a: 'Year 11 and 12 students can practise topics in Standard 2, Advanced, Extension 1 and Extension 2. Original full papers are available for Advanced and both Extension courses. Full Standard 2 practice papers are coming soon.',
   },
   {
     q: 'Is the content based on the NSW HSC syllabus?',
@@ -53,7 +53,7 @@ const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   },
   {
     q: 'Where do the questions come from?',
-    a: 'The bank is made up of past-paper-style HSC questions across all course levels, formatted exactly like the real exam, each with a complete step-by-step worked solution. You can practise a full paper or drill a single topic across many papers at once.',
+    a: 'PracticePapers writes original HSC-style questions and worked solutions. The separate past paper archive links to the official NESA exam papers and marking guidelines.',
   },
   {
     q: 'Does Isaac, the AI tutor, just give my child the answers?',
@@ -248,7 +248,7 @@ function CinematicHero() {
               <ArrowRight size={18} className="hero-link-arrow" />
             </SignupLink>
             <Link href="#free-question" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
-              Try a free question
+              Try the practice set
             </Link>
           </div>
           <p className="text-sm text-white/70">Free during the beta. No credit card.</p>
@@ -286,7 +286,7 @@ export default function Home() {
         <meta name="description" content="Real HSC-style questions, worked solutions, and a tool that learns where you're going wrong. Join the beta free." />
         <link rel="canonical" href="https://practicepapers.io/" />
         <meta property="og:title" content="HSC Maths Practice Papers | PracticePapers.io" />
-        <meta property="og:description" content="Band 6 maths students don't study more. Aim for <em>Band 6.</em> Join the beta free." />
+        <meta property="og:description" content="Try a free HSC maths practice set with diagrams, hints and worked solutions. Browse official NESA papers by topic and year." />
         <meta property="og:url" content="https://practicepapers.io/" />
         <meta property="og:image" content="/og-pp.png" />
         <meta property="og:image:width" content="1200" />
@@ -294,7 +294,7 @@ export default function Home() {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="HSC Maths Practice Papers | PracticePapers.io" />
-        <meta name="twitter:description" content="Band 6 maths students don't study more. Aim for <em>Band 6.</em> Join the beta free." />
+        <meta name="twitter:description" content="Try a free HSC maths practice set with diagrams, hints and worked solutions. Browse official NESA papers by topic and year." />
         <meta name="twitter:image" content="/og-pp.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -1600,7 +1600,7 @@ export default function Home() {
           <motion.div variants={itemVariant}>
             <h2 className="solution-headline">Stop reviewing. Start doing.</h2>
             <p className="solution-body">
-              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions across Advanced, Extension 1 and Extension 2 and topic questions for Standard 2, attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice, with the feedback loop that actually makes it stick before your exam.
+              Choose a topic or sit a timed paper. Compare each step with a worked solution, mark your answer and see which topics to revisit next.
             </p>
           </motion.div>
           <motion.div className="feature-cards" variants={containerVariant}>
@@ -1698,7 +1698,7 @@ export default function Home() {
           chapters={[
             {
               title: 'Every topic. Every paper. One place.',
-              body: <p>Browse by course (Advanced, Extension 1, Extension 2 or Standard 2), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
+              body: <p>Choose your course and open a syllabus topic. Select the skills you want to practise and see how many questions match before you start.</p>,
             },
             {
               title: 'See the question first. Attempt it. Then check your work.',
@@ -1873,7 +1873,7 @@ export default function Home() {
           <FaqAccordion />
           <p className="faq-foot">
             Want to practise without an account?{' '}
-            <a href={BLOG_URL + '/blog/hsc-maths-past-papers/'}>Find past HSC questions by topic</a>,{' '}
+            <Link href="/hsc-maths-past-papers/#question-finder">Find past HSC questions by topic</Link>,{' '}
             <a href={BLOG_URL + '/blog/hsc-maths-by-topic/'}>print a practice worksheet</a> or{' '}
             <a href={BLOG_URL + '/hsc-maths-formula-sheet/'}>search the maths formula sheet</a>.
           </p>

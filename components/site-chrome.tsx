@@ -180,7 +180,7 @@ export const COURSE_LINKS = [
 
 export const BLOG_URL = 'https://blog.practicepapers.io';
 const RESOURCES = [
-  { label: 'Past paper finder', href: BLOG_URL + '/blog/hsc-maths-past-papers/' },
+  { label: 'Past paper finder', href: '/hsc-maths-past-papers/#question-finder' },
   { label: 'Topic worksheets', href: BLOG_URL + '/blog/hsc-maths-by-topic/#worksheet' },
   { label: 'Formula sheet', href: BLOG_URL + '/hsc-maths-formula-sheet/' },
   { label: 'Study guides', href: BLOG_URL + '/' },
