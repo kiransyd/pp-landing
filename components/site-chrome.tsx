@@ -179,8 +179,73 @@ export const COURSE_LINKS = [
 ];
 
 export const BLOG_URL = 'https://blog.practicepapers.io';
+const RESOURCES = [
+  { label: 'Past paper finder', href: BLOG_URL + '/blog/hsc-maths-past-papers/' },
+  { label: 'Topic worksheets', href: BLOG_URL + '/blog/hsc-maths-by-topic/#worksheet' },
+  { label: 'Formula sheet', href: BLOG_URL + '/hsc-maths-formula-sheet/' },
+  { label: 'Study guides', href: BLOG_URL + '/' },
+];
+
+type NavMenu = 'courses' | 'resources';
 
 export function SiteNav() {
+  const [openMenu, setOpenMenu] = React.useState<{ id: NavMenu; pinned: boolean } | null>(null);
+  const linksRef = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!openMenu) return;
+    const trigger = linksRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
+    const onOutsidePress = (event: PointerEvent) => {
+      if (!trigger?.parentElement?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (trigger?.parentElement?.contains(document.activeElement)) trigger.focus();
+      setOpenMenu(null);
+    };
+    document.addEventListener('pointerdown', onOutsidePress);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.removeEventListener('pointerdown', onOutsidePress);
+      document.removeEventListener('keydown', onEscape);
+    };
+  }, [openMenu]);
+
+  function dropdown(id: NavMenu, label: string, items: typeof COURSE_LINKS) {
+    const expanded = openMenu?.id === id;
+    return (
+      <div
+        className="site-nav-courses"
+        onPointerEnter={event => {
+          if (event.pointerType === 'mouse' && !expanded) setOpenMenu({ id, pinned: false });
+        }}
+        onPointerLeave={event => {
+          if (event.pointerType === 'mouse' && expanded && !openMenu.pinned) setOpenMenu(null);
+        }}
+        onBlur={event => {
+          if (expanded && !event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+        }}
+      >
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={id + '-links'}
+          onClick={() => setOpenMenu(expanded && openMenu.pinned ? null : { id, pinned: true })}
+        >
+          {label} <ChevronDown size={14} />
+        </button>
+        <div id={id + '-links'} className="site-nav-menu">
+          <ul>
+            {items.map(item => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setOpenMenu(null)}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const { pathname } = useRouter();
   const isActive = (href: string) => pathname === href || pathname === `${href}/`;
@@ -197,20 +262,13 @@ export function SiteNav() {
       <div className="site-nav-bar liquid-glass">
         <div className="site-nav-left">
           <Link href="/" className="site-nav-logo"><Globe size={22} />PracticePapers.io</Link>
-          <div className="site-nav-links">
+          <div ref={linksRef} className="site-nav-links">
             {NAV_LINKS.slice(0, 2).map((l) => (
               <Link key={l.href} href={l.href} className={isActive(l.href) ? 'is-active' : undefined}>{l.label}</Link>
             ))}
-            <div className="site-nav-courses">
-              <button type="button" aria-haspopup="true">Courses <ChevronDown size={14} /></button>
-              <div className="site-nav-menu">
-                <ul>
-                  {COURSE_LINKS.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
-                </ul>
-              </div>
-            </div>
+            {dropdown('courses', 'Courses', COURSE_LINKS)}
             <Link href="/about" className={isActive('/about') ? 'is-active' : undefined}>About</Link>
-            <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link>
+            {dropdown('resources', 'Free resources', RESOURCES)}
           </div>
         </div>
         <div className="site-nav-right">
@@ -225,7 +283,8 @@ export function SiteNav() {
           {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setMobileNavOpen(false)}>{l.label}</Link>)}
           <p className="site-nav-mobile-label">Courses</p>
           {COURSE_LINKS.map((c) => <Link key={c.href} href={c.href} onClick={() => setMobileNavOpen(false)}>{c.label}</Link>)}
-          <Link href={BLOG_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileNavOpen(false)}>Blog</Link>
+          <p className="site-nav-mobile-label">Free resources</p>
+          {RESOURCES.map(r => <a key={r.href} href={r.href} onClick={() => setMobileNavOpen(false)}>{r.label}</a>)}
           <SignupLink location="nav_mobile" className="site-nav-mobile-cta" onClick={() => setMobileNavOpen(false)}>Join the beta</SignupLink>
         </div>
       )}
@@ -320,19 +379,20 @@ export const NAV_CSS = `
   .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 24px 0; pointer-events: none; }
   .site-nav-bar, .site-nav-mobile { pointer-events: auto; }
   .site-nav.is-scrolled .site-nav-bar { background: rgba(10, 10, 16, 0.84); box-shadow: inset 0 1px 1px rgba(199, 210, 254, 0.15), 0 18px 40px -18px rgba(0, 0, 0, 0.75); }
-  .site-nav-bar { max-width: 1024px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-radius: 999px; padding: 6px 6px 6px 22px; background: rgba(12, 12, 20, 0.45); transition: background 0.3s, box-shadow 0.3s; }
+  /* The dropdown panels extend below the rounded glass bar. */
+  .site-nav-bar { overflow: visible; max-width: 1024px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-radius: 999px; padding: 6px 6px 6px 22px; background: rgba(12, 12, 20, 0.45); transition: background 0.3s, box-shadow 0.3s; }
   .site-nav-left { display: flex; align-items: center; gap: 32px; }
   .site-nav-logo { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
   .site-nav-links { display: flex; align-items: center; gap: 28px; }
   .site-nav-links a, .site-nav-courses > button { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); text-decoration: none; background: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: inherit; transition: color 0.15s; }
-  .site-nav-links a:hover, .site-nav-links a.is-active, .site-nav-courses:hover > button, .site-nav-courses:focus-within > button { color: #fff; }
+  .site-nav-links a:hover, .site-nav-links a.is-active, .site-nav-courses > button[aria-expanded="true"] { color: #fff; }
   .site-nav-courses { position: relative; }
   .site-nav-courses svg { transition: transform 0.2s; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .site-nav-courses:hover svg { transform: rotate(180deg); }
+    .site-nav-courses > button[aria-expanded="true"] svg { transform: rotate(180deg); }
   }
   .site-nav-menu { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding-top: 14px; opacity: 0; visibility: hidden; transition: opacity 0.15s; }
-  .site-nav-courses:hover .site-nav-menu, .site-nav-courses:focus-within .site-nav-menu { opacity: 1; visibility: visible; }
+  .site-nav-courses > button[aria-expanded="true"] + .site-nav-menu { opacity: 1; visibility: visible; }
   .site-nav-menu ul { list-style: none; min-width: 190px; padding: 8px; border-radius: 18px; background: #0C0C12; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 48px -16px rgba(0,0,0,0.8); }
   .site-nav-menu a { display: block; padding: 8px 12px; border-radius: 12px; font-size: 14px; color: rgba(255,255,255,0.8); text-decoration: none; }
   .site-nav-menu a:hover { background: rgba(255,255,255,0.08); color: #fff; }
@@ -340,12 +400,12 @@ export const NAV_CSS = `
   .site-nav-cta { display: inline-flex; align-items: center; height: 40px; border-radius: 999px; padding: 0 20px; font-size: 14px; font-weight: 500; color: #fff; text-decoration: none; transition: background 0.2s; }
   .site-nav-cta:hover { background: rgba(129, 140, 248, 0.16); }
   .site-nav-burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 999px; background: none; border: 0; color: #fff; cursor: pointer; }
-  .site-nav-mobile { max-width: 1024px; margin: 12px auto 0; padding: 16px; border-radius: 24px; background: rgba(8, 8, 12, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; }
+  .site-nav-mobile { max-height: calc(100dvh - 100px); overflow-y: auto; max-width: 1024px; margin: 12px auto 0; padding: 16px; border-radius: 24px; background: rgba(8, 8, 12, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; }
   .site-nav-mobile a { padding: 12px; border-radius: 12px; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 16px; }
   .site-nav-mobile-label { padding: 16px 12px 4px; font-size: 12px; color: rgba(255,255,255,0.45); }
   .site-nav-mobile .site-nav-mobile-cta { margin-top: 12px; text-align: center; background: var(--pp-accent); border-radius: 999px; font-weight: 500; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 990px) {
     .site-nav { padding: 12px 12px 0; }
     .site-nav-links { display: none; }
     .site-nav-cta { display: none; }

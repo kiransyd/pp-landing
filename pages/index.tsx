@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform, Variants, AnimatePresence } from 'moti
 import { ArrowRight } from 'lucide-react';
 import { SiteFooter, SiteNav, NAV_CSS, SITE_URL, BLOG_URL, breadcrumbLd } from '@/components/site-chrome';
 import { ProductTour, TOUR_CSS } from '@/components/product-tour';
+import { FreeQuestion } from '@/components/free-practice';
 import { SignupLink } from '@/components/signup-link';
 
 
@@ -37,14 +38,14 @@ const itemVariant: Variants = {
 const FAQ_ITEMS: { q: string; a: string; aHtml?: React.ReactNode }[] = [
   {
     q: 'Past papers are free on the NESA website. Why pay for this?',
-    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.',
+    a: 'Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you build custom papers from your weak spots, and tracks your performance automatically. All of this is free during early access.',
     aHtml: (
-      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. You are paying for the structure and the feedback loop, not the questions.</>
+      <>Raw PDFs are free, but they leave you doing all the work: hunting for questions on a specific topic, finding reliable worked solutions, and keeping track of what you keep getting wrong. PracticePapers organises every question by topic and course level, gives you complete worked solutions written for HSC marking, lets you <a href="#features">build custom papers</a> from your weak spots, and tracks your performance automatically. All of this is free during early access.</>
     ),
   },
   {
     q: 'Which courses and year levels does it cover?',
-    a: 'PracticePapers covers NSW HSC Mathematics Advanced, Extension 1 and Extension 2, with Standard 2 papers coming soon. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
+    a: 'PracticePapers covers NSW HSC Mathematics Advanced, Extension 1 and Extension 2, plus Standard 2 topic practice. Full Standard 2 papers are coming soon. It suits both Year 11 (Preliminary) and Year 12 (HSC) students, since the question bank spans the full scope of each course.',
   },
   {
     q: 'Is the content based on the NSW HSC syllabus?',
@@ -215,17 +216,17 @@ function CinematicHero() {
       {/* Soft dark wash behind the words so they stay legible over the video */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[2]" style={{ background: 'radial-gradient(ellipse 60% 48% at 50% 46%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 55%, rgba(0,0,0,0) 80%)' }} />
 
-      {/* Hero content: headline, one line, one action */}
+      {/* Hero content */}
       <div className="relative z-10 flex flex-1 -translate-y-[6%] flex-col items-center justify-center px-6 py-12 text-center">
         <motion.h1
-          className="max-w-6xl text-[44px] leading-[1.04] tracking-tight text-white md:text-6xl lg:text-[76px]"
+          className="max-w-6xl text-balance text-[44px] leading-[1.04] tracking-tight text-white md:text-6xl lg:text-[76px]"
           style={{ fontFamily: "'Instrument Serif', serif" }}
           initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <em>Band 6</em> maths students don&apos;t study more.
-          <span className="block">They practise differently.</span>
+          HSC Maths Practice Papers
+          <span className="block">Aim for <em>Band 6.</em></span>
         </motion.h1>
         <motion.p
           className="mt-7 max-w-xl text-balance text-lg leading-relaxed text-white/80"
@@ -246,8 +247,8 @@ function CinematicHero() {
               Join the beta
               <ArrowRight size={18} className="hero-link-arrow" />
             </SignupLink>
-            <Link href="#features" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
-              See how it works
+            <Link href="#free-question" className="text-base font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline">
+              Try a free question
             </Link>
           </div>
           <p className="text-sm text-white/70">Free during the beta. No credit card.</p>
@@ -281,19 +282,19 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>PracticePapers.io: HSC Maths Practice That Actually Works</title>
+        <title>HSC Maths Practice Papers | PracticePapers.io</title>
         <meta name="description" content="Real HSC-style questions, worked solutions, and a tool that learns where you're going wrong. Join the beta free." />
         <link rel="canonical" href="https://practicepapers.io/" />
-        <meta property="og:title" content="PracticePapers.io: HSC Maths Practice That Actually Works" />
-        <meta property="og:description" content="Band 6 maths students don't study more. They practise differently. Join the beta free." />
+        <meta property="og:title" content="HSC Maths Practice Papers | PracticePapers.io" />
+        <meta property="og:description" content="Band 6 maths students don't study more. Aim for <em>Band 6.</em> Join the beta free." />
         <meta property="og:url" content="https://practicepapers.io/" />
         <meta property="og:image" content="/og-pp.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="PracticePapers.io: HSC Maths Practice That Actually Works" />
-        <meta name="twitter:description" content="Band 6 maths students don't study more. They practise differently. Join the beta free." />
+        <meta name="twitter:title" content="HSC Maths Practice Papers | PracticePapers.io" />
+        <meta name="twitter:description" content="Band 6 maths students don't study more. Aim for <em>Band 6.</em> Join the beta free." />
         <meta name="twitter:image" content="/og-pp.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -1521,30 +1522,6 @@ export default function Home() {
           .tour-section { padding: 120px 40px 80px; }
           @media (max-width: 900px) { .tour-section { padding: 96px 20px; } }
 
-          /* LIQUID GLASS — tinted with the site's indigo accent */
-          .liquid-glass {
-            background: rgba(129, 140, 248, 0.07);
-            background-blend-mode: luminosity;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: none;
-            box-shadow: inset 0 1px 1px rgba(199, 210, 254, 0.15);
-            position: relative;
-            overflow: hidden;
-          }
-          .liquid-glass::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1.4px;
-            background: linear-gradient(180deg, rgba(224,231,255,0.5) 0%, rgba(199,210,254,0.2) 30%, rgba(199,210,254,0.14) 50%, rgba(199,210,254,0.18) 70%, rgba(224,231,255,0.32) 100%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-          }
-
           } /* end @layer base */
 
           ${NAV_CSS}
@@ -1554,6 +1531,7 @@ export default function Home() {
       {/* SECTION 1 — HERO (cinematic video, includes its own glass nav) */}
       <SiteNav />
       <CinematicHero />
+      <FreeQuestion />
 
 
       <div className="chapter-night">
@@ -1622,7 +1600,7 @@ export default function Home() {
           <motion.div variants={itemVariant}>
             <h2 className="solution-headline">Stop reviewing. Start doing.</h2>
             <p className="solution-body">
-              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions across Advanced, Extension 1 and Extension 2 (Standard 2 coming soon), attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice, with the feedback loop that actually makes it stick before your exam.
+              PracticePapers.io is built around one idea: the best way to prepare for HSC Mathematics is to do HSC-quality questions across Advanced, Extension 1 and Extension 2 and topic questions for Standard 2, attempt them properly, check your answers against complete worked solutions, and track exactly which topics keep tripping you up. Not passive review. Not highlighting notes at midnight. Deliberate, targeted maths practice, with the feedback loop that actually makes it stick before your exam.
             </p>
           </motion.div>
           <motion.div className="feature-cards" variants={containerVariant}>
@@ -1634,7 +1612,7 @@ export default function Home() {
                 <line x1="11" y1="22" x2="19" y2="22" />
               </svg>
               <div className="feature-card-title">Real HSC-style papers</div>
-              <p className="feature-card-body">Past-paper-quality questions across Advanced, Extension 1 and Extension 2, with Standard 2 coming soon. Formatted exactly like the real exam.</p>
+              <p className="feature-card-body">Past-paper-quality questions across Advanced, Extension 1 and Extension 2, plus Standard 2 topic practice. Full Standard 2 papers are coming soon.</p>
             </motion.div>
             <motion.div variants={itemVariant} className="feature-card">
               <svg className="feature-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1720,7 +1698,7 @@ export default function Home() {
           chapters={[
             {
               title: 'Every topic. Every paper. One place.',
-              body: <p>Browse by course (Advanced, Extension 1 and Extension 2, with Standard 2 coming soon), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
+              body: <p>Browse by course (Advanced, Extension 1, Extension 2 or Standard 2), then drill into any topic. Integration. Proof by Induction. Binomial Probability. Volumes of Revolution. Each topic shows exactly how many questions are in the bank across all past papers, so you always know what&apos;s left to practise.</p>,
             },
             {
               title: 'See the question first. Attempt it. Then check your work.',
@@ -1807,6 +1785,7 @@ export default function Home() {
               <ul className="pricing-features">
                 {[
                   'Advanced, Extension 1 and Extension 2 papers',
+                  'Standard 2 topic practice (full papers coming soon)',
                   'Step-by-step worked solutions',
                   'Practice by topic and build your own paper',
                   'Weak areas tracking',
@@ -1830,7 +1809,7 @@ export default function Home() {
               <div className="pricing-price pricing-price-soon">Coming early 2027</div>
               <p className="pricing-descriptor">Paid plans for after early access. We&apos;ll share what Premium includes and what it costs before anything changes.</p>
               <hr className="pricing-divider" />
-              <p className="pricing-descriptor">Start free now and you&apos;ll hear about Premium first.</p>
+              <p className="pricing-descriptor">Join during early access to lock in founding-member pricing. You&apos;ll always pay less than full price.</p>
             </motion.div>
 
           </motion.div>

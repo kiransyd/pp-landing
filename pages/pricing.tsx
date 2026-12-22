@@ -34,6 +34,7 @@ const PRICING_FAQ = [
 
 const EARLY_ACCESS_FEATURES = [
   'Advanced, Extension 1 and Extension 2 papers',
+  'Standard 2 topic practice (full papers coming soon)',
   'Step-by-step worked solutions',
   'Practice by topic and build your own paper',
   'Weak areas tracking',
@@ -152,7 +153,7 @@ export default function PricingPage() {
                 <div className="pricing-price pricing-price-soon">Coming early 2027</div>
                 <p className="pricing-descriptor">Paid plans for after early access. We&apos;ll share what Premium includes and what it costs before anything changes.</p>
                 <hr className="pricing-divider" />
-                <p className="pricing-descriptor">Start free now and you&apos;ll hear about Premium first.</p>
+                <p className="pricing-descriptor">Join during early access to lock in founding-member pricing. You&apos;ll always pay less than full price.</p>
               </motion.div>
             </div>
             <p className="pricing-fine-print">Free during early access. No credit card required.</p>

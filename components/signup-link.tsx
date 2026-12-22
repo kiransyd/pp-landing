@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
-import { SIGNUP_URL, signupUrl } from '@/lib/appLink';
+import { useRouter } from 'next/router';
+import { SIGNUP_URL, studySignupUrl } from '@/lib/appLink';
 
 const LEAD_FLAG = 'pp_lead_fired';
 
@@ -43,12 +44,15 @@ interface SignupLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElem
   /** Where on the site the CTA lives, e.g. "nav", "hero", "pricing_card". */
   location: string;
   plan?: string;
+  course?: string;
+  topic?: string;
 }
 
 /** Every "sign up" CTA on the site goes through this. */
-export function SignupLink({ location, plan, onClick, children, ...rest }: SignupLinkProps) {
+export function SignupLink({ location, plan, course, topic, onClick, children, ...rest }: SignupLinkProps) {
+  const { asPath } = useRouter();
   const [href, setHref] = useState(SIGNUP_URL);
-  useEffect(() => { setHref(signupUrl(window.location.search)); }, []);
+  useEffect(() => { setHref(studySignupUrl(course, topic)); }, [asPath, course, topic]);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
@@ -57,7 +61,7 @@ export function SignupLink({ location, plan, onClick, children, ...rest }: Signu
     // New tab / window: let the browser handle it, tracking already sent.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    const target = signupUrl(window.location.search);
+    const target = studySignupUrl(course, topic);
     // Give the pixel a moment; CAPI + PostHog use keepalive/beacon and survive navigation.
     window.setTimeout(() => window.location.assign(target), 150);
   };

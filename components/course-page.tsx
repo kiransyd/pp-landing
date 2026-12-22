@@ -7,6 +7,7 @@ import { motion } from 'motion/react';
 import { Check, X, Minus, Target, BookOpenCheck, BarChart3, MessageCircle, ChevronDown } from 'lucide-react';
 import { SiteNav, SiteFooter, Seo, SITE_CSS, PaperSheet, itemVariant, containerVariant } from '@/components/site-chrome';
 import { SceneScreen, TOUR_CSS } from '@/components/product-tour';
+import { FreeQuestion, PastPaperSample } from './free-practice';
 import { SignupLink } from '@/components/signup-link';
 
 export interface CourseTopic { glyph: string; title: string; body: string }
@@ -100,7 +101,9 @@ export function CoursePage(p: CoursePageProps) {
             {p.badge && <motion.span variants={itemVariant} className="hero-badge liquid-glass">{p.badge}</motion.span>}
             <motion.h1 variants={itemVariant} className="page-hero-title">{p.h1}</motion.h1>
             <motion.p variants={itemVariant} className="page-hero-sub">{p.sub}</motion.p>
+            {p.path === '/hsc-maths-past-papers' && <PastPaperSample />}
             <motion.div variants={itemVariant} className="course-hero-ctas">
+              {p.path !== '/hsc-maths-past-papers' && <a href="#free-question" className="course-btn-glass liquid-glass">Try a free question</a>}
               <SignupLink location="course_hero" className="btn-primary">{p.heroCtaLabel ?? 'Start practising free'}</SignupLink>
               <Link href="https://blog.practicepapers.io/hsc-maths-formula-sheet/" className="course-btn-glass liquid-glass">View formula sheet</Link>
             </motion.div>
@@ -115,6 +118,7 @@ export function CoursePage(p: CoursePageProps) {
       </div>
 
       <PaperSheet>
+        {p.path !== '/hsc-maths-past-papers' && <FreeQuestion key={p.path} path={p.path} />}
         <section className="section">
           <div className="section-inner">
             <div className="course-intro">
