@@ -1,16 +1,18 @@
 // Check the separate static origin before publishing the proxy. Local builds
 // deliberately work offline. Use --live to run this preflight outside Vercel.
 import assert from 'node:assert/strict'
+import { blogOrigin as origin } from './blog-origin.cjs'
 
 if (process.env.VERCEL !== '1' && !process.argv.includes('--live')) process.exit(0)
-import { blogOrigin as origin } from './blog-origin.cjs'
 const site = 'https://practicepapers.io/blog'
 
 async function read(path, mime) {
   const res = await fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(12000) })
   assert.equal(res.status, 200, path + ' returned ' + res.status)
   assert.match(res.headers.get('content-type') || '', mime, path)
-  assert.doesNotMatch(res.headers.get('x-robots-tag') || '', /noindex/i, path)
+  // Vercel intentionally excludes non-production deployment URLs from search.
+  const preview = process.env.VERCEL_ENV === 'preview' && new URL(origin).hostname.endsWith('.vercel.app')
+  if (!preview) assert.doesNotMatch(res.headers.get('x-robots-tag') || '', /noindex|\bnone\b/i, path)
   return res
 }
 const sitemap = await (await read('/sitemap.xml', /xml/)).text()
