@@ -5,13 +5,18 @@ import { blogOrigin as origin } from './blog-origin.cjs'
 
 if (process.env.VERCEL !== '1' && !process.argv.includes('--live')) process.exit(0)
 const site = 'https://practicepapers.io/blog'
+const preview = process.env.VERCEL_ENV === 'preview' && new URL(origin).hostname.endsWith('.vercel.app')
+console.log('[blog] Checking', preview ? 'paired preview' : 'production origin', origin)
 
 async function read(path, mime) {
-  const res = await fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(12000) })
-  assert.equal(res.status, 200, path + ' returned ' + res.status)
-  assert.match(res.headers.get('content-type') || '', mime, path)
+  const url = origin + path
+  const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(12000) })
+  const type = res.headers.get('content-type') || ''
+  console.log('[blog]', res.status, type, path)
+  const hint = [401, 403].includes(res.status) ? ' Check access to the blog deployment.' : ''
+  assert.equal(res.status, 200, '[blog] ' + url + ' returned HTTP ' + res.status + '.' + hint)
+  assert.match(type, mime, '[blog] Unexpected content type for ' + url + ': ' + type)
   // Vercel intentionally excludes non-production deployment URLs from search.
-  const preview = process.env.VERCEL_ENV === 'preview' && new URL(origin).hostname.endsWith('.vercel.app')
   if (!preview) assert.doesNotMatch(res.headers.get('x-robots-tag') || '', /noindex|\bnone\b/i, path)
   return res
 }
