@@ -84,7 +84,7 @@ export function CoursePage(p: CoursePageProps) {
             <motion.div variants={itemVariant} className="course-hero-ctas">
               <a href="#free-question" className="course-btn-glass liquid-glass">Try the practice set</a>
               <SignupLink location="course_hero" className="btn-primary">{p.heroCtaLabel ?? 'Start practising free'}</SignupLink>
-              <Link href="https://blog.practicepapers.io/hsc-maths-formula-sheet/" className="course-btn-glass liquid-glass">View formula sheet</Link>
+              <a href="/blog/hsc-maths-formula-sheet/" className="course-btn-glass liquid-glass">View formula sheet</a>
             </motion.div>
             <motion.nav variants={itemVariant} className="course-tabs" aria-label="HSC Maths courses">
               {COURSES.map((c) => {
@@ -107,7 +107,7 @@ export function CoursePage(p: CoursePageProps) {
                 {studyLinks[p.path] && <nav aria-label="Free study guides" className="course-study">
                   <a href={'/hsc-maths-past-papers/?course=' + pageCourse(p.path)}>Browse official papers and marking guides →</a>
                   {studyLinks[p.path].map(([slug, label]) =>
-                    <a key={slug} href={'https://blog.practicepapers.io/blog/' + slug + '/'}>{label} <span aria-hidden="true">↗</span></a>
+                    <a key={slug} href={'/blog/' + slug + '/'}>{label} <span aria-hidden="true">↗</span></a>
                   )}
                 </nav>}
               </div>

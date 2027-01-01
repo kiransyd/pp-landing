@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://practicepapers.io/sitemap.xml
+Sitemap: https://practicepapers.io/blog/sitemap.xml

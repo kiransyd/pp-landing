@@ -178,10 +178,10 @@ export const COURSE_LINKS = [
   { href: '/hsc-maths-past-papers', label: 'Past Papers' },
 ];
 
-export const BLOG_URL = 'https://blog.practicepapers.io';
+export const BLOG_URL = '/blog';
 const RESOURCES = [
   { label: 'Past paper finder', href: '/hsc-maths-past-papers/#question-finder' },
-  { label: 'Topic worksheets', href: BLOG_URL + '/blog/hsc-maths-by-topic/#worksheet' },
+  { label: 'Topic worksheets', href: BLOG_URL + '/hsc-maths-by-topic/#worksheet' },
   { label: 'Formula sheet', href: BLOG_URL + '/hsc-maths-formula-sheet/' },
   { label: 'Study guides', href: BLOG_URL + '/' },
 ];
@@ -237,7 +237,9 @@ export function SiteNav() {
           <ul>
             {items.map(item => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setOpenMenu(null)}>{item.label}</Link>
+                {id === 'resources'
+                  ? <a href={item.href} onClick={() => setOpenMenu(null)}>{item.label}</a>
+                  : <Link href={item.href} onClick={() => setOpenMenu(null)}>{item.label}</Link>}
               </li>
             ))}
           </ul>
@@ -324,7 +326,7 @@ export function SiteFooter() {
           <li><Link href="/about">About</Link></li>
           <li><Link href="/#faq">FAQ</Link></li>
           <li><SignupLink location="footer">Join beta</SignupLink></li>
-          <li><Link href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</Link></li>
+          <li><a href={BLOG_URL + '/'}>Blog</a></li>
           <li><Link href="/privacy">Privacy</Link></li>
           <li><Link href="/terms">Terms</Link></li>
         </ul>

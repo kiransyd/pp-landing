@@ -50,7 +50,7 @@ export function studySignupUrl(course?: string, topic?: string) {
   if (!current.has('utm_source') && !previous.has('utm_source') && document.referrer) {
     try {
       const from = new URL(document.referrer);
-      if (from.origin === 'https://blog.practicepapers.io') {
+      if (from.origin === 'https://blog.practicepapers.io' || (from.origin === window.location.origin && from.pathname.startsWith('/blog/'))) {
         current.set('utm_source', 'blog');
         current.set('utm_medium', 'referral');
         const slug = from.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/)?.[1];

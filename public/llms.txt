@@ -17,4 +17,4 @@
 
 ## Blog
 
-All blog content is hosted at [blog.practicepapers.io](https://blog.practicepapers.io) with its own llms.txt at https://blog.practicepapers.io/llms.txt
+[HSC maths study guides](https://practicepapers.io/blog/) · [Directory](https://practicepapers.io/blog/llms.txt)

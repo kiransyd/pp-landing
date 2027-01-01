@@ -308,10 +308,7 @@ export default function Home() {
           "@type": "Organization",
           "name": "PracticePapers.io",
           "url": "https://practicepapers.io",
-          "logo": "https://practicepapers.io/og-pp.png",
-          "sameAs": [
-            "https://blog.practicepapers.io"
-          ]
+          "logo": "https://practicepapers.io/og-pp.png"
         }) }} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <script
@@ -1874,7 +1871,7 @@ export default function Home() {
           <p className="faq-foot">
             Want to practise without an account?{' '}
             <Link href="/hsc-maths-past-papers/#question-finder">Find past HSC questions by topic</Link>,{' '}
-            <a href={BLOG_URL + '/blog/hsc-maths-by-topic/'}>print a practice worksheet</a> or{' '}
+            <a href={BLOG_URL + '/hsc-maths-by-topic/'}>print a practice worksheet</a> or{' '}
             <a href={BLOG_URL + '/hsc-maths-formula-sheet/'}>search the maths formula sheet</a>.
           </p>
           <p className="faq-foot">Still wondering something? <SignupLink location="faq">Join the beta</SignupLink>. It&apos;s free, and you can try everything yourself.</p>
