@@ -1,11 +1,11 @@
 // Check the separate static origin before publishing the proxy. Local builds
 // deliberately work offline. Use --live to run this preflight outside Vercel.
 import assert from 'node:assert/strict'
-import { blogOrigin as origin } from './blog-origin.cjs'
+import { blogOrigin as origin, previewHost } from './blog-origin.cjs'
 
 if (process.env.VERCEL !== '1' && !process.argv.includes('--live')) process.exit(0)
 const site = 'https://practicepapers.io/blog'
-const preview = process.env.VERCEL_ENV === 'preview' && new URL(origin).hostname.endsWith('.vercel.app')
+const preview = Boolean(previewHost)
 console.log('[blog] Checking', preview ? 'paired preview' : 'production origin', origin)
 
 async function read(path, mime) {
@@ -13,6 +13,18 @@ async function read(path, mime) {
   const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(12000) })
   const type = res.headers.get('content-type') || ''
   console.log('[blog]', res.status, type, path)
+  if (res.status >= 300 && res.status < 400) {
+    const location = res.headers.get('location')
+    const target = location ? new URL(location, url) : null
+    // Never follow or log a sign-in URL containing a nonce. Only the paired
+    // preview uses direct browser navigation. Production always requires 200.
+    if (preview && path === '/sitemap.xml' && res.status === 302 &&
+        target?.origin === 'https://vercel.com' && target.pathname === '/sso-api') {
+      console.warn('[blog] Protected preview. Sign in on the blog preview to inspect pages. Origin validation deferred to production.')
+      return null
+    }
+    throw new Error('[blog] Unexpected redirect for ' + path + ' (HTTP ' + res.status + ')')
+  }
   const hint = [401, 403].includes(res.status) ? ' Check access to the blog deployment.' : ''
   assert.equal(res.status, 200, '[blog] ' + url + ' returned HTTP ' + res.status + '.' + hint)
   assert.match(type, mime, '[blog] Unexpected content type for ' + url + ': ' + type)
@@ -20,7 +32,9 @@ async function read(path, mime) {
   if (!preview) assert.doesNotMatch(res.headers.get('x-robots-tag') || '', /noindex|\bnone\b/i, path)
   return res
 }
-const sitemap = await (await read('/sitemap.xml', /xml/)).text()
+const response = await read('/sitemap.xml', /xml/)
+if (!response) process.exit(0)
+const sitemap = await response.text()
 const urls = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
 assert(urls.size >= 95 && [...urls].every(u=>u.startsWith(site+'/')), 'Unexpected blog sitemap')
 for (const path of ['/', '/hsc-maths-past-papers/', '/hsc-maths-by-topic/', '/hsc-maths-formula-sheet/']) {
